@@ -4,13 +4,14 @@
   <meta charset="utf-8" />
   <title>Organizer Box</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#0c0e13" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c0d12" media="(prefers-color-scheme: dark)" />
 
   <!-- Google Fonts - Exo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- React 18 -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -28,273 +29,447 @@
 
   <style>
     /* -------------------------------------------------------------
-       Same tokens as the string-art studio next door: one neutral
-       scale, one accent, one elevation ramp.
+       Liquid glass. The model is the canvas and fills the window;
+       every control floats above it on translucent, blurred glass
+       with a lit edge. System colours and type follow Apple's HIG,
+       light and dark.
        ------------------------------------------------------------- */
     :root {
-      --ink:#101319; --ink-2:#454b57; --muted:#727a88;
-      --bg:#f4f5f7; --surface:#fff; --surface-2:#f8f9fb; --surface-3:#eef0f4;
-      --line:#e5e7ec; --line-strong:#d2d6de;
-      --accent:#dc2626; --accent-soft:#fef2f2;
-      --r-lg:18px; --r:12px; --r-sm:9px;
-      --sh-1:0 1px 2px rgba(16,24,40,.05);
-      --sh-2:0 1px 3px rgba(16,24,40,.07), 0 14px 30px -14px rgba(16,24,40,.22);
-      --sh-pop:0 32px 70px -18px rgba(16,24,40,.45);
-      --ring:0 0 0 3px rgba(16,19,25,.10);
-      --ring-strong:0 0 0 3px rgba(16,19,25,.24);
-      --gutter:22px;
-      --ease:cubic-bezier(.2,.7,.3,1);
+      color-scheme: light dark;
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI Variable Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+      --label: rgba(0,0,0,.88);
+      --label-2: rgba(60,60,67,.66);
+      --label-3: rgba(60,60,67,.38);
+      --sep: rgba(60,60,67,.13);
+      --fill: rgba(120,120,128,.12);
+      --fill-2: rgba(120,120,128,.2);
+      --fill-3: rgba(120,120,128,.28);
+      --card: rgba(255,255,255,.5);
+      --thumb: #fff;
+
+      --blue: #007aff; --blue-soft: rgba(0,122,255,.12); --green: #34c759; --orange: #ff9500;
+      --purple: #af52de; --teal: #30b0c7; --red: #ff3b30; --yellow: #ffcc00; --indigo: #5856d6;
+      --ring: 0 0 0 4px rgba(0,122,255,.28);
+
+      --glass: rgba(255,255,255,.56);
+      --glass-strong: rgba(250,250,252,.78);
+      --glass-edge: rgba(255,255,255,.7);
+      --glass-sheen: linear-gradient(140deg, rgba(255,255,255,.95), rgba(255,255,255,.25) 28%, rgba(255,255,255,0) 50%, rgba(255,255,255,.12) 75%, rgba(255,255,255,.6));
+      --glass-shadow: 0 0.5px 0 rgba(255,255,255,.9) inset, 0 -0.5px 0 rgba(0,0,0,.04) inset,
+                      0 2px 6px rgba(20,30,60,.06), 0 18px 48px -16px rgba(20,30,60,.28);
+      --blur: blur(28px) saturate(1.9);
+
+      --scene: #eef1f6;
+      --blob-1: rgba(0,122,255,.20); --blob-2: rgba(175,82,222,.16); --blob-3: rgba(255,149,0,.13); --blob-4: rgba(48,176,199,.14);
+
+      --r-panel: 30px; --r-card: 20px; --r-ctl: 11px;
+      --pw: 388px; --gap: 14px;
+      --ease: cubic-bezier(.32,.72,0,1);
+      --spring: cubic-bezier(.34,1.36,.64,1);
     }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --label: rgba(255,255,255,.94);
+        --label-2: rgba(235,235,245,.62);
+        --label-3: rgba(235,235,245,.32);
+        --sep: rgba(255,255,255,.1);
+        --fill: rgba(118,118,128,.22);
+        --fill-2: rgba(118,118,128,.3);
+        --fill-3: rgba(118,118,128,.4);
+        --card: rgba(255,255,255,.055);
+        --thumb: rgba(110,110,116,.95);
+        --blue: #0a84ff; --blue-soft: rgba(10,132,255,.2); --green: #30d158; --orange: #ff9f0a;
+        --purple: #bf5af2; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
+        --ring: 0 0 0 4px rgba(10,132,255,.4);
+        --glass: rgba(36,36,40,.5);
+        --glass-strong: rgba(40,40,46,.78);
+        --glass-edge: rgba(255,255,255,.14);
+        --glass-sheen: linear-gradient(140deg, rgba(255,255,255,.34), rgba(255,255,255,.06) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,.04) 75%, rgba(255,255,255,.2));
+        --glass-shadow: 0 0.5px 0 rgba(255,255,255,.14) inset, 0 2px 6px rgba(0,0,0,.25), 0 22px 54px -16px rgba(0,0,0,.65);
+        --scene: #0c0d12;
+        --blob-1: rgba(10,132,255,.22); --blob-2: rgba(191,90,242,.16); --blob-3: rgba(255,159,10,.08); --blob-4: rgba(64,200,224,.12);
+      }
+    }
+    :root[data-theme="dark"] {
+        --label: rgba(255,255,255,.94);
+        --label-2: rgba(235,235,245,.62);
+        --label-3: rgba(235,235,245,.32);
+        --sep: rgba(255,255,255,.1);
+        --fill: rgba(118,118,128,.22);
+        --fill-2: rgba(118,118,128,.3);
+        --fill-3: rgba(118,118,128,.4);
+        --card: rgba(255,255,255,.055);
+        --thumb: rgba(110,110,116,.95);
+        --blue: #0a84ff; --blue-soft: rgba(10,132,255,.2); --green: #30d158; --orange: #ff9f0a;
+        --purple: #bf5af2; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
+        --ring: 0 0 0 4px rgba(10,132,255,.4);
+        --glass: rgba(36,36,40,.5);
+        --glass-strong: rgba(40,40,46,.78);
+        --glass-edge: rgba(255,255,255,.14);
+        --glass-sheen: linear-gradient(140deg, rgba(255,255,255,.34), rgba(255,255,255,.06) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,.04) 75%, rgba(255,255,255,.2));
+        --glass-shadow: 0 0.5px 0 rgba(255,255,255,.14) inset, 0 2px 6px rgba(0,0,0,.25), 0 22px 54px -16px rgba(0,0,0,.65);
+        --scene: #0c0d12;
+        --blob-1: rgba(10,132,255,.22); --blob-2: rgba(191,90,242,.16); --blob-3: rgba(255,159,10,.08); --blob-4: rgba(64,200,224,.12);
+    }
+    :root[data-theme="light"] { color-scheme:light; }
+    :root[data-theme="dark"] { color-scheme:dark; }
+
     * { box-sizing:border-box; }
-    html { -webkit-text-size-adjust:100%; }
+    html, body { height:100%; }
     body {
-      margin:0; color:var(--ink); background:var(--bg);
-      background-image:radial-gradient(900px 380px at 50% -160px, #e9ecf1, transparent 70%);
-      font:400 14px/1.5 'Exo', system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial;
-      -webkit-font-smoothing:antialiased;
+      margin:0; color:var(--label); background:var(--scene); overflow:hidden;
+      font:400 13px/1.38 var(--font); letter-spacing:-.003em;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; -webkit-text-size-adjust:100%;
     }
-    ::selection { background:var(--accent); color:#fff; }
-    * { scrollbar-width:thin; scrollbar-color:#c6ccd6 transparent; }
-    ::-webkit-scrollbar { width:11px; height:11px; }
-    ::-webkit-scrollbar-thumb {
-      background:#c6ccd6; border:3px solid transparent; border-radius:999px; background-clip:content-box;
-    }
-    ::-webkit-scrollbar-thumb:hover { background:#aeb6c2; background-clip:content-box; }
+    ::selection { background:var(--blue); color:#fff; }
+    * { scrollbar-width:thin; scrollbar-color:var(--fill-3) transparent; }
+    button { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:none; }
 
-    /* --- App bar ------------------------------------------------- */
-    header {
-      position:relative; color:#fff;
-      background:
-        radial-gradient(680px 240px at 10% -40%, rgba(220,38,38,.22), transparent 70%),
-        linear-gradient(140deg, #191d26 0%, #0c0e13 58%, #14181f 100%);
+    /* --- Glass material ------------------------------------------- */
+    .glass {
+      position:relative; background:var(--glass); border:0.5px solid var(--glass-edge);
+      -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); box-shadow:var(--glass-shadow);
     }
-    header::after {
-      content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
-      background:linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+    /* The lit rim: a gradient stroke, brightest where the light hits. */
+    .glass::before {
+      content:''; position:absolute; inset:-0.5px; border-radius:inherit; padding:1px; pointer-events:none;
+      background:var(--glass-sheen);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude; opacity:.9;
     }
-    .appbar {
-      max-width:1400px; margin:0 auto; padding:18px var(--gutter);
-      display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+
+    /* --- Scene ---------------------------------------------------- */
+    .app { position:fixed; inset:0; }
+    .stage {
+      position:absolute; inset:0; overflow:hidden; background:var(--scene);
+      background-image:
+        radial-gradient(42% 52% at 18% 22%, var(--blob-1), transparent 70%),
+        radial-gradient(38% 46% at 86% 16%, var(--blob-2), transparent 70%),
+        radial-gradient(46% 50% at 78% 92%, var(--blob-3), transparent 70%),
+        radial-gradient(40% 44% at 34% 96%, var(--blob-4), transparent 70%);
     }
-    .brand { display:flex; align-items:center; gap:14px; flex:1 1 280px; min-width:0; }
+    .canvas { position:absolute; inset:0; touch-action:none; cursor:grab; }
+    .canvas:active { cursor:grabbing; }
+    .canvas canvas { width:100%; height:100%; display:block; }
+    .stage-error { position:absolute; inset:0; display:grid; place-items:center; padding:24px; }
+
+    /* Floating layers sit right of the panel, and slide left with it. */
+    .float { position:absolute; z-index:10; display:flex; align-items:center; gap:10px;
+      transition:left .5s var(--ease), right .5s var(--ease), transform .5s var(--ease), opacity .3s var(--ease); }
+    .f-brand { top:var(--gap); left:var(--gap); height:52px; padding:0 18px 0 8px; border-radius:999px; gap:11px; }
+    .f-tools { top:var(--gap); right:var(--gap); }
+    .f-notes { top:calc(var(--gap) + 66px); left:calc(var(--pw) + var(--gap) * 2); right:var(--gap);
+      justify-content:center; pointer-events:none; flex-direction:column; }
+    .f-notes > * { pointer-events:auto; width:min(520px, 100%); }
+    .f-stats { bottom:var(--gap); left:calc(var(--pw) + var(--gap) * 2); }
+    .f-aside { bottom:var(--gap); right:var(--gap); }
+    .app.immersive .f-notes, .app.immersive .f-stats { left:var(--gap); }
+
     .brand-mark {
-      width:46px; height:46px; flex-shrink:0; border-radius:14px; display:grid; place-items:center;
-      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+      width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex-shrink:0; color:#fff;
+      background:linear-gradient(160deg, #5ac8fa, var(--blue) 55%, var(--indigo));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 4px 10px -2px rgba(0,122,255,.45);
     }
-    .brand-mark svg { width:28px; height:28px; }
-    .header-content { display:flex; flex-direction:column; gap:3px; min-width:0; }
-    header h1 { margin:0; font-size:19px; font-weight:600; letter-spacing:.2px; }
-    header .hint { color:rgba(255,255,255,.58); font-size:12px; font-weight:300; }
-    #language-selector { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-    #language-selector > div > span { font-size:12px; color:rgba(255,255,255,.55); font-weight:400; }
+    .brand-mark svg { width:21px; height:21px; }
+    .brand h1 { margin:0; font-size:15px; font-weight:650; letter-spacing:-.015em; white-space:nowrap; }
+    .brand .sub { color:var(--label-2); font-size:11.5px; white-space:nowrap; }
+    .brand-text { display:flex; flex-direction:column; gap:1px; min-width:0; }
 
-    /* --- Dropdowns ----------------------------------------------- */
-    .custom-select-wrapper { position:relative; width:188px; }
-    .custom-select-button {
-      width:100%; border:1px solid rgba(255,255,255,.16); border-radius:var(--r); padding:9px 12px;
-      background:rgba(255,255,255,.07); color:#fff; display:flex; align-items:center;
-      justify-content:space-between; gap:8px; cursor:pointer;
-      transition:background .16s var(--ease), border-color .16s var(--ease);
-      font-family:inherit; font-weight:500; font-size:12.5px;
+    /* --- Panel ---------------------------------------------------- */
+    .panel {
+      position:absolute; z-index:9; top:calc(var(--gap) + 52px + 12px); left:var(--gap); bottom:var(--gap); width:var(--pw);
+      border-radius:var(--r-panel); display:flex; flex-direction:column; overflow:hidden;
+      transition:transform .55s var(--ease), opacity .35s var(--ease);
     }
-    .custom-select-button:hover { background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.28); }
-    .custom-select-button:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(255,255,255,.22); }
-    .custom-select-label { display:flex; align-items:center; gap:9px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .custom-select-arrow { width:15px; height:15px; opacity:.65; flex-shrink:0; }
-    .custom-select-menu, .select-menu {
-      position:absolute; z-index:2000; margin-top:6px; width:100%; max-height:280px; overflow:auto;
-      border-radius:14px; border:1px solid var(--line); background:var(--surface);
-      box-shadow:var(--sh-2); display:none; padding:6px;
-    }
-    .custom-select-menu.open, .select-menu.open { display:block; }
-    .custom-select-option, .select-option {
-      width:100%; text-align:left; padding:9px 10px; cursor:pointer; border-radius:var(--r-sm);
-      display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink);
-      border:none; background:none; font-family:inherit; font-weight:500;
-      transition:background .14s var(--ease);
-    }
-    .custom-select-option:hover, .select-option:hover { background:var(--surface-2); }
-    .custom-select-option.selected, .select-option.selected { background:var(--ink); color:#fff; }
-    .flag-icon {
-      width:22px; height:16px; object-fit:cover; display:inline-block; border-radius:3px;
-      box-shadow:0 0 0 1px rgba(0,0,0,.12);
-    }
+    .app.immersive .panel { transform:translateX(calc(-100% - var(--gap) * 2)); opacity:0; pointer-events:none; }
+    .panel-scroll { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:10px 10px 12px; position:relative; z-index:1;
+      mask-image:linear-gradient(transparent, #000 10px, #000 calc(100% - 14px), transparent);
+      -webkit-mask-image:linear-gradient(transparent, #000 10px, #000 calc(100% - 14px), transparent); }
+    .panel-foot { padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; position:relative; z-index:1;
+      border-top:0.5px solid var(--sep); }
 
-    main { padding:var(--gutter) var(--gutter) 40px; max-width:1400px; margin:0 auto; }
+    .files { display:flex; flex-wrap:wrap; gap:6px; }
+    .file { display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 9px 0 7px; border-radius:999px;
+      background:var(--fill); font-size:11.5px; font-weight:500; color:var(--label-2); }
+    .file svg { width:13px; height:13px; }
 
-    /* --- Surfaces ------------------------------------------------ */
-    .card {
-      background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
-      padding:20px; margin-bottom:18px; box-shadow:var(--sh-1);
-    }
-    .card h2 {
-      margin:0 0 16px; font-size:11.5px; font-weight:700; letter-spacing:.14em;
-      text-transform:uppercase; color:var(--muted);
-      display:flex; align-items:center; gap:9px;
-    }
-    .card h2::before {
-      content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0;
-    }
-    .row { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
-    .col { flex:1 1 340px; min-width:0; }
-    .col-wide { flex:1.35 1 420px; min-width:0; }
-    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0 16px; }
+    /* Inset grouped sections, Settings style. */
+    .sec { background:var(--card); border-radius:var(--r-card); margin-bottom:8px; overflow:hidden;
+      box-shadow:0 0 0 0.5px var(--sep) inset; }
+    .sec-head { width:100%; display:flex; align-items:center; gap:11px; padding:11px 14px 11px 11px;
+      background:none; border:none; cursor:pointer; text-align:left; border-radius:var(--r-card);
+      transition:background .2s var(--ease); }
+    .sec-head:hover { background:var(--fill); }
+    .sec-head:active { background:var(--fill-2); }
+    .sec-head:focus-visible { box-shadow:inset var(--ring); }
+    .sec-ico { width:29px; height:29px; border-radius:8px; display:grid; place-items:center; flex-shrink:0; color:#fff;
+      background:var(--c, var(--blue)); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.12); }
+    .sec-ico svg { width:17px; height:17px; }
+    .sec-title { font-weight:600; font-size:14px; letter-spacing:-.01em; flex-shrink:0; }
+    .sec-val { margin-left:auto; color:var(--label-2); font-size:12.5px; font-variant-numeric:tabular-nums;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; text-align:right; }
+    .sec-chev { width:15px; height:15px; color:var(--label-3); flex-shrink:0; transition:transform .35s var(--ease); }
+    .sec.open .sec-chev { transform:rotate(180deg); }
+    .sec-body { padding:4px 14px 16px; display:flex; flex-direction:column; gap:14px;
+      animation:reveal .35s var(--ease); }
+    @keyframes reveal { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
 
-    /* --- Fields -------------------------------------------------- */
-    .field { margin-bottom:16px; }
-    .field:last-child { margin-bottom:0; }
-    label { display:block; font-size:12.5px; margin-bottom:7px; color:var(--ink-2); font-weight:600; }
-    input[type="number"], input[type="text"], .select-button {
-      width:100%; padding:10px 12px; border:1px solid var(--line-strong); border-radius:var(--r);
-      font-family:inherit; font-size:14px; font-weight:400; background:var(--surface); color:var(--ink);
-      transition:border-color .15s var(--ease), box-shadow .15s var(--ease), background .15s var(--ease);
-    }
-    input[type="number"] { font-variant-numeric:tabular-nums; }
-    input[type="text"] { -webkit-appearance:none; appearance:none; }
-    input[type="text"]::placeholder { color:var(--muted); }
-    input[type="number"]:hover, input[type="text"]:hover, .select-button:hover { border-color:#bcc3ce; }
-    input[type="number"]:focus, input[type="text"]:focus, .select-button:focus-visible {
-      outline:none; border-color:var(--ink); box-shadow:var(--ring);
-    }
-    .select-wrapper { position:relative; }
-    .select-button {
-      display:flex; align-items:center; justify-content:space-between; gap:8px;
-      cursor:pointer; text-align:left; font-weight:500;
-    }
-    .select-wrapper.open .select-button { border-color:var(--ink); box-shadow:var(--ring); }
-    .select-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .select-arrow {
-      width:16px; height:16px; flex-shrink:0; color:var(--muted);
-      transition:transform .18s var(--ease);
-    }
-    .select-wrapper.open .select-arrow { transform:rotate(180deg); }
-    .hint { font-size:12px; color:var(--muted); font-weight:400; line-height:1.5; }
-    .locked {
-      display:inline-flex; align-items:center; gap:5px; margin-left:7px; padding:1px 7px;
-      border-radius:999px; background:var(--surface-3); color:var(--ink-2);
-      font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
-    }
+    /* --- Controls ------------------------------------------------- */
+    .lbl { display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:12px; font-weight:500; color:var(--label-2); margin:0 0 6px; }
+    .lbl .aside { font-family:var(--mono); font-size:10.5px; color:var(--label-3); }
+    .hint { font-size:11.5px; color:var(--label-2); line-height:1.45; margin:0; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
 
+    .num { display:flex; align-items:center; height:34px; border-radius:var(--r-ctl); background:var(--fill);
+      transition:box-shadow .2s var(--ease), background .2s var(--ease); overflow:hidden; }
+    .num:hover { background:var(--fill-2); }
+    .num:focus-within { box-shadow:var(--ring); background:var(--card); }
+    .num input { flex:1; min-width:0; height:100%; border:none; background:none; padding:0 0 0 11px;
+      font:500 13.5px/1 var(--font); color:var(--label); font-variant-numeric:tabular-nums;
+      -moz-appearance:textfield; appearance:textfield; }
+    .num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+    .num input:focus { outline:none; }
+    .num .unit { padding:0 6px 0 2px; color:var(--label-3); font-size:11.5px; }
+    .num .step { width:26px; height:100%; border:none; background:none; color:var(--label-2); cursor:pointer;
+      display:grid; place-items:center; flex-shrink:0; transition:background .15s var(--ease), color .15s; }
+    .num .step:hover { color:var(--blue); }
+    .num .step:active { background:var(--fill-2); }
+    .num .step svg { width:12px; height:12px; }
 
-    /* --- Switches ------------------------------------------------ */
-    .checkline { display:flex; align-items:center; gap:11px; margin-bottom:10px; }
-    .checkline input[type="checkbox"] {
-      appearance:none; -webkit-appearance:none; margin:0; flex-shrink:0; position:relative;
-      width:40px; height:22px; border-radius:999px; border:none; background:#d6dae1; cursor:pointer;
-      transition:background .18s var(--ease);
-    }
-    .checkline input[type="checkbox"]::after {
-      content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
-      background:#fff; box-shadow:0 1px 3px rgba(16,24,40,.3); transition:transform .18s var(--ease);
-    }
-    .checkline input[type="checkbox"]:checked { background:var(--ink); }
-    .checkline input[type="checkbox"]:checked::after { transform:translateX(18px); }
-    .checkline input[type="checkbox"]:focus-visible { outline:none; box-shadow:var(--ring); }
-    .checkline label { margin:0; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; }
-    .checkgrid { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin-top:4px; }
-    .seg { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
-    .seg button {
-      flex:1 1 auto; min-height:34px; padding:6px 10px; border-radius:var(--r-sm);
-      border:1px solid var(--line-strong); background:var(--surface); color:var(--ink);
-      font:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
-    }
-    .seg button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+    input[type="text"].txt { width:100%; height:34px; padding:0 11px; border:none; border-radius:var(--r-ctl);
+      font:500 13.5px var(--font); color:var(--label); background:var(--fill);
+      transition:box-shadow .2s var(--ease), background .2s var(--ease); }
+    input[type="text"].txt::placeholder { color:var(--label-3); font-weight:400; }
+    input[type="text"].txt:hover { background:var(--fill-2); }
+    input[type="text"].txt:focus { outline:none; box-shadow:var(--ring); background:var(--card); }
 
-    /* --- Buttons ------------------------------------------------- */
-    .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-    .controls.bar { margin-top:14px; }
-    .btn {
-      --btn-bg:var(--ink); --btn-fg:#fff; --btn-bd:var(--ink);
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      min-height:40px; padding:10px 16px; border-radius:var(--r); border:1px solid var(--btn-bd);
-      background:var(--btn-bg); color:var(--btn-fg); cursor:pointer; box-shadow:var(--sh-1);
-      font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:.01em; white-space:nowrap;
-      transition:transform .12s var(--ease), box-shadow .16s var(--ease), background .16s var(--ease), border-color .16s var(--ease);
-    }
-    .btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:var(--sh-2); }
-    .btn:active:not(:disabled) { transform:translateY(0); box-shadow:var(--sh-1); }
-    .btn:focus-visible { outline:none; box-shadow:var(--ring-strong); }
-    .btn.secondary { --btn-bg:var(--surface); --btn-fg:var(--ink); --btn-bd:var(--line-strong); }
-    .btn.secondary:hover:not(:disabled) { --btn-bg:var(--surface-2); --btn-bd:#bcc3ce; }
-    .btn.grow { flex:1 1 160px; }
-    .btn svg { width:17px; height:17px; flex-shrink:0; }
-    .btn:disabled {
-      --btn-bg:var(--surface-2); --btn-fg:var(--muted); --btn-bd:var(--line);
-      cursor:not-allowed; box-shadow:none;
-    }
+    /* iOS slider: thin filled track, big white knob. */
+    .range { -webkit-appearance:none; appearance:none; width:100%; height:28px; background:none; margin:0; cursor:pointer; }
+    .range::-webkit-slider-runnable-track { height:4px; border-radius:999px;
+      background:linear-gradient(90deg, var(--blue) var(--pct,50%), var(--fill-3) var(--pct,50%)); }
+    .range::-moz-range-track { height:4px; border-radius:999px; background:var(--fill-3); }
+    .range::-moz-range-progress { height:4px; border-radius:999px; background:var(--blue); }
+    .range::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; margin-top:-9px;
+      background:#fff; border:none; box-shadow:0 0.5px 4px rgba(0,0,0,.12), 0 3px 8px rgba(0,0,0,.16), 0 0 0 0.5px rgba(0,0,0,.04);
+      transition:transform .25s var(--spring); }
+    .range::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:none;
+      box-shadow:0 0.5px 4px rgba(0,0,0,.12), 0 3px 8px rgba(0,0,0,.16); }
+    .range:active::-webkit-slider-thumb { transform:scale(1.15); }
+    .range:focus-visible::-webkit-slider-thumb { box-shadow:var(--ring); }
 
-    /* --- Read-outs ----------------------------------------------- */
-    .stat {
-      display:flex; justify-content:space-between; align-items:baseline; gap:14px;
-      padding:10px 0; border-bottom:1px solid var(--line); font-size:13px;
-    }
-    .stat:last-child,
-    .stat:has(+ .controls) { border-bottom:none; padding-bottom:0; }
-    .stat span { color:var(--muted); }
-    .stat b { font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; text-align:right; }
+    .dim { display:grid; grid-template-columns:minmax(0,1fr) 128px; gap:4px 12px; align-items:center; }
+    .dim .lbl { grid-column:1 / -1; margin:0; }
 
-    .alert {
-      display:flex; align-items:flex-start; gap:10px; line-height:1.45;
-      padding:12px 14px; border-radius:var(--r); border:1px solid;
-      font-size:13px; font-weight:500; margin-bottom:14px;
-    }
-    .alert::before {
-      content:''; width:6px; height:6px; margin-top:6px; border-radius:50%;
-      background:currentColor; flex-shrink:0; opacity:.85;
-    }
-    .alert.warn { background:#fffaeb; border-color:#fedf89; color:#93370d; }
-    .alert.err { background:#fef3f2; border-color:#fecdca; color:#b42318; }
+    /* Segmented control with a sliding thumb. */
+    .seg { position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:2px;
+      background:var(--fill); border-radius:10px; isolation:isolate; }
+    .seg .thumb { position:absolute; z-index:-1; top:2px; bottom:2px; left:2px; border-radius:8px; background:var(--thumb);
+      box-shadow:0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04), 0 0 0 0.5px rgba(0,0,0,.04);
+      transition:transform .4s var(--spring); }
+    .seg button { height:30px; border:none; border-radius:8px; background:none; cursor:pointer;
+      font-size:12.5px; font-weight:500; color:var(--label); display:flex; align-items:center; justify-content:center; gap:6px;
+      padding:0 8px; white-space:nowrap; transition:font-weight .1s; }
+    .seg button.on { font-weight:600; }
+    .seg button:focus-visible { box-shadow:var(--ring); }
+    .seg.glass { background:var(--glass); border-radius:999px; padding:3px; }
+    .seg.glass .thumb { top:3px; bottom:3px; left:3px; border-radius:999px; }
+    .seg.glass button { height:34px; padding:0 15px; border-radius:999px; }
 
-    /* --- 3D stage ------------------------------------------------ */
-    .stageBox { position:relative; aspect-ratio:16/11; }
-    .stage3d {
-      position:absolute; inset:0; border:1px solid var(--line); border-radius:14px; overflow:hidden;
-      background:var(--surface-3); touch-action:none; cursor:grab;
-    }
-    .stage3d.max {
-      position:fixed; inset:14px; z-index:3000; border-radius:var(--r-lg); box-shadow:var(--sh-pop);
-    }
-    .stage3d:active { cursor:grabbing; }
-    .stage3d canvas { width:100%; height:100%; display:block; }
-    .stageBackdrop {
-      position:fixed; inset:0; z-index:2900;
-      background:rgba(11,13,18,.58); backdrop-filter:blur(3px);
-    }
-    .expand {
-      position:absolute; top:12px; right:12px; width:36px; height:36px; padding:0; border-radius:50%;
-      display:flex; align-items:center; justify-content:center; cursor:pointer;
-      border:1px solid rgba(16,24,40,.1); background:rgba(255,255,255,.86); color:var(--ink);
-      box-shadow:var(--sh-1); backdrop-filter:blur(8px);
-      transition:background .15s var(--ease), transform .15s var(--ease);
-    }
-    .expand:hover { background:#fff; transform:translateY(-1px); }
-    .expand:focus-visible { outline:none; box-shadow:var(--ring-strong); }
-    .expand svg { width:18px; height:18px; }
+    /* Pattern swatches. */
+    .tiles { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+    .tile { display:flex; flex-direction:column; align-items:stretch; gap:5px; padding:4px 4px 6px; border:none;
+      border-radius:13px; background:var(--fill); cursor:pointer; font-size:11px; font-weight:500; color:var(--label-2);
+      text-align:center; line-height:1.2; transition:background .2s var(--ease), box-shadow .25s var(--ease), color .2s, transform .3s var(--spring); }
+    .tile svg { width:100%; height:auto; display:block; border-radius:9px; }
+    .tile .mat { fill:var(--label-3); transition:fill .2s var(--ease); }
+    .tile .air { fill:var(--glass-strong); }
+    .tile:hover { background:var(--fill-2); color:var(--label); }
+    .tile:active { transform:scale(.96); }
+    .tile.on { background:var(--blue-soft); box-shadow:0 0 0 2px var(--blue) inset; color:var(--blue); font-weight:600; }
+    .tile.on .mat { fill:var(--blue); }
+    .tile:focus-visible { box-shadow:var(--ring); }
+    .tile span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-    .swatch { display:flex; align-items:center; gap:10px; margin-top:12px; }
-    .swatch input[type="color"] {
-      width:46px; height:36px; padding:3px; border:1px solid var(--line-strong); border-radius:var(--r-sm);
-      background:var(--surface); cursor:pointer; flex-shrink:0;
-    }
-    .swatch input[type="color"]:focus-visible { outline:none; box-shadow:var(--ring); }
-    /* Two colours side by side, each with its own caption. */
-    .swatches { display:flex; flex-wrap:wrap; gap:16px; margin-top:4px; }
-    .swatches .swatch { margin-top:0; }
-    .swatches label { margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { height:28px; padding:0 11px; border-radius:999px; border:none; background:var(--fill);
+      font-size:12px; font-weight:500; color:var(--label); cursor:pointer; font-variant-numeric:tabular-nums;
+      transition:background .2s var(--ease), color .2s, transform .3s var(--spring); }
+    .chip:hover { background:var(--fill-2); }
+    .chip:active { transform:scale(.95); }
+    .chip.on { background:var(--blue); color:#fff; }
+    .chip:focus-visible { box-shadow:var(--ring); }
 
-    @media (max-width:640px) {
-      :root { --gutter:14px; }
-      .card { padding:16px; border-radius:16px; }
-      .appbar { padding:14px var(--gutter); }
-      .brand-mark { width:40px; height:40px; border-radius:12px; }
-      .brand-mark svg { width:24px; height:24px; }
-      header h1 { font-size:17px; }
-      .custom-select-wrapper { width:158px; }
-      .row { gap:14px; }
+    /* iOS switch. */
+    .switch { display:flex; align-items:center; gap:12px; cursor:pointer; user-select:none; }
+    .switch .sw-text { flex:1; min-width:0; }
+    .switch .sw-title { font-size:13.5px; font-weight:500; color:var(--label); }
+    .switch .sw-desc { font-size:11.5px; color:var(--label-2); margin-top:1px; }
+    .switch input { appearance:none; -webkit-appearance:none; margin:0; flex-shrink:0; position:relative; cursor:pointer;
+      width:44px; height:27px; border-radius:999px; background:var(--fill-3); transition:background .3s var(--ease); }
+    .switch input::after { content:''; position:absolute; top:2px; left:2px; width:23px; height:23px; border-radius:50%;
+      background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.15), 0 1px 1px rgba(0,0,0,.16), 0 0 0 0.5px rgba(0,0,0,.04);
+      transition:transform .35s var(--spring), width .2s var(--ease); }
+    .switch input:active::after { width:28px; }
+    .switch input:checked { background:var(--green); }
+    .switch input:checked::after { transform:translateX(17px); }
+    .switch input:checked:active::after { transform:translateX(12px); }
+    .switch input:focus-visible { box-shadow:var(--ring); }
+    .switch.disabled { opacity:.4; cursor:not-allowed; }
+    .switch.disabled input { cursor:not-allowed; }
+
+    /* Wall picker: plan view, each side a button. */
+    .walls { display:grid; grid-template-columns:68px 1fr 68px; grid-template-rows:36px 72px 36px; gap:6px; }
+    .walls .plan { grid-column:2; grid-row:2; border-radius:14px; display:grid; place-items:center;
+      color:var(--label-3); font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+      box-shadow:0 0 0 1.5px var(--fill-3) inset; background:var(--fill); }
+    .wallbtn { border:none; background:var(--fill); border-radius:11px; cursor:pointer; font-size:12px; font-weight:500;
+      color:var(--label); display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15;
+      padding:2px 4px; transition:background .2s var(--ease), color .2s, transform .3s var(--spring); }
+    .wallbtn small { font-family:var(--mono); font-size:9.5px; color:var(--label-3); }
+    .wallbtn:hover:not(:disabled) { background:var(--fill-2); }
+    .wallbtn:active:not(:disabled) { transform:scale(.95); }
+    .wallbtn.on { background:var(--blue); color:#fff; font-weight:600; }
+    .wallbtn.on small { color:rgba(255,255,255,.75); }
+    .wallbtn:focus-visible { box-shadow:var(--ring); }
+    .wallbtn:disabled { cursor:not-allowed; opacity:.4;
+      background-image:repeating-linear-gradient(45deg, transparent 0 5px, var(--fill-2) 5px 10px); }
+    .wallbtn.n { grid-column:2; grid-row:1; } .wallbtn.s { grid-column:2; grid-row:3; }
+    .wallbtn.w { grid-column:1; grid-row:2; } .wallbtn.e { grid-column:3; grid-row:2; }
+
+    .subcard { border-radius:16px; padding:12px; background:var(--fill); display:flex; flex-direction:column; gap:10px; }
+    .sub-head { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; }
+    .tag { font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; background:var(--blue); color:#fff; }
+    .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+    .swatch { display:flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 5px; border-radius:999px; background:var(--fill);
+      cursor:pointer; font-size:12px; font-weight:500; position:relative; transition:background .2s; }
+    .swatch:hover { background:var(--fill-2); }
+    .swatch .dot { width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.2), 0 1px 2px rgba(0,0,0,.15); }
+    .swatch input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+    .swatch:focus-within { box-shadow:var(--ring); }
+
+    .more { align-self:flex-start; border:none; background:none; padding:0; cursor:pointer; color:var(--blue);
+      font-size:13px; font-weight:500; display:inline-flex; align-items:center; gap:3px; }
+    .more svg { width:13px; height:13px; transition:transform .35s var(--ease); }
+    .more.open svg { transform:rotate(180deg); }
+
+    .note { display:flex; gap:10px; padding:11px 13px; border-radius:16px; font-size:12px; line-height:1.45;
+      background:var(--fill); color:var(--label); }
+    .note svg { width:17px; height:17px; flex-shrink:0; margin-top:0; color:var(--blue); }
+    .note.warn svg { color:var(--orange); }
+    .note.err svg { color:var(--red); }
+    .f-notes .note { background:var(--glass); border-radius:18px;
+      -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); box-shadow:var(--glass-shadow); border:0.5px solid var(--glass-edge); }
+
+    /* Primary action: a lit, tinted glass pill. */
+    .btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:9px; height:48px; padding:0 20px;
+      border-radius:999px; border:none; color:#fff; cursor:pointer; width:100%; overflow:hidden;
+      font-size:15px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--blue) 82%, #fff), var(--blue));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 8px 22px -8px color-mix(in srgb, var(--blue) 80%, transparent);
+      transition:transform .35s var(--spring), box-shadow .25s var(--ease), filter .2s; }
+    .btn::after { content:''; position:absolute; inset:0 0 50% 0; border-radius:999px 999px 40% 40%;
+      background:linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,0)); pointer-events:none; }
+    .btn:hover:not(:disabled) { filter:brightness(1.06); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 12px 28px -8px color-mix(in srgb, var(--blue) 85%, transparent); }
+    .btn:active:not(:disabled) { transform:scale(.97); }
+    .btn:focus-visible { box-shadow:var(--ring); }
+    .btn:disabled { background:var(--fill-2); color:var(--label-3); cursor:not-allowed; box-shadow:none; }
+    .btn:disabled::after { display:none; }
+    .btn svg { width:19px; height:19px; }
+
+    /* --- Floating tools ------------------------------------------- */
+    .cluster { display:flex; align-items:center; padding:3px; border-radius:999px; gap:2px; }
+    .iconbtn { width:38px; height:38px; display:grid; place-items:center; cursor:pointer; color:var(--label);
+      border-radius:999px; position:relative; padding:0; border:none; background:none;
+      transition:background .2s var(--ease), transform .3s var(--spring); }
+    .iconbtn:hover { background:var(--fill); }
+    .iconbtn:active { transform:scale(.9); }
+    .iconbtn:focus-visible { box-shadow:var(--ring); }
+    .iconbtn svg { width:18px; height:18px; }
+    .iconbtn .dot { width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.2); }
+    .iconbtn input[type="color"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+
+    .stats { display:flex; align-items:center; padding:6px 8px; border-radius:22px; }
+    .stats .st { padding:4px 12px; display:flex; flex-direction:column; gap:0; min-width:0; }
+    .stats .st + .st { box-shadow:-0.5px 0 0 var(--sep); }
+    .stats .st span { font-size:10.5px; font-weight:500; color:var(--label-2); white-space:nowrap; }
+    .stats .st b { font-size:13.5px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.01em; }
+    .orbit-hint { font-size:11.5px; color:var(--label-2); padding:10px 16px; border-radius:999px; }
+    .opener { display:flex; align-items:center; gap:12px; padding:6px 16px 6px 18px; border-radius:999px; min-width:280px; }
+    .opener .lbl { margin:0; white-space:nowrap; color:var(--label); font-weight:600; font-size:12.5px; }
+    .opener .range { flex:1; }
+    .opener b { font-size:12.5px; font-variant-numeric:tabular-nums; width:34px; text-align:right; font-weight:600; }
+
+    /* Language menu. */
+    .lang { position:relative; }
+    .lang-btn { height:38px; display:flex; align-items:center; gap:7px; padding:0 12px 0 10px; border-radius:999px; border:none;
+      background:none; cursor:pointer; font-size:13px; font-weight:500; transition:background .2s; }
+    .lang-btn:hover { background:var(--fill); }
+    .lang-btn:focus-visible { box-shadow:var(--ring); }
+    .lang-btn svg { width:13px; height:13px; color:var(--label-2); }
+    .lang-menu { position:absolute; right:0; top:calc(100% + 10px); width:196px; padding:6px; z-index:50; border-radius:20px;
+      background:var(--glass-strong); animation:pop .3s var(--spring); transform-origin:top right; }
+    @keyframes pop { from { opacity:0; transform:scale(.92); } to { opacity:1; transform:none; } }
+    .lang-opt { width:100%; display:flex; align-items:center; gap:10px; padding:8px 10px; border:none; background:none;
+      border-radius:12px; cursor:pointer; font-size:13.5px; font-weight:500; color:var(--label); text-align:left; }
+    .lang-opt:hover { background:var(--fill); }
+    .lang-opt.on { background:var(--blue); color:#fff; }
+    .flag { width:20px; height:14px; object-fit:cover; border-radius:3px; box-shadow:0 0 0 0.5px rgba(0,0,0,.2); }
+
+    .grabber { display:none; }
+
+    /* --- Narrow screens: the panel becomes a bottom sheet ---------- */
+    @media (max-width: 820px) {
+      :root { --gap:10px; --sheet:min(52vh, 560px); }
+      .app.sheet-min { --sheet:136px; }
+      .f-brand { height:46px; padding:0 14px 0 6px; }
+      .f-brand .sub { display:none; }
+      .brand-mark { width:34px; height:34px; }
+      .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; height:var(--sheet); border-radius:28px;
+        transition:transform .55s var(--ease), opacity .35s var(--ease), height .45s var(--ease); }
+      .app.immersive .panel { transform:translateY(calc(100% + 16px)); }
+      .grabber { display:flex; justify-content:center; align-items:center; height:22px; flex-shrink:0; width:100%;
+        border:none; background:none; cursor:pointer; position:relative; z-index:2; padding:0; }
+      .grabber::after { content:''; width:38px; height:5px; border-radius:999px; background:var(--fill-3); }
+      .grabber:focus-visible::after { box-shadow:var(--ring); }
+      .app.sheet-min .panel-scroll { display:none; }
+      .app.sheet-min .panel-foot { border-top:none; padding-top:2px; }
+      .panel-scroll { padding-top:0; }
+      .f-tools { left:auto; }
+      .f-tools > .seg.glass { position:fixed; top:calc(var(--gap) + 56px); left:50%; transform:translateX(-50%); }
+      .f-notes { left:var(--gap); top:calc(var(--gap) + 104px); }
+      .f-stats { left:var(--gap); right:var(--gap); bottom:calc(var(--sheet) + 16px); justify-content:center;
+        transition:bottom .45s var(--ease); }
+      .stats { padding:4px 6px; }
+      .stats .st { padding:3px 9px; }
+      .f-stats .stats .st:nth-child(n+4) { display:none; }
+      .f-aside { right:var(--gap); left:var(--gap); bottom:calc(var(--sheet) + 70px); justify-content:center;
+        transition:bottom .45s var(--ease); }
+      .opener { min-width:0; width:100%; max-width:420px; }
+      .orbit-hint { display:none; }
+      .app.immersive .f-stats { bottom:var(--gap); }
+      .app.immersive .f-aside { bottom:calc(var(--gap) + 58px); }
+      /* While the sheet is up, the little preview above it stays clear. */
+      .app:not(.sheet-min):not(.immersive) .f-stats,
+      .app:not(.sheet-min):not(.immersive) .f-aside { opacity:0; pointer-events:none; transform:translateY(10px); }
+      .lang-btn { padding:0 9px; }
+      .lang-btn .lang-name { display:none; }
+      .seg.glass button { padding:0 13px; height:32px; }
+      .iconbtn { width:36px; height:36px; }
+    }
+    @media (max-width: 560px) {
+      .f-brand { padding:0 6px; }
+      .f-brand .brand-text { display:none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition:none !important; animation:none !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      :root { --glass: var(--glass-strong); }
     }
   </style>
 
@@ -970,6 +1145,293 @@
   </script>
 
   <script>
+    // Strings for the redesigned panel, merged over the base tables above.
+    (function (I) {
+      function add(code, o) { I[code] = Object.assign(I[code] || {}, o); }
+
+      add('en', {
+        settings: 'Settings',
+        secSize: 'Size', secWalls: 'Walls', secHandles: 'Handles', secLabels: 'Labels', secLid: 'Lid',
+        dimX: 'Width', dimY: 'Length', dimZ: 'Height',
+        sizeHint: 'Inside: {0} × {1} × {2} mm.',
+        wallStyle: 'Wall style', styleHoneycomb: 'Honeycomb', styleSolid: 'Solid',
+        wallT: 'Thickness', cornerR: 'Corner radius', floorT: 'Floor', baseH: 'Bottom rim', rimH: 'Top rim',
+        cellS: 'Cell', ribS: 'Rib',
+        floorHoneycombDesc: 'Punch the same pattern through the base.',
+        moreOptions: 'More options', fewerOptions: 'Fewer options',
+        sideYP: 'Front', sideYN: 'Back', sideXN: 'Left', sideXP: 'Right',
+        planView: 'Top view', none: 'None',
+        hingeNoHandle: 'The hinge runs along the back wall, so it cannot have a handle.',
+        hingeNoFit: 'This box is too small for a hinge. The lid is shown loose instead.',
+        labelTextS: 'Text', labelWidthS: 'Card width',
+        labelNoRoomS: 'No room for the label holder on: {0}. Turn off the handle on that wall or make the box taller.',
+        lidNone: 'None', lidLoose: 'Loose', lidHinged: 'Hinged',
+        lidNoneHint: 'An open tray. Add a lid that sits loose in the mouth, or one hinged to the back wall.',
+        lidLooseHint: 'Drops into the mouth on the box\'s own fit, and another box still stacks on top.',
+        lidHingedHint: 'Hinged on the back wall, with a snap latch on the front. For the pin, use {0} mm of {1} mm filament. Print the lid flat on its foot and the box upright. Neither needs supports.',
+        lidTS: 'Thickness', lidClearS: 'Clearance',
+        lidGripDesc: 'A stadium slot to lift it by.',
+        lidHoneycombDesc: 'Lighter, and you can see what is inside.',
+        files: 'Files', fileBox: 'Box', fileLid: 'Lid', fileLabel: 'Label {0}',
+        openAngle: 'Lid', resetView: 'Reset view', modelColour: 'Model colour',
+        dragHint: 'Drag to orbit · scroll to zoom · Shift+drag to pan · double-click to reset'
+      });
+
+      add('pt', {
+        settings: 'Definições',
+        secSize: 'Medidas', secWalls: 'Paredes', secHandles: 'Pegas', secLabels: 'Etiquetas', secLid: 'Tampa',
+        dimX: 'Largura', dimY: 'Comprimento', dimZ: 'Altura',
+        sizeHint: 'Interior: {0} × {1} × {2} mm.',
+        wallStyle: 'Tipo de parede', styleHoneycomb: 'Colmeia', styleSolid: 'Lisa',
+        wallT: 'Espessura', cornerR: 'Raio dos cantos', floorT: 'Fundo', baseH: 'Aro inferior', rimH: 'Aro superior',
+        cellS: 'Célula', ribS: 'Nervura',
+        floorHoneycombDesc: 'Repete o padrão no fundo da caixa.',
+        moreOptions: 'Mais opções', fewerOptions: 'Menos opções',
+        sideYP: 'Frente', sideYN: 'Trás', sideXN: 'Esquerda', sideXP: 'Direita',
+        planView: 'Vista de cima', none: 'Nenhuma',
+        hingeNoHandle: 'A dobradiça ocupa a parede de trás, por isso esta não pode ter pega.',
+        hingeNoFit: 'A caixa é pequena demais para dobradiça. A tampa aparece solta.',
+        labelTextS: 'Texto', labelWidthS: 'Largura da etiqueta',
+        labelNoRoomS: 'Não há espaço para o porta-etiquetas em: {0}. Tira a pega dessa parede ou aumenta a altura da caixa.',
+        lidNone: 'Sem tampa', lidLoose: 'Solta', lidHinged: 'Com dobradiça',
+        lidNoneHint: 'Fica um tabuleiro aberto. Podes juntar uma tampa solta, que pousa na boca, ou uma presa à parede de trás.',
+        lidLooseHint: 'Encaixa na boca da caixa com o mesmo encaixe do empilhamento, e continua a dar para empilhar outra caixa por cima.',
+        lidHingedHint: 'Presa à parede de trás com uma dobradiça e fechada à frente com um trinco de mola. Para o eixo usa {0} mm de filamento de {1} mm. Imprime a tampa deitada sobre o pé e a caixa direita. Nenhuma precisa de suportes.',
+        lidTS: 'Espessura', lidClearS: 'Folga',
+        lidGripDesc: 'Uma ranhura oval para a levantar.',
+        lidHoneycombDesc: 'Fica mais leve e deixa ver o que está lá dentro.',
+        files: 'Ficheiros', fileBox: 'Caixa', fileLid: 'Tampa', fileLabel: 'Etiqueta {0}',
+        openAngle: 'Tampa', resetView: 'Repor vista', modelColour: 'Cor do modelo',
+        dragHint: 'Arrasta para rodar · roda para aproximar · Shift+arrasta para deslocar · duplo clique repõe'
+      });
+
+      add('es', {
+        settings: 'Ajustes',
+        secSize: 'Medidas', secWalls: 'Paredes', secHandles: 'Asas', secLabels: 'Etiquetas', secLid: 'Tapa',
+        dimX: 'Ancho', dimY: 'Largo', dimZ: 'Alto',
+        sizeHint: 'Interior: {0} × {1} × {2} mm.',
+        wallStyle: 'Tipo de pared', styleHoneycomb: 'Panal', styleSolid: 'Lisa',
+        wallT: 'Grosor', cornerR: 'Radio de esquinas', floorT: 'Fondo', baseH: 'Borde inferior', rimH: 'Borde superior',
+        cellS: 'Celda', ribS: 'Nervio',
+        floorHoneycombDesc: 'Repite el patrón en la base.',
+        moreOptions: 'Más opciones', fewerOptions: 'Menos opciones',
+        sideYP: 'Frente', sideYN: 'Detrás', sideXN: 'Izquierda', sideXP: 'Derecha',
+        planView: 'Vista superior', none: 'Ninguna',
+        hingeNoHandle: 'La bisagra va en la pared trasera, así que no puede llevar asa.',
+        hingeNoFit: 'La caja es demasiado pequeña para una bisagra. La tapa se muestra suelta.',
+        labelTextS: 'Texto', labelWidthS: 'Ancho de la etiqueta',
+        labelNoRoomS: 'No cabe el portaetiquetas en: {0}. Quita el asa de esa pared o haz la caja más alta.',
+        lidNone: 'Sin tapa', lidLoose: 'Suelta', lidHinged: 'Con bisagra',
+        lidNoneHint: 'Una bandeja abierta. Añade una tapa suelta que encaja en la boca o una con bisagra en la pared trasera.',
+        lidLooseHint: 'Encaja en la boca con el mismo ajuste de apilado, y otra caja sigue apilándose encima.',
+        lidHingedHint: 'Con bisagra en la pared trasera y cierre a presión delante. Como eje, usa {0} mm de filamento de {1} mm. Imprime la tapa plana sobre su pie y la caja de pie. Ninguna necesita soportes.',
+        lidTS: 'Grosor', lidClearS: 'Holgura',
+        lidGripDesc: 'Una ranura ovalada para levantarla.',
+        lidHoneycombDesc: 'Más ligera y deja ver el contenido.',
+        files: 'Archivos', fileBox: 'Caja', fileLid: 'Tapa', fileLabel: 'Etiqueta {0}',
+        openAngle: 'Tapa', resetView: 'Restablecer vista', modelColour: 'Color del modelo',
+        dragHint: 'Arrastra para girar · rueda para acercar · Mayús+arrastrar para mover · doble clic restablece'
+      });
+
+      add('fr', {
+        settings: 'Réglages',
+        secSize: 'Dimensions', secWalls: 'Parois', secHandles: 'Poignées', secLabels: 'Étiquettes', secLid: 'Couvercle',
+        dimX: 'Largeur', dimY: 'Longueur', dimZ: 'Hauteur',
+        sizeHint: 'Intérieur : {0} × {1} × {2} mm.',
+        wallStyle: 'Type de paroi', styleHoneycomb: 'Nid d\'abeille', styleSolid: 'Pleine',
+        wallT: 'Épaisseur', cornerR: 'Rayon des coins', floorT: 'Fond', baseH: 'Bord inférieur', rimH: 'Bord supérieur',
+        cellS: 'Cellule', ribS: 'Nervure',
+        floorHoneycombDesc: 'Reprend le motif dans le fond.',
+        moreOptions: 'Plus d\'options', fewerOptions: 'Moins d\'options',
+        sideYP: 'Avant', sideYN: 'Arrière', sideXN: 'Gauche', sideXP: 'Droite',
+        planView: 'Vue de dessus', none: 'Aucune',
+        hingeNoHandle: 'La charnière occupe la paroi arrière, qui ne peut donc pas avoir de poignée.',
+        hingeNoFit: 'Boîte trop petite pour une charnière : le couvercle est affiché libre.',
+        labelTextS: 'Texte', labelWidthS: 'Largeur de l\'étiquette',
+        labelNoRoomS: 'Pas de place pour le porte-étiquette sur : {0}. Retirez la poignée de cette paroi ou agrandissez la hauteur.',
+        lidNone: 'Aucun', lidLoose: 'Libre', lidHinged: 'À charnière',
+        lidNoneHint: 'Un bac ouvert. Ajoutez un couvercle libre posé dans l\'ouverture, ou un couvercle à charnière sur la paroi arrière.',
+        lidLooseHint: 'S\'emboîte dans l\'ouverture comme une boîte empilée, et une autre boîte s\'empile toujours dessus.',
+        lidHingedHint: 'Charnière sur la paroi arrière, loquet à clip à l\'avant. Pour l\'axe, utilisez {0} mm de filament de {1} mm. Imprimez le couvercle à plat sur son pied et la boîte debout. Aucune pièce n\'a besoin de supports.',
+        lidTS: 'Épaisseur', lidClearS: 'Jeu',
+        lidGripDesc: 'Une fente oblongue pour le soulever.',
+        lidHoneycombDesc: 'Plus léger, et le contenu reste visible.',
+        files: 'Fichiers', fileBox: 'Boîte', fileLid: 'Couvercle', fileLabel: 'Étiquette {0}',
+        openAngle: 'Couvercle', resetView: 'Réinitialiser la vue', modelColour: 'Couleur du modèle',
+        dragHint: 'Glisser pour tourner · molette pour zoomer · Maj+glisser pour déplacer · double-clic pour réinitialiser'
+      });
+
+      add('de', {
+        settings: 'Einstellungen',
+        secSize: 'Maße', secWalls: 'Wände', secHandles: 'Griffe', secLabels: 'Etiketten', secLid: 'Deckel',
+        dimX: 'Breite', dimY: 'Länge', dimZ: 'Höhe',
+        sizeHint: 'Innen: {0} × {1} × {2} mm.',
+        wallStyle: 'Wandart', styleHoneycomb: 'Waben', styleSolid: 'Geschlossen',
+        wallT: 'Stärke', cornerR: 'Eckenradius', floorT: 'Boden', baseH: 'Unterer Rand', rimH: 'Oberer Rand',
+        cellS: 'Zelle', ribS: 'Steg',
+        floorHoneycombDesc: 'Das gleiche Muster auch im Boden.',
+        moreOptions: 'Mehr Optionen', fewerOptions: 'Weniger Optionen',
+        sideYP: 'Vorne', sideYN: 'Hinten', sideXN: 'Links', sideXP: 'Rechts',
+        planView: 'Draufsicht', none: 'Keine',
+        hingeNoHandle: 'Das Scharnier sitzt an der Rückwand, daher kann sie keinen Griff haben.',
+        hingeNoFit: 'Die Box ist zu klein für ein Scharnier. Der Deckel wird lose gezeigt.',
+        labelTextS: 'Text', labelWidthS: 'Etikettbreite',
+        labelNoRoomS: 'Kein Platz für den Etiketthalter an: {0}. Entferne dort den Griff oder mache die Box höher.',
+        lidNone: 'Kein', lidLoose: 'Lose', lidHinged: 'Mit Scharnier',
+        lidNoneHint: 'Eine offene Schale. Füge einen losen Deckel hinzu, der in der Öffnung sitzt, oder einen mit Scharnier an der Rückwand.',
+        lidLooseHint: 'Sitzt mit derselben Passung wie beim Stapeln in der Öffnung, und eine weitere Box lässt sich daraufstapeln.',
+        lidHingedHint: 'Scharnier an der Rückwand, Schnappverschluss vorne. Als Achse dient ein {0} mm langes Stück {1}-mm-Filament. Drucke den Deckel flach auf seinem Fuß und die Box aufrecht. Beide brauchen keine Stützen.',
+        lidTS: 'Stärke', lidClearS: 'Spiel',
+        lidGripDesc: 'Ein Langloch zum Anheben.',
+        lidHoneycombDesc: 'Leichter, und der Inhalt bleibt sichtbar.',
+        files: 'Dateien', fileBox: 'Box', fileLid: 'Deckel', fileLabel: 'Etikett {0}',
+        openAngle: 'Deckel', resetView: 'Ansicht zurücksetzen', modelColour: 'Modellfarbe',
+        dragHint: 'Ziehen zum Drehen · Mausrad zum Zoomen · Umschalt+Ziehen zum Verschieben · Doppelklick setzt zurück'
+      });
+
+      add('it', {
+        settings: 'Impostazioni',
+        secSize: 'Misure', secWalls: 'Pareti', secHandles: 'Maniglie', secLabels: 'Etichette', secLid: 'Coperchio',
+        dimX: 'Larghezza', dimY: 'Lunghezza', dimZ: 'Altezza',
+        sizeHint: 'Interno: {0} × {1} × {2} mm.',
+        wallStyle: 'Tipo di parete', styleHoneycomb: 'Nido d\'ape', styleSolid: 'Piena',
+        wallT: 'Spessore', cornerR: 'Raggio angoli', floorT: 'Fondo', baseH: 'Bordo inferiore', rimH: 'Bordo superiore',
+        cellS: 'Cella', ribS: 'Nervatura',
+        floorHoneycombDesc: 'Ripete il motivo anche sul fondo.',
+        moreOptions: 'Altre opzioni', fewerOptions: 'Meno opzioni',
+        sideYP: 'Fronte', sideYN: 'Retro', sideXN: 'Sinistra', sideXP: 'Destra',
+        planView: 'Vista dall\'alto', none: 'Nessuna',
+        hingeNoHandle: 'La cerniera occupa la parete posteriore, quindi non può avere la maniglia.',
+        hingeNoFit: 'La scatola è troppo piccola per una cerniera: il coperchio è mostrato libero.',
+        labelTextS: 'Testo', labelWidthS: 'Larghezza etichetta',
+        labelNoRoomS: 'Non c\'è spazio per il portaetichette su: {0}. Togli la maniglia da quella parete o alza la scatola.',
+        lidNone: 'Nessuno', lidLoose: 'Libero', lidHinged: 'A cerniera',
+        lidNoneHint: 'Un vassoio aperto. Aggiungi un coperchio libero che si appoggia nell\'imboccatura o uno a cerniera sulla parete posteriore.',
+        lidLooseHint: 'Si incastra nell\'imboccatura come una scatola impilata, e un\'altra scatola si impila ancora sopra.',
+        lidHingedHint: 'Cerniera sulla parete posteriore, chiusura a scatto davanti. Come perno usa {0} mm di filamento da {1} mm. Stampa il coperchio piatto sul suo piede e la scatola in piedi. Nessuno dei due richiede supporti.',
+        lidTS: 'Spessore', lidClearS: 'Gioco',
+        lidGripDesc: 'Un\'asola per sollevarlo.',
+        lidHoneycombDesc: 'Più leggero, e il contenuto resta visibile.',
+        files: 'File', fileBox: 'Scatola', fileLid: 'Coperchio', fileLabel: 'Etichetta {0}',
+        openAngle: 'Coperchio', resetView: 'Ripristina vista', modelColour: 'Colore del modello',
+        dragHint: 'Trascina per ruotare · rotella per zoom · Maiusc+trascina per spostare · doppio clic per ripristinare'
+      });
+
+      add('zh', {
+        settings: '设置',
+        secSize: '尺寸', secWalls: '侧壁', secHandles: '把手', secLabels: '标签', secLid: '盖子',
+        dimX: '宽度', dimY: '长度', dimZ: '高度',
+        sizeHint: '内部：{0} × {1} × {2} mm。',
+        wallStyle: '侧壁样式', styleHoneycomb: '蜂窝', styleSolid: '实心',
+        wallT: '厚度', cornerR: '圆角半径', floorT: '底板', baseH: '下边框', rimH: '上边框',
+        cellS: '孔格', ribS: '筋宽',
+        floorHoneycombDesc: '底板也打出同样的图案。',
+        moreOptions: '更多选项', fewerOptions: '收起选项',
+        sideYP: '前', sideYN: '后', sideXN: '左', sideXP: '右',
+        planView: '俯视图', none: '无',
+        hingeNoHandle: '铰链安装在后壁，所以后壁不能加把手。',
+        hingeNoFit: '盒子太小，装不下铰链，盖子按活动盖显示。',
+        labelTextS: '文字', labelWidthS: '标签宽度',
+        labelNoRoomS: '以下侧壁放不下标签座：{0}。请取消该侧壁的把手，或加高盒子。',
+        lidNone: '无盖', lidLoose: '活动盖', lidHinged: '铰链盖',
+        lidNoneHint: '开口托盘。可以加一个放在盒口里的活动盖，或一个装在后壁上的铰链盖。',
+        lidLooseHint: '用与堆叠相同的配合卡入盒口，上面仍可再叠一个盒子。',
+        lidHingedHint: '后壁装铰链，前面用卡扣锁住。销轴用一段 {0} mm 长、{1} mm 粗的耗材。盖子平放、底脚朝下打印，盒子正放打印，都不需要支撑。',
+        lidTS: '厚度', lidClearS: '间隙',
+        lidGripDesc: '一个长圆形开口，方便抬起。',
+        lidHoneycombDesc: '更轻，还能看到里面的东西。',
+        files: '文件', fileBox: '盒子', fileLid: '盖子', fileLabel: '标签 {0}',
+        openAngle: '盖子', resetView: '重置视角', modelColour: '模型颜色',
+        dragHint: '拖动旋转 · 滚轮缩放 · Shift+拖动平移 · 双击重置'
+      });
+
+      add('ja', {
+        settings: '設定',
+        secSize: 'サイズ', secWalls: '側壁', secHandles: '取っ手', secLabels: 'ラベル', secLid: 'フタ',
+        dimX: '幅', dimY: '奥行き', dimZ: '高さ',
+        sizeHint: '内寸：{0} × {1} × {2} mm',
+        wallStyle: '側壁のタイプ', styleHoneycomb: 'ハニカム', styleSolid: 'ソリッド',
+        wallT: '厚さ', cornerR: '角の半径', floorT: '底', baseH: '下リム', rimH: '上リム',
+        cellS: 'セル', ribS: 'リブ',
+        floorHoneycombDesc: '底にも同じパターンを開けます。',
+        moreOptions: '詳細設定', fewerOptions: '閉じる',
+        sideYP: '前', sideYN: '後', sideXN: '左', sideXP: '右',
+        planView: '上面図', none: 'なし',
+        hingeNoHandle: '背面の壁にはヒンジが付くため、取っ手は付けられません。',
+        hingeNoFit: 'ヒンジを付けるには箱が小さすぎます。フタは置くだけのタイプで表示しています。',
+        labelTextS: 'テキスト', labelWidthS: 'ラベル幅',
+        labelNoRoomS: '次の壁にはラベルホルダーが収まりません：{0}。その壁の取っ手を外すか、箱を高くしてください。',
+        lidNone: 'なし', lidLoose: '置くだけ', lidHinged: 'ヒンジ付き',
+        lidNoneHint: '開いたトレイです。口に置くだけのフタか、背面にヒンジで付くフタを追加できます。',
+        lidLooseHint: 'スタック時と同じはめ合いで口に収まり、上にさらに箱を積めます。',
+        lidHingedHint: '背面にヒンジ、前面にスナップ留め。ピンには {1} mm フィラメントを {0} mm に切って使います。フタは脚を下に平置き、箱は正立で印刷します。どちらもサポート不要です。',
+        lidTS: '厚さ', lidClearS: 'クリアランス',
+        lidGripDesc: '持ち上げ用の長円スロット。',
+        lidHoneycombDesc: '軽くなり、中身も見えます。',
+        files: 'ファイル', fileBox: '箱', fileLid: 'フタ', fileLabel: 'ラベル {0}',
+        openAngle: 'フタ', resetView: '視点をリセット', modelColour: 'モデルの色',
+        dragHint: 'ドラッグで回転 · ホイールでズーム · Shift+ドラッグで移動 · ダブルクリックでリセット'
+      });
+    })(window.I18N);
+  </script>
+
+  <script>
+    // Wall patterns.
+    (function (I) {
+      var T = {
+        en: ['Pattern', 'Honeycomb', 'Diamond', 'Circles', 'Triangles', 'Fluted', 'Brick', 'Solid',
+             'Perforated floor', 'Same pattern as the walls.', 'Perforated lid', 'Same pattern as the walls. Lighter, and you can see inside.'],
+        pt: ['Padrão', 'Colmeia', 'Losangos', 'Círculos', 'Triângulos', 'Canelado', 'Tijolo', 'Lisa',
+             'Fundo perfurado', 'Usa o mesmo padrão das paredes.', 'Tampa perfurada', 'Usa o mesmo padrão das paredes. Fica mais leve e deixa ver o que está dentro.'],
+        es: ['Patrón', 'Panal', 'Rombos', 'Círculos', 'Triángulos', 'Acanalado', 'Ladrillo', 'Lisa',
+             'Fondo perforado', 'El mismo patrón que las paredes.', 'Tapa perforada', 'El mismo patrón que las paredes. Más ligera y deja ver el contenido.'],
+        fr: ['Motif', 'Nid d\'abeille', 'Losanges', 'Cercles', 'Triangles', 'Cannelé', 'Brique', 'Pleine',
+             'Fond perforé', 'Même motif que les parois.', 'Couvercle perforé', 'Même motif que les parois. Plus léger, et le contenu reste visible.'],
+        de: ['Muster', 'Waben', 'Rauten', 'Kreise', 'Dreiecke', 'Kanneliert', 'Ziegel', 'Geschlossen',
+             'Gelochter Boden', 'Gleiches Muster wie die Wände.', 'Gelochter Deckel', 'Gleiches Muster wie die Wände. Leichter, und der Inhalt bleibt sichtbar.'],
+        it: ['Motivo', 'Nido d\'ape', 'Rombi', 'Cerchi', 'Triangoli', 'Scanalato', 'Mattoni', 'Piena',
+             'Fondo forato', 'Stesso motivo delle pareti.', 'Coperchio forato', 'Stesso motivo delle pareti. Più leggero, e il contenuto resta visibile.'],
+        zh: ['图案', '蜂窝', '菱形', '圆孔', '三角', '竖槽', '砖纹', '实心',
+             '镂空底板', '与侧壁相同的图案。', '镂空盖子', '与侧壁相同的图案。更轻，还能看到里面。'],
+        ja: ['パターン', 'ハニカム', 'ダイヤ', 'サークル', 'トライアングル', 'フルート', 'ブリック', 'ソリッド',
+             '穴あきの底', '側壁と同じパターン。', '穴あきのフタ', '側壁と同じパターン。軽くなり、中身も見えます。']
+      };
+      var HH = {
+        en: 'Made-to-measure organizer boxes for 3D printing', pt: 'Caixas organizadoras à medida para impressão 3D',
+        es: 'Cajas organizadoras a medida para impresión 3D', fr: 'Boîtes de rangement sur mesure pour l\'impression 3D',
+        de: 'Maßgefertigte Sortierboxen für den 3D-Druck', it: 'Scatole organizer su misura per la stampa 3D',
+        zh: '可定制尺寸的 3D 打印收纳盒', ja: '3D プリント用のオーダーメイド収納ボックス'
+      };
+      var TH = {
+        en: ['Appearance', 'Automatic', 'Light', 'Dark'], pt: ['Aspeto', 'Automático', 'Claro', 'Escuro'],
+        es: ['Apariencia', 'Automático', 'Claro', 'Oscuro'], fr: ['Apparence', 'Automatique', 'Clair', 'Sombre'],
+        de: ['Darstellung', 'Automatisch', 'Hell', 'Dunkel'], it: ['Aspetto', 'Automatico', 'Chiaro', 'Scuro'],
+        zh: ['外观', '自动', '浅色', '深色'], ja: ['外観', '自動', 'ライト', 'ダーク']
+      };
+      var R = {
+        en: ['Turn pattern on floor and lid', 'Rotate it 90° on the flat plates.'],
+        pt: ['Rodar padrão no fundo e tampa', 'Roda o padrão 90° nas peças planas.'],
+        es: ['Girar patrón en fondo y tapa', 'Gíralo 90° en las piezas planas.'],
+        fr: ['Tourner le motif du fond et du couvercle', 'Le fait pivoter de 90° sur les pièces plates.'],
+        de: ['Muster in Boden und Deckel drehen', 'Um 90° gedreht auf den flachen Teilen.'],
+        it: ['Ruota il motivo su fondo e coperchio', 'Lo ruota di 90° sulle parti piane.'],
+        zh: ['旋转底板和盖子的图案', '在平板上旋转 90°。'],
+        ja: ['底とフタのパターンを回転', '平らな部品で 90° 回転します。']
+      };
+      Object.keys(T).forEach(function (code) {
+        var v = T[code];
+        I[code] = Object.assign(I[code] || {}, {
+          wallPattern: v[0], patHex: v[1], patDiamond: v[2], patRound: v[3], patTriangle: v[4],
+          patSlots: v[5], patBrick: v[6], patSolid: v[7],
+          floorHoneycomb: v[8], floorHoneycombDesc: v[9], lidHoneycomb: v[10], lidHoneycombDesc: v[11],
+          plateRotate: R[code][0], plateRotateDesc: R[code][1],
+          theme: TH[code][0], theme_auto: TH[code][1], theme_light: TH[code][2], theme_dark: TH[code][3],
+          headerHint: HH[code]
+        });
+      });
+    })(window.I18N);
+  </script>
+  <script>
     // ---------------------------------------------------------------
     // Box engine
     //
@@ -997,18 +1459,89 @@
         cornerSteps: 20,     // samples per corner arc
         blendSteps: 5,       // extra samples at each end of a straight run
         floorHoneycomb: false,
+        wallHoneycomb: true, // false leaves the walls solid between the rims
         handleXP: false, handleXN: false, handleYP: false, handleYN: false,
         labelXP: false, labelXN: false, labelYP: false, labelYN: false,
         withLid: false,
         lidT: 4,             // plate above the shoulder, recess included
         lidClear: 0.3,       // how much the foot is taken in, per side
         lidGrip: false,      // finger slot through the lid
-        lidHoneycomb: false  // honeycomb through the lid
+        lidHoneycomb: false, // honeycomb through the lid
+        lidMode: 'loose',    // 'loose' sits in the mouth; 'hinged' pins to the back
+        pin: 1.75            // hinge pin: a length of 1.75 mm filament
       };
 
       function num(v, d) { var x = parseFloat(v); return isFinite(x) ? x : d; }
       function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
       function cross2(ax, ay, bx, by) { return ax * by - ay * bx; }
+
+      // earcut, but watertight. earcut drops vertices that are exactly in
+      // line with their neighbours, and may run a bridge edge straight past
+      // others, and a lattice whose ribs run straight (triangles, diamonds)
+      // lines up whole rows of opening corners. The side walls still stop at
+      // every corner, so any vertex lying inside a triangle edge is put back
+      // by splitting that triangle in two, until none is left.
+      function earcutAll(flat, idx) {
+        var tri = earcut(flat, idx, 2), n = flat.length / 2, i;
+        if (!tri.length) return tri;
+        var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (i = 0; i < n; i++) {
+          minX = Math.min(minX, flat[2 * i]); maxX = Math.max(maxX, flat[2 * i]);
+          minY = Math.min(minY, flat[2 * i + 1]); maxY = Math.max(maxY, flat[2 * i + 1]);
+        }
+        var cs = Math.max(0.5, Math.sqrt((maxX - minX) * (maxY - minY) / n) * 2);
+        var gw = Math.floor((maxX - minX) / cs) + 1, gh = Math.floor((maxY - minY) / cs) + 1, grid = {};
+        function key(cx, cy) { return cx + cy * gw; }
+        for (i = 0; i < n; i++) {
+          var k0 = key(Math.floor((flat[2 * i] - minX) / cs), Math.floor((flat[2 * i + 1] - minY) / cs));
+          (grid[k0] || (grid[k0] = [])).push(i);
+        }
+        // A vertex strictly inside edge a-b, or -1.
+        function onEdge(a, b) {
+          var ax = flat[2 * a], ay = flat[2 * a + 1], bx = flat[2 * b], by = flat[2 * b + 1];
+          var dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+          if (L2 < 1e-14) return -1;
+          var L = Math.sqrt(L2), tol = 1e-6;     // mm off the line
+          var c0 = Math.floor((Math.min(ax, bx) - minX) / cs), c1 = Math.floor((Math.max(ax, bx) - minX) / cs);
+          var r0 = Math.floor((Math.min(ay, by) - minY) / cs), r1 = Math.floor((Math.max(ay, by) - minY) / cs);
+          var best = -1, bt = 2, cx, cy, q, list, v;
+          for (cy = r0; cy <= r1; cy++) {
+            for (cx = c0; cx <= c1; cx++) {
+              list = grid[key(cx, cy)];
+              if (!list) continue;
+              for (q = 0; q < list.length; q++) {
+                v = list[q];
+                if (v === a || v === b) continue;
+                var px = flat[2 * v] - ax, py = flat[2 * v + 1] - ay;
+                if (Math.abs(cross2(dx, dy, px, py)) > tol * L) continue;
+                var t = (px * dx + py * dy) / L2;
+                if (t * L <= 1e-7 || (1 - t) * L <= 1e-7) continue;
+                if (Math.abs(flat[2 * v] - flat[2 * a]) < 1e-9 && Math.abs(flat[2 * v + 1] - flat[2 * a + 1]) < 1e-9) continue;
+                if (Math.abs(flat[2 * v] - flat[2 * b]) < 1e-9 && Math.abs(flat[2 * v + 1] - flat[2 * b + 1]) < 1e-9) continue;
+                if (t < bt) { bt = t; best = v; }
+              }
+            }
+          }
+          return best;
+        }
+        var out = [], stack = [], guard = 0;
+        for (i = 0; i < tri.length; i += 3) stack.push([tri[i], tri[i + 1], tri[i + 2]]);
+        while (stack.length) {
+          var T = stack.pop(), split = false, e;
+          if (++guard > 400000) { out.push(T[0], T[1], T[2]); continue; }
+          // A sliver with no area covers nothing; its neighbours split instead.
+          var x0 = flat[2 * T[0]], y0 = flat[2 * T[0] + 1];
+          var ar = cross2(flat[2 * T[1]] - x0, flat[2 * T[1] + 1] - y0, flat[2 * T[2]] - x0, flat[2 * T[2] + 1] - y0);
+          if (Math.abs(ar) < 1e-9) continue;
+          for (e = 0; e < 3 && !split; e++) {
+            var A = T[e], B = T[(e + 1) % 3], Cc = T[(e + 2) % 3], v = onEdge(A, B);
+            if (v === Cc) split = true;          // flat sliver: drop it, its neighbours split instead
+            else if (v >= 0) { stack.push([A, v, Cc], [v, B, Cc]); split = true; }
+          }
+          if (!split) out.push(T[0], T[1], T[2]);
+        }
+        return out;
+      }
 
       // ------------------------------------------------------------ params
 
@@ -1079,7 +1612,24 @@
           valid: true
         };
 
+        // Wall pattern. Older saved settings only know honeycomb on or off.
+        P.pattern = o.pattern === 'solid' || PATTERNS.indexOf(o.pattern) >= 0 ? o.pattern
+                  : (o.wallHoneycomb === false ? 'solid' : 'hex');
+        P.wallHoneycomb = P.pattern !== 'solid';
+        // Floor and lid follow the walls, or fall back on honeycomb.
+        P.platePattern = P.wallHoneycomb ? P.pattern : 'hex';
+        P.plateRotate = !!o.plateRotate;
+        P.pin = clamp(num(o.pin, D.pin), 1, 4);
+        P.lidHinged = P.withLid && o.lidMode === 'hinged';
+        // The hinge runs along the back wall's rim, where a grip would sit.
+        if (P.lidHinged) P.handleYN = false;
+
         if (P.band <= 0.5 || cornerR <= 0.5 || short - 2 * wall <= 2 * cornerR) P.valid = false;
+        if (P.valid && P.lidHinged) {
+          P.hinge = hingeSpec(P);
+          P.latch = latchSpec(P);
+          if (!P.hinge.ok) P.lidHinged = false;
+        }
         return P;
       }
 
@@ -1313,6 +1863,10 @@
           // instead of level with the mouth, and the card still drops in from
           // above, since the frame stands clear of the skin.
           sd.zTop = sd.grip ? gripFloor(P) - 2 : P.boxZ;
+          // A hinged lid claims the top of the back and front walls, so the
+          // holder drops below the hinge web or the latch root.
+          if (P.lidHinged && sd.k === 'yn') sd.zTop = Math.min(sd.zTop, P.hinge.bottom - 1.5);
+          if (P.lidHinged && sd.k === 'yp') sd.zTop = Math.min(sd.zTop, P.latch.z0 - 1.5);
           sd.zLedge = sd.zTop - L.winH;
           sd.room = sd.zLedge - L.sill - L.rise >= P.floorTop + 2;
           sd.ok = L.ok && sd.inner >= 8 && sd.room;
@@ -1325,6 +1879,172 @@
       // holder tucked underneath never has to know the run it sits on.
       function gripFloor(P) {
         return P.rimBottom - 1.5 - 2 * Math.min(gripWidth(P) / 2, (P.band - 4) / 2);
+      }
+
+      // ------------------------------------------------------ hinged lid
+
+      // How far the lid's foot is taken in from the outline, and so how deep
+      // it reaches under the plate. buildLid and the hinge both need it, so
+      // the knuckles on the two parts land on one axis.
+      function lidFootInset(P) {
+        var lim = 0.9 * tightestBend(outerLoop(P).pts);
+        return Math.min(P.baseChamfer + P.lidClear, lim);
+      }
+
+      // A barrel hinge along the back (-Y) wall, pinned with a length of
+      // filament. The axis sits just outside the outline, level with the
+      // bottom of the lid's knuckles once they are flush with the print bed,
+      // so the lid prints flat on its foot and the box prints upright, both
+      // without support:
+      //   - box knuckles hang off the rim on a 45 degree web;
+      //   - lid knuckles are round barrels bridged into the plate edge.
+      // The knuckles alternate box, lid, box... with a running gap between.
+      function hingeSpec(P) {
+        var Rk = 3.2;                          // knuckle radius
+        var g = 0.4;                           // radial gap to the swinging plate
+        var gapX = 0.4;                        // axial gap between knuckles
+        var hole = (P.pin + 0.2) / 2;          // pin hole radius
+        var footInset = lidFootInset(P);
+        var zA = P.boxZ - footInset + Rk;      // axis, in the box's frame
+        var yA = -P.boxY / 2 - Rk - g;
+        var zr = P.boxZ - zA;                  // rim top, relative to the axis
+        var W = Rk + g + 0.3;                  // box web reaches this far in
+        var c = Rk / Math.SQRT2;
+        var zb = -c - (W + c);                 // where the 45 degree web meets the wall
+        var half = P.boxX / 2 - P.cornerR - 1;
+        var L = 2 * half;
+        var n = L >= 70 ? 5 : 3;
+        var seg = (L - (n - 1) * gapX) / n;
+        var segs = [], i, x = -half;
+        for (i = 0; i < n; i++) {
+          segs.push({ x0: x, x1: x + seg, box: i % 2 === 0 });
+          x += seg + gapX;
+        }
+        return {
+          Rk: Rk, g: g, gapX: gapX, hole: hole, footInset: footInset,
+          yA: yA, zA: zA, zr: zr, W: W, zb: zb, half: half, segs: segs,
+          bottom: zA + zb,                     // lowest point of the box web
+          ok: seg >= 6 && P.lidT - (Rk - footInset) > 0.6 && Math.abs(zr) < Rk - 0.6
+        };
+      }
+
+      // A snap latch on the front (+Y) wall: a springy tab rooted low in the
+      // rim, rising past the closed lid, with a hook that clicks over the
+      // lid's top edge. Its top is a 45 degree lead-in, so closing the lid
+      // pushes the tab out of the way; a thumb on the tab lets it go again.
+      function latchSpec(P) {
+        var run = P.boxX - 2 * P.cornerR;
+        var w = clamp(run * 0.35, 10, 20);
+        var th = 1.2, gap = 0.2, hook = 0.6;
+        var y0 = P.boxY / 2;
+        var yi = y0 + gap, yo = yi + th, yh = y0 - hook;
+        var z0 = P.rimBottom + 0.5;
+        var padTop = z0 + 2.5;
+        var zc = P.boxZ + P.lidT + 0.15;       // underside of the hook
+        var zt = zc + 0.4 + (yo - yh);         // top of the 45 degree lead-in
+        return { w: w, th: th, gap: gap, hook: hook, y0: y0, yi: yi, yo: yo, yh: yh,
+                 z0: z0, padTop: padTop, zc: zc, zt: zt };
+      }
+
+      // Extrude a profile drawn in the (y, z) plane along x, from x0 to x1.
+      // `outer` runs counter-clockwise; `hole`, if given, is a closed loop
+      // inside it in the same sense. Points are relative to (Y0, Z0).
+      function prismX(s, outer, hole, x0, x1, Y0, Z0) {
+        function P3(x, p) { return [x, Y0 + p[0], Z0 + p[1]]; }
+        var n = outer.length, i, a, b;
+        for (i = 0; i < n; i++) {
+          a = outer[i]; b = outer[(i + 1) % n];
+          s.quad(P3(x0, a), P3(x0, b), P3(x1, b), P3(x1, a));
+        }
+        if (hole) {
+          for (i = 0; i < hole.length; i++) {
+            a = hole[i]; b = hole[(i + 1) % hole.length];
+            s.quad(P3(x0, a), P3(x1, a), P3(x1, b), P3(x0, b));
+          }
+        }
+        var flat = [], idx = [];
+        for (i = 0; i < n; i++) flat.push(outer[i][0], outer[i][1]);
+        if (hole) {
+          idx.push(n);
+          for (i = 0; i < hole.length; i++) flat.push(hole[i][0], hole[i][1]);
+        }
+        var tri = typeof earcut === 'function' ? earcutAll(flat, idx) : null;
+        if (!tri) {                            // no triangulator: fan, no hole
+          tri = [];
+          for (i = 1; i + 1 < n; i++) tri.push(0, i, i + 1);
+        }
+        function pt(k) { return [flat[k * 2], flat[k * 2 + 1]]; }
+        for (i = 0; i < tri.length; i += 3) {
+          var p = pt(tri[i]), q = pt(tri[i + 1]), r = pt(tri[i + 2]);
+          if (cross2(q[0] - p[0], q[1] - p[1], r[0] - p[0], r[1] - p[1]) < 0) { var t = q; q = r; r = t; }
+          s.tri(P3(x1, p), P3(x1, q), P3(x1, r));   // facing +x
+          s.tri(P3(x0, p), P3(x0, r), P3(x0, q));   // facing -x
+        }
+      }
+
+      function circleArc(R, a0, a1, steps) {
+        var out = [], i, a;
+        for (i = 0; i <= steps; i++) {
+          a = a0 + (a1 - a0) * i / steps;
+          out.push([R * Math.cos(a), R * Math.sin(a)]);
+        }
+        return out;
+      }
+      function pinHole(H) {
+        return circleArc(H.hole, 0, 2 * Math.PI * 23 / 24, 23);
+      }
+
+      // The box's half of the hinge: knuckles on a 45 degree web.
+      function hingeBox(s, P) {
+        var H = P.hinge, Rk = H.Rk;
+        var fr = Math.asin(clamp(H.zr / Rk, -1, 1));
+        var prof = [[H.W, H.zb], [H.W, H.zr]]
+          .concat(circleArc(Rk, fr, 1.25 * Math.PI, 36));
+        H.segs.forEach(function (sg) {
+          if (sg.box) prismX(s, prof, pinHole(H), sg.x0, sg.x1, H.yA, H.zA);
+        });
+      }
+
+      // The lid's half: round barrels bridged into the edge of the plate.
+      // Drawn in the lid's own frame, where the plate's underside is z = 0.
+      function hingeLid(s, P, zBot) {
+        var H = P.hinge, Rk = H.Rk;
+        var zAl = zBot + Rk;                   // axis height in the lid's frame
+        var zr = -zAl;                         // plate underside, relative
+        var zt = Math.min(P.lidT - zAl, Rk * 0.85);
+        var ft = Math.asin(clamp(zt / Rk, -1, 1)), fb = Math.asin(clamp(zr / Rk, -1, 1));
+        var Wl = Rk + H.g + 0.6;
+        var prof = circleArc(Rk, ft, 2 * Math.PI + fb, 44).concat([[Wl, zr], [Wl, zt]]);
+        H.segs.forEach(function (sg) {
+          if (!sg.box) prismX(s, prof, pinHole(H), sg.x0, sg.x1, H.yA, zAl);
+        });
+      }
+
+      // The springy tab, and the pad that roots it to the rim.
+      function latchBox(s, P) {
+        var L = P.latch, w = L.w / 2;
+        var tab = [[L.yi, L.z0], [L.yo, L.z0], [L.yo, L.zt],
+                   [L.yh, L.zc + 0.4], [L.yh, L.zc], [L.yi, L.zc]];
+        prismX(s, tab, null, -w, w, 0, 0);
+        var pad = [[L.y0 - 0.3, L.z0], [L.yi + 0.3, L.z0], [L.yi + 0.3, L.padTop], [L.y0 - 0.3, L.padTop]];
+        prismX(s, pad, null, -w, w, 0, 0);
+      }
+
+      // The lid as it sits on the box, swung open by `deg` about the hinge.
+      // Only the preview uses this; the STL keeps the lid flat for printing.
+      function placeLid(v, P, deg) {
+        var out = new Float32Array(v.length), i;
+        var H = P.hinge, a = (deg || 0) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+        for (i = 0; i < v.length; i += 3) {
+          var y = v[i + 1], z = v[i + 2] + P.boxZ;
+          out[i] = v[i];
+          if (H) {
+            var dy = y - H.yA, dz = z - H.zA;
+            out[i + 1] = H.yA + dy * c - dz * sn;
+            out[i + 2] = H.zA + dy * sn + dz * c;
+          } else { out[i + 1] = y; out[i + 2] = z; }
+        }
+        return out;
       }
 
       // A label holder on each wall asked for, standing on the outer skin: a
@@ -1742,12 +2462,107 @@
 
       // -------------------------------------------------------- honeycomb
 
-      // Rows are half a pitch apart and alternate between even and odd
-      // columns. Two phases keep the pattern symmetric inside the perforated
-      // band -- one row on the centre line, or two straddling it -- and the
-      // one that leaves more opening wins.
-      function rowSlots(P) {
-        var hh = P.holeHH, lo = P.bandBottom, hi = P.rimBottom, sp = P.slotPitch;
+      // ---------------------------------------------------------- patterns
+      //
+      // Every opening, whatever its shape, is described the same way: a
+      // centre s along the wall, and a profile -- its half-width at a run of
+      // rising heights. That is enough for any shape that is convex and
+      // mirror-symmetric across the vertical, which covers all of these:
+      //
+      //   hex       honeycomb, the original
+      //   diamond   60 degree rhombus lattice
+      //   round     circles on the honeycomb lattice
+      //   triangle  isogrid, alternating up and down
+      //   slots     tall vertical flutes, one per column
+      //   brick     horizontal stadiums, laid like brickwork
+      //
+      // Pointed ends are cut back to a tiny flat, so a profile never pinches
+      // to a zero-width edge the mesh would have to fold through.
+      var PATTERNS = ['hex', 'diamond', 'round', 'triangle', 'slots', 'brick'];
+      var TIP = 0.12;
+
+      // Right half of a circle with flat poles, bottom to top.
+      function roundProf(z, rc, steps) {
+        var out = [], k, a, n = 2 * steps;
+        for (k = 0; k < steps; k++) {
+          a = -Math.PI / 2 + Math.PI * (2 * k + 1) / n;
+          out.push([z + rc * Math.sin(a), rc * Math.cos(a)]);
+        }
+        return out;
+      }
+      // Right half of an upright stadium: two caps joined by straight sides.
+      function stadiumProf(z, hw, hz, steps) {
+        var r = Math.min(hw, hz), c = hz - r, lo = [], hi = [], k, a, n = 2 * steps;
+        for (k = 0; k < steps; k++) {
+          a = -Math.PI / 2 + Math.PI * (2 * k + 1) / n;
+          (a < 0 ? lo : hi).push([z + (a < 0 ? -c : c) + r * Math.sin(a), (hw - r) + r * Math.cos(a)]);
+        }
+        return lo.concat(c > 1e-6 ? [[z - c, hw], [z + c, hw]] : [[z, hw]], hi);
+      }
+
+      // The lattice and profile of a pattern. `where` is 'wall' for the
+      // unrolled wall, or 'xy' for the floor and lid plates, where a flute
+      // cannot borrow its height from the band.
+      function patternSpec(P, where, kind) {
+        var C = P.cell, r = P.rib, k, a, b;
+        kind = kind || P.pattern;
+        if (kind === 'hex') {
+          var R = P.holeR, hh = P.holeHH;
+          return { kind: kind, colPitch: C * SQRT3 / 2, rowStep: C / 2, stagger: true, halfS: R, halfZ: hh,
+                   prof: function (z) { return [[z - hh, R / 2], [z, R], [z + hh, R / 2]]; } };
+        }
+        if (kind === 'diamond') {
+          a = C / 2; b = C * SQRT3 / 2;
+          k = 1 - (r / 2) * Math.hypot(a, b) / (a * b);
+          if (k <= 0.15) return null;
+          var ka = a * k, kb = b * k;
+          return { kind: kind, colPitch: a, rowStep: b, stagger: true, halfS: ka, halfZ: kb,
+                   prof: function (z) { return [[z - kb, TIP], [z, ka], [z + kb, TIP]]; } };
+        }
+        if (kind === 'round') {
+          var rc = (C - r) / 2;
+          if (rc < 0.8) return null;
+          return { kind: kind, colPitch: C * SQRT3 / 2, rowStep: C / 2, stagger: true, halfS: rc, halfZ: rc,
+                   prof: function (z) { return roundProf(z, rc, 8); } };
+        }
+        if (kind === 'triangle') {
+          var side = C * 1.25, ht = side * SQRT3 / 2;
+          var rh = side / (2 * SQRT3) - r / 2;
+          if (rh < 0.6) return null;
+          var half = SQRT3 * rh;        // half the opening's base
+          return { kind: kind, colPitch: side / 2, rowStep: ht, stagger: false, halfS: half, halfZ: ht / 6 + rh,
+                   prof: function (z, j, m) {
+                     var down = (((j + m) % 2) + 2) % 2 === 1;
+                     return down ? [[z + ht / 6 - 2 * rh, TIP], [z + ht / 6 + rh, half]]
+                                 : [[z - ht / 6 - rh, half], [z - ht / 6 + 2 * rh, TIP]];
+                   } };
+        }
+        if (kind === 'slots') {
+          var sw = clamp(C * 0.42, 2, 12) / 2;
+          var sz = where === 'wall' ? P.band / 2 - Math.max(1.2, r) : C * 1.5;
+          if (sz < sw + 0.5) return null;
+          return { kind: kind, colPitch: 2 * sw + r, rowStep: 2 * sz + r, stagger: false, single: where === 'wall',
+                   halfS: sw, halfZ: sz,
+                   prof: function (z) { return stadiumProf(z, sw, sz, 8); } };
+        }
+        if (kind === 'brick') {
+          var bz = clamp(C * 0.45, 1.6, 20) / 2, bl = C;
+          return { kind: kind, colPitch: (2 * bl + r) / 2, rowStep: 2 * bz + r, stagger: true, halfS: bl, halfZ: bz,
+                   prof: function (z) {
+                     return gripProfile(z, bl, bz).map(function (q) { return [q[0], q[1]]; });
+                   } };
+        }
+        return null;
+      }
+
+      // Rows across the perforated band. Two phases keep the pattern
+      // symmetric about the band's centre line -- one row on it, or two
+      // straddling it -- and the one that leaves more opening wins. A
+      // clipped row is kept only if enough of it survives.
+      function patRows(P, pat) {
+        var hh = pat.halfZ, lo = P.bandBottom, hi = P.rimBottom, sp = pat.rowStep;
+        var mid = (lo + hi) / 2;
+        if (pat.single) return hi - lo > 2 * hh ? [{ m: 0, z: mid }] : [];
 
         function kept(zc) {
           return Math.max(0, Math.min(zc + hh, hi) - Math.max(zc - hh, lo)) / (2 * hh);
@@ -1756,16 +2571,37 @@
           return [Math.floor((lo - hh - z0) / sp), Math.ceil((hi + hh - z0) / sp)];
         }
         function open(z0) {
-          var r = range(z0), sum = 0, m, k;
-          for (m = r[0]; m <= r[1]; m++) { k = kept(z0 + m * sp); if (k >= P.rowKeep) sum += k; }
+          var rr = range(z0), sum = 0, m, k;
+          for (m = rr[0]; m <= rr[1]; m++) { k = kept(z0 + m * sp); if (k >= P.rowKeep) sum += k; }
           return sum;
         }
-
-        var mid = (lo + hi) / 2;
         var z0 = open(mid + sp / 2) > open(mid) ? mid + sp / 2 : mid;
-        var r = range(z0), out = [], m;
-        for (m = r[0]; m <= r[1]; m++) {
+        var rr = range(z0), out = [], m;
+        for (m = rr[0]; m <= rr[1]; m++) {
           if (kept(z0 + m * sp) >= P.rowKeep) out.push({ m: m, z: z0 + m * sp });
+        }
+        return out;
+      }
+
+      // Openings for a flat plate, as counter-clockwise polygons, centred on
+      // the origin, kept wherever `fits` agrees. The pattern's long axis runs
+      // along y, as it runs up a wall.
+      function plateCells(pat, limX, limY, fits, rot) {
+        // Turned a quarter: lay it out on swapped limits, then rotate each
+        // opening (x, y) -> (-y, x), which keeps it counter-clockwise.
+        if (rot) { var sw = limX; limX = limY; limY = sw; }
+        var out = [], nj = Math.ceil(limX / pat.colPitch) + 1, nm = Math.ceil(limY / pat.rowStep) + 1, j, m;
+        for (j = -nj; j <= nj; j++) {
+          for (m = -nm; m <= nm; m++) {
+            if (pat.stagger && (((j - m) % 2) + 2) % 2 !== 0) continue;
+            var x = j * pat.colPitch, y = m * pat.rowStep;
+            if (Math.abs(x) + pat.halfS > limX || Math.abs(y) + pat.halfZ > limY) continue;
+            var pr = pat.prof(y, j, m), poly = [], q;
+            for (q = 0; q < pr.length; q++) poly.push([x + pr[q][1], pr[q][0]]);
+            for (q = pr.length - 1; q >= 0; q--) poly.push([x - pr[q][1], pr[q][0]]);
+            if (rot) poly = poly.map(function (pt) { return [-pt[1], pt[0]]; });
+            if (!fits || fits(poly)) out.push(poly);
+          }
         }
         return out;
       }
@@ -1879,10 +2715,22 @@
 
 
         // --- openings ------------------------------------------------
-        var rows = rowSlots(P), holes = [], nCols = 0, r, k, m;
+        // Solid walls keep the grips but drop every cell of the pattern.
+        var pat = P.wallHoneycomb ? patternSpec(P, 'wall') : null;
+        var rows = pat ? patRows(P, pat) : [], holes = [], nCols = 0, r, k, m;
         var straight = 0;
         for (r = 0; r < loop.runs.length; r++) straight += S[loop.runs[r].i1] - S[loop.runs[r].i0];
         var cornerLen = Math.max(0, total - straight) / 4;
+
+        // The hinge web on the back and the latch pad on the front both bite
+        // into the wall; no cell may open up underneath either of them.
+        function blockedByLid(wall, off, z) {
+          if (!P.lidHinged) return false;
+          var top = z + pat.halfZ, reach = Math.abs(off) - pat.halfS - 1;
+          if (wall === 'yn') return top > P.hinge.bottom - 1 && reach < P.hinge.half;
+          if (wall === 'yp') return top > P.latch.z0 - 1 && reach < P.latch.w / 2;
+          return false;
+        }
 
         var wantHandle = {
           xp: P.handleXP, xn: P.handleXN, yp: P.handleYP, yn: P.handleYN
@@ -1891,14 +2739,18 @@
         for (r = 0; r < loop.runs.length; r++) {
           var s0 = S[loop.runs[r].i0], s1 = S[loop.runs[r].i1];
           var half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
-          var nj = Math.min(Math.floor(half / P.colPitch),
-                            Math.floor((half + cornerLen / 2 - P.holeR) / P.colPitch));
+          // Columns stop half a rib short of the middle of each corner, so the
+          // two walls meeting there never share an edge.
+          var nj = pat ? Math.min(Math.floor(half / pat.colPitch),
+                                  Math.floor((half + cornerLen / 2 - pat.halfS - P.rib / 2) / pat.colPitch)) : -1;
           nCols = Math.max(nCols, 2 * nj + 1);
           for (j = -nj; j <= nj; j++) {
             for (k = 0; k < rows.length; k++) {
               m = rows[k].m;
-              if ((((j - m) % 2) + 2) % 2 !== 0) continue;
-              holes.push({ kind: 'hex', s: mid + j * P.colPitch, z: rows[k].z });
+              if (pat.stagger && (((j - m) % 2) + 2) % 2 !== 0) continue;
+              if (blockedByLid(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
+              holes.push({ kind: 'cell', s: mid + j * pat.colPitch, z: rows[k].z,
+                           hs: pat.halfS, hz: pat.halfZ, prof: pat.prof(rows[k].z, j, m) });
             }
           }
           // Grip near the top of the band, the same stadium the lid uses for
@@ -1912,7 +2764,7 @@
             var gZ = P.rimBottom - gr - 1.5;
             if (gr > 3 && gL > gr + 4 && gZ - gr > P.bandBottom + 0.8) {
               holes.push({
-                kind: 'handle', s: mid, z: gZ, L: gL, r: gr,
+                kind: 'handle', s: mid, z: gZ, L: gL, r: gr, hs: gL, hz: gr,
                 prof: gripProfile(gZ, gL, gr)
               });
             }
@@ -1920,10 +2772,7 @@
         }
         // Drop honeycomb cells that collide with a grip opening.
         function overlaps(a, b) {
-          var ra = a.kind === 'handle' ? a.L : P.holeR;
-          var rb = b.kind === 'handle' ? b.L : P.holeR;
-          var ha = a.kind === 'handle' ? a.r : P.holeHH;
-          var hb = b.kind === 'handle' ? b.r : P.holeHH;
+          var ra = a.hs, rb = b.hs, ha = a.hz, hb = b.hz;
           // Half a rib of slack, so a cell never grazes the grip and leaves a
           // sliver the two openings have to share.
           var gap = P.rib * 0.5;
@@ -1942,15 +2791,11 @@
         holes = cleaned;
         holes.sort(function (a, b) { return a.s - b.s; });
 
-        var R = P.holeR, hh = P.holeHH;
         var lo = P.bandBottom, hi = P.rimBottom;
 
-        function holeR(h) { return h.kind === 'handle' ? h.L : R; }
-        function holeHH(h) { return h.kind === 'handle' ? h.r : hh; }
+        // Half-width of an opening at height z, read off its profile, so the
+        // faces meet the side walls on exactly the same chords.
         function holeHalfW(h, z) {
-          if (h.kind !== 'handle') return R * (1 - 0.5 * Math.abs(z - h.z) / hh);
-          // Read the cap off the profile, so the faces meet the side walls on
-          // exactly the same chords.
           var p = h.prof, n = p.length, q, f;
           if (z <= p[0][0]) return p[0][1];
           if (z >= p[n - 1][0]) return p[n - 1][1];
@@ -1962,19 +2807,15 @@
           }
           return p[n - 1][1];
         }
-        function holeZ0(h) { return h.z - holeHH(h); }
-        function holeZ1(h) { return h.z + holeHH(h); }
+        function holeZ0(h) { return h.prof[0][0]; }
+        function holeZ1(h) { return h.prof[h.prof.length - 1][0]; }
 
         // --- extra outline samples -----------------------------------
         var splits = [], edges = [], w;
         for (k = 0; k < holes.length; k++) {
           var h0 = holes[k];
-          if (h0.kind === 'handle') {
-            for (m = 0; m < h0.prof.length; m++) {
-              splits.push(h0.s - h0.prof[m][1], h0.s + h0.prof[m][1]);
-            }
-          } else {
-            splits.push(h0.s - holeR(h0) / 2, h0.s + holeR(h0) / 2);
+          for (m = 0; m < h0.prof.length; m++) {
+            splits.push(h0.s - h0.prof[m][1], h0.s + h0.prof[m][1]);
           }
           // Where an opening is cut off by the top or bottom of the band its
           // edge lands on the solid rim, which only has vertices where the
@@ -2033,13 +2874,7 @@
         var evts = [lo, hi];
         for (k = 0; k < holes.length; k++) {
           var cLo = lo, cHi = hi, hk = holes[k];
-          if (hk.kind === 'handle') {
-            for (m = 0; m < hk.prof.length; m++) evts.push(clamp(hk.prof[m][0], cLo, cHi));
-          } else {
-            evts.push(clamp(holeZ0(hk), cLo, cHi),
-                      clamp(hk.z, cLo, cHi),
-                      clamp(holeZ1(hk), cLo, cHi));
-          }
+          for (m = 0; m < hk.prof.length; m++) evts.push(clamp(hk.prof[m][0], cLo, cHi));
         }
         evts.sort(function (a, b) { return a - b; });
         var zs = [evts[0]];
@@ -2095,18 +2930,10 @@
         for (k = 0; k < holes.length; k++) {
           var h2 = holes[k];
           var cLo2 = lo, cHi2 = hi;
-          var ring;
-          if (h2.kind === 'handle') {
-            // Up the right cap, back down the left one.
-            var p3 = h2.prof, n3 = p3.length;
-            ring = [];
-            for (i = 0; i < n3; i++) ring.push([h2.s + p3[i][1], p3[i][0]]);
-            for (i = n3 - 1; i >= 0; i--) ring.push([h2.s - p3[i][1], p3[i][0]]);
-          } else {
-            var r2 = holeR(h2), hh2 = holeHH(h2);
-            ring = [[h2.s + r2, h2.z], [h2.s + r2 / 2, h2.z + hh2], [h2.s - r2 / 2, h2.z + hh2],
-                    [h2.s - r2, h2.z], [h2.s - r2 / 2, h2.z - hh2], [h2.s + r2 / 2, h2.z - hh2]];
-          }
+          // Up the right side of the profile, back down the left.
+          var p3 = h2.prof, n3 = p3.length, ring = [];
+          for (i = 0; i < n3; i++) ring.push([h2.s + p3[i][1], p3[i][0]]);
+          for (i = n3 - 1; i >= 0; i--) ring.push([h2.s - p3[i][1], p3[i][0]]);
           ring = clipZ(clipZ(ring, cLo2, true), cHi2, false);
           for (i = 0; i < ring.length; i++) {
             var a = ring[i], b = ring[(i + 1) % ring.length];
@@ -2179,23 +3006,13 @@
             y: P.boxY / 2 - P.wall - P.floorChamfer
           };
         }
+        // The plate's openings, in the walls' pattern (honeycomb when the
+        // walls are solid), as counter-clockwise polygons.
         function floorHolesXY(lim) {
-          var margin = P.holeR + P.rib * 0.55 + 0.6;
-          var limX = lim.x - margin, limY = lim.y - margin;
-          if (limX < P.holeR || limY < P.holeHH) return [];
-          var out = [], jj, mm, x, y;
-          var nj2 = Math.floor(limX / P.colPitch) + 1;
-          var nm2 = Math.floor(limY / P.slotPitch) + 1;
-          for (jj = -nj2; jj <= nj2; jj++) {
-            for (mm = -nm2; mm <= nm2; mm++) {
-              if ((((jj - mm) % 2) + 2) % 2 !== 0) continue;
-              x = jj * P.colPitch;
-              y = mm * P.slotPitch;
-              if (Math.abs(x) + P.holeR > limX || Math.abs(y) + P.holeHH > limY) continue;
-              out.push({ x: x, y: y });
-            }
-          }
-          return out;
+          var fp = patternSpec(P, 'xy', P.platePattern);
+          if (!fp) return [];
+          var margin = P.rib * 0.55 + 0.6;
+          return plateCells(fp, lim.x - margin, lim.y - margin, null, P.plateRotate);
         }
         // Same vertex count as the outer outline, walked around a rectangle so
         // the annulus helpers can join the perforated plate to the footprint.
@@ -2215,7 +3032,7 @@
         }
 
         function perforatedFloor(floorHoles, lim, plate, zBot, zTop) {
-          var hiF = P.holeHH, i2, e, a2, b2, idx, tris, vi;
+          var i2, e, a2, b2, tris;
           if (typeof earcut !== 'function') {
             // Nothing can triangulate the perforated plate, so leave it solid
             // rather than punch openings that have no face around them.
@@ -2223,29 +3040,23 @@
             cap(plate, zTop, true);
             return;
           }
-          // Side walls through the plate.
+          // Side walls through the plate, facing into each opening.
           for (i2 = 0; i2 < floorHoles.length; i2++) {
-            var hx = floorHoles[i2].x, hy = floorHoles[i2].y;
-            var hex = [[hx + R, hy], [hx + R / 2, hy + hiF], [hx - R / 2, hy + hiF],
-                       [hx - R, hy], [hx - R / 2, hy - hiF], [hx + R / 2, hy - hiF]];
-            for (e = 0; e < 6; e++) {
-              a2 = hex[e]; b2 = hex[(e + 1) % 6];
+            var hp = floorHoles[i2];
+            for (e = 0; e < hp.length; e++) {
+              a2 = hp[e]; b2 = hp[(e + 1) % hp.length];
               s.quad([a2[0], a2[1], zTop], [b2[0], b2[1], zTop],
                      [b2[0], b2[1], zBot], [a2[0], a2[1], zBot]);
             }
           }
-          // Flatten plate (CCW) + holes (CW) for earcut.
+          // Plate (CCW) + openings (reversed, so earcut reads them as holes).
           var flat = [], holesIdx = [], i3;
           for (i2 = 0; i2 < plate.length; i2++) flat.push(plate[i2][0], plate[i2][1]);
           for (i2 = 0; i2 < floorHoles.length; i2++) {
             holesIdx.push(flat.length / 2);
-            hx = floorHoles[i2].x; hy = floorHoles[i2].y;
-            // Clockwise hex so earcut treats it as a hole.
-            var hxv = [[hx + R, hy], [hx + R / 2, hy - hiF], [hx - R / 2, hy - hiF],
-                       [hx - R, hy], [hx - R / 2, hy + hiF], [hx + R / 2, hy + hiF]];
-            for (i3 = 0; i3 < 6; i3++) flat.push(hxv[i3][0], hxv[i3][1]);
+            for (i3 = floorHoles[i2].length - 1; i3 >= 0; i3--) flat.push(floorHoles[i2][i3][0], floorHoles[i2][i3][1]);
           }
-          tris = earcut(flat, holesIdx, 2);
+          tris = earcutAll(flat, holesIdx);
           function vert(i) { return [flat[i * 2], flat[i * 2 + 1]]; }
           for (i2 = 0; i2 < tris.length; i2 += 3) {
             var pa = vert(tris[i2]), pb = vert(tris[i2 + 1]), pc = vert(tris[i2 + 2]);
@@ -2290,6 +3101,7 @@
         band(inner, P.boxZ - P.rimChamfer, inner, hi);
 
         var labels = labelHolders(s, P);
+        if (P.lidHinged) { hingeBox(s, P); latchBox(s, P); }
 
         var v = s.done();
         return {
@@ -2436,7 +3248,7 @@
         // The corners of a squircle bend hardest on the diagonal, well inside
         // the nominal radius, so the real curvature sets the offset ceiling.
         var lim = 0.9 * tightestBend(outer);
-        var footInset = Math.min(P.baseChamfer + P.lidClear, lim);
+        var footInset = lidFootInset(P);
         var wallInset = Math.min(P.wall, lim);
         var rc = Math.min(P.rimChamfer, wallInset - 0.3);
         // Foot: the box's own, taken in by the clearance so the lid sits a
@@ -2492,7 +3304,7 @@
             // Reversed, so earcut reads the outline as a hole.
             for (q = cuts[m].length - 1; q >= 0; q--) flat.push(cuts[m][q][0], cuts[m][q][1]);
           }
-          var tri = earcut(flat, idx, 2);
+          var tri = earcutAll(flat, idx);
           function pt(n) { return [flat[n * 2], flat[n * 2 + 1]]; }
           for (m = 0; m < tri.length; m += 3) {
             a = pt(tri[m]); b = pt(tri[m + 1]); c = pt(tri[m + 2]);
@@ -2580,21 +3392,14 @@
         }
 
         if (roomy && P.lidHoneycomb) {
-          var pad = P.rib;
-          var nj = Math.floor(span[2] / P.colPitch) + 1;
-          var nm = Math.floor(span[3] / P.slotPitch) + 1;
-          for (j = -nj; j <= nj; j++) {
-            for (k = -nm; k <= nm; k++) {
-              if ((((j - k) % 2) + 2) % 2 !== 0) continue;
-              var hx = j * P.colPitch, hy = k * P.slotPitch;
-              if (gripBox &&
-                  hx + P.holeR > gripBox[0] - pad && hx - P.holeR < gripBox[2] + pad &&
-                  hy + P.holeHH > gripBox[1] - pad && hy - P.holeHH < gripBox[3] + pad) continue;
-              if (!clearOf(hx, hy, P.holeR + pad * 0.55 + 0.6)) continue;
-              holes.push([[hx + P.holeR, hy], [hx + P.holeR / 2, hy + P.holeHH],
-                          [hx - P.holeR / 2, hy + P.holeHH], [hx - P.holeR, hy],
-                          [hx - P.holeR / 2, hy - P.holeHH], [hx + P.holeR / 2, hy - P.holeHH]]);
-            }
+          var lp = patternSpec(P, 'xy', P.platePattern), pad = P.rib;
+          if (lp) {
+            plateCells(lp, span[2], span[3], function (poly) {
+              var bb = bbox(poly);
+              if (gripBox && bb[2] > gripBox[0] - pad && bb[0] < gripBox[2] + pad &&
+                  bb[3] > gripBox[1] - pad && bb[1] < gripBox[3] + pad) return false;
+              return fits(poly, pad * 0.55 + 0.6);
+            }, P.plateRotate).forEach(function (poly) { holes.push(poly); });
           }
         }
 
@@ -2606,51 +3411,47 @@
         plane(lipFloor, holes, zFloor, true);
         plane(foot, holes, zBot, false);
         for (i = 0; i < holes.length; i++) skin(holes[i], zBot, zFloor, false);
+        if (P.lidHinged) hingeLid(s, P, zBot);
 
         var v = s.done();
         return { v: v, volume: volumeOf(v), holes: holes.length, top: t, bottom: zBot };
       }
 
+      // Openings for a little swatch of a pattern, w by h mm around the
+      // origin, drawn by the panel's pattern picker from the same lattice.
+      function previewCells(kind, w, h) {
+        var cell = 10, rib = 1.9, hole = cell - rib;
+        var P0 = { cell: cell, rib: rib, holeR: hole / SQRT3, holeHH: hole / 2, band: h - 6 };
+        var pat = patternSpec(P0, kind === 'slots' ? 'wall' : 'xy', kind);
+        return pat ? plateCells(pat, w / 2 + 2 * cell, kind === 'slots' ? h / 2 : h / 2 + 2 * cell) : [];
+      }
+
       root.BoxEngine = {
-        DEFAULTS: D, compute: compute, build: build, buildLid: buildLid,
+        DEFAULTS: D, PATTERNS: PATTERNS, previewCells: previewCells, compute: compute, build: build, buildLid: buildLid,
         labelSpec: labelSpec, labelSides: labelSides,
-        labelPlate: labelPlate, placeLabel: placeLabel, toStl: toStl, toZip: toZip
+        labelPlate: labelPlate, placeLabel: placeLabel, placeLid: placeLid,
+        toStl: toStl, toZip: toZip
       };
 
     })(typeof window !== 'undefined' ? window : this);
   </script>
 </head>
 <body>
-  <header>
-    <div class="appbar">
-      <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2.6 4.5 4.6v4L8 10.6l3.5-2v-4L8 2.6Z"/>
-            <path d="M16 2.6l-3.5 2v4l3.5 2 3.5-2v-4L16 2.6Z"/>
-            <path d="M12 9.6l-3.5 2v4l3.5 2 3.5-2v-4l-3.5-2Z"/>
-            <path d="M3 17v3.4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V17"/>
-          </svg>
-        </div>
-        <div class="header-content">
-          <h1 id="header-title"></h1>
-          <div class="hint" id="header-hint"></div>
-        </div>
-      </div>
-      <div id="language-selector"></div>
-    </div>
-  </header>
-
-  <main id="app"></main>
-
+  <div id="root"></div>
 
   <script>
   (function () {
     var h = React.createElement;
     var BE = window.BoxEngine;
 
-    window.__currentLanguage = 'en';
+    window.__currentLanguage = (function () {
+      try {
+        var saved = localStorage.getItem('organizer-box.lang');
+        if (saved && window.I18N[saved]) return saved;
+      } catch (e) {}
+      var nav = String((navigator.language || 'en')).slice(0, 2).toLowerCase();
+      return window.I18N[nav] ? nav : 'en';
+    })();
     window.__languageListeners = [];
 
     function fmt(str, args) {
@@ -2668,15 +3469,39 @@
           window.__languageListeners = window.__languageListeners.filter(function (x) { return x !== l; });
         };
       }, []);
-      return function (key) {
+      var t = function (key) {
         var v = (window.I18N[lang] && window.I18N[lang][key]) || window.I18N.en[key] || key;
         return arguments.length > 1 ? fmt(v, Array.prototype.slice.call(arguments, 1)) : v;
       };
+      t.lang = lang;
+      return t;
     }
+    function setLanguage(code) {
+      window.__currentLanguage = code;
+      try { localStorage.setItem('organizer-box.lang', code); } catch (e) {}
+      window.__languageListeners.forEach(function (l) { l(code); });
+    }
+
+    // Theme: follow the system, or hold light or dark.
+    var THEMES = ['auto', 'light', 'dark'];
+    function applyTheme(th) {
+      if (th === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', th);
+      window.dispatchEvent(new Event('themechange'));
+    }
+    function isNight() {
+      var th = document.documentElement.getAttribute('data-theme');
+      if (th) return th === 'dark';
+      return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    (function () {
+      try { var th = localStorage.getItem('organizer-box.theme'); if (th && th !== 'auto') applyTheme(th); } catch (e) {}
+    })();
 
     function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
     function n1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
     function n2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+    function nice(v) { var r = Math.round(v * 10) / 10; return String(r % 1 ? r.toFixed(1) : r); }
 
     function download(blob, name) {
       var url = URL.createObjectURL(blob);
@@ -2686,51 +3511,38 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     }
 
-    // Exo's outlines, fetched once. The stylesheet only gets the face on
-    // screen; cutting it in plastic needs the curves. Until it lands, and for
-    // good if it never does, labels come out blank rather than not at all.
+    // Exo's outlines, fetched once, for the label lettering. Until they land,
+    // and for good if they never do, labels come out blank.
     var FONT_URL = 'https://cdn.jsdelivr.net/npm/@expo-google-fonts/exo@0.2.3/Exo_600SemiBold.ttf';
     var fontState = { font: null, failed: false, waiting: [] };
     (function () {
       function settle() { fontState.waiting.splice(0).forEach(function (fn) { fn(); }); }
-      if (typeof opentype === 'undefined' || typeof fetch !== 'function') {
-        fontState.failed = true;
-        return;
-      }
+      if (typeof opentype === 'undefined' || typeof fetch !== 'function') { fontState.failed = true; return; }
       fetch(FONT_URL).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
       }).then(function (buf) {
-        fontState.font = opentype.parse(buf);
-        settle();
-      })['catch'](function () {
-        fontState.failed = true;
-        settle();
-      });
+        fontState.font = opentype.parse(buf); settle();
+      })['catch'](function () { fontState.failed = true; settle(); });
     })();
     function useFont() {
       var s = React.useState(0), bump = s[1];
       React.useEffect(function () {
         if (fontState.font || fontState.failed) return;
         var live = true;
-        fontState.waiting.push(function () {
-          if (live) bump(function (n) { return n + 1; });
-        });
+        fontState.waiting.push(function () { if (live) bump(function (n) { return n + 1; }); });
         return function () { live = false; };
       }, []);
       return fontState;
     }
 
-    // Black or white, whichever stands off the colour given. Rec. 709 luma,
-    // because the eye reads green as far brighter than blue.
+    // Black or white, whichever stands off the colour given (Rec. 709 luma).
     function contrast(hex) {
       var n = parseInt(String(hex).replace('#', ''), 16);
       if (isNaN(n)) return '#000000';
       var y = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
       return y > 140 ? '#000000' : '#ffffff';
     }
-
-    // The same colour knocked back, so a card reads against the shell.
     function shade(hex, k) {
       var n = parseInt(String(hex).replace('#', ''), 16);
       if (isNaN(n)) return hex;
@@ -2740,140 +3552,282 @@
         + Math.round((n & 255) * k)).toString(16).slice(1);
     }
 
-    var CHEVRON = 'M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z';
+    // -------------------------------------------------------------
+    // Icons: 24px, 1.8 stroke, round caps.
+    // -------------------------------------------------------------
+    var ICONS = {
+      ruler: 'M3 17 17 3l4 4L7 21l-4-4ZM7 13l2 2M10 10l2 2M13 7l2 2',
+      walls: 'M4 7l8-4 8 4v10l-8 4-8-4V7ZM4 7l8 4 8-4M12 11v10',
+      grip: 'M7 10h10a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4ZM4 6h16v12H4z',
+      tag: 'M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9ZM7.5 7.5h.01',
+      lid: 'M3 10h18M5 10V8a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2M5 14h14v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5Z',
+      chevron: 'M6 9l6 6 6-6',
+      plus: 'M12 5v14M5 12h14',
+      minus: 'M5 12h14',
+      download: 'M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17',
+      expand: 'M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5',
+      shrink: 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5',
+      reset: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
+      info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
+      warn: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
+      file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5',
+      hex: 'M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2L12 2.5Z',
+      square: 'M5 5h14v14H5z',
+      sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      moon: 'M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z',
+      auto: 'M12 21a9 9 0 1 0 0-18v18Z M12 3a9 9 0 0 1 0 18',
+      globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'
+    };
+    function Icon(p) {
+      return h('svg', {
+        viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: p.w || 1.8,
+        strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', className: p.className
+      }, h('path', { d: ICONS[p.name] }));
+    }
+
+    // -------------------------------------------------------------
+    // Controls
+    // -------------------------------------------------------------
+
+    // A number box with a unit and steppers. Typing is free; the engine
+    // clamps, so a half-typed value never breaks the model.
+    function Num(p) {
+      var step = +p.step || 1;
+      function bump(d) {
+        var v = parseFloat(p.value);
+        if (!isFinite(v)) v = +p.min || 0;
+        var next = Math.round((v + d * step) / step) * step;
+        if (p.min != null) next = Math.max(+p.min, next);
+        if (p.max != null) next = Math.min(+p.max, next);
+        p.onChange(String(+next.toFixed(3)));
+      }
+      return h('div', { className: 'num' },
+        h('input', {
+          type: 'number', inputMode: 'decimal', value: p.value, min: p.min, max: p.max, step: step,
+          'aria-label': p.label, id: p.id,
+          onChange: function (e) { p.onChange(e.target.value); },
+          onKeyDown: function (e) {
+            if (e.key === 'ArrowUp') { e.preventDefault(); bump(e.shiftKey ? 10 : 1); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); bump(e.shiftKey ? -10 : -1); }
+          }
+        }),
+        p.unit === false ? null : h('span', { className: 'unit' }, p.unit || 'mm'),
+        h('button', { type: 'button', className: 'step', tabIndex: -1, 'aria-label': '−', onClick: function () { bump(-1); } },
+          h(Icon, { name: 'minus', w: 2.2 })),
+        h('button', { type: 'button', className: 'step', tabIndex: -1, 'aria-label': '+', onClick: function () { bump(1); } },
+          h(Icon, { name: 'plus', w: 2.2 }))
+      );
+    }
 
     function Field(p) {
-      return h('div', { className: 'field' },
-        h('label', null, p.label, p.badge ? h('span', { className: 'locked' }, p.badge) : null),
+      return h('div', null,
+        h('label', { className: 'lbl', htmlFor: p.id }, p.label, p.aside ? h('span', { className: 'aside' }, p.aside) : null),
         p.children,
-        p.hint ? h('div', { className: 'hint', style: { marginTop: '6px' } }, p.hint) : null
+        p.hint ? h('p', { className: 'hint', style: { marginTop: '6px' } }, p.hint) : null
       );
     }
 
-    function NumberInput(p) {
+    function Range(p) {
+      var v = parseFloat(p.value);
+      if (!isFinite(v)) v = +p.min;
+      var pct = clamp((v - p.min) / (p.max - p.min), 0, 1) * 100;
       return h('input', {
-        type: 'number', value: p.value, min: p.min, max: p.max, step: p.step || 1,
+        type: 'range', className: 'range', min: p.min, max: p.max, step: p.step || 1, value: clamp(v, p.min, p.max),
+        style: { '--pct': pct + '%' }, 'aria-label': p.label,
         onChange: function (e) { p.onChange(e.target.value); }
       });
     }
 
-    function TextInput(p) {
-      return h('input', {
-        type: 'text', value: p.value || '', maxLength: p.maxLength || 40,
-        placeholder: p.placeholder, 'aria-label': p.label,
-        onChange: function (e) { p.onChange(e.target.value); }
-      });
+    // Slider plus exact box, for the measurements people drag most.
+    function Dim(p) {
+      return h('div', { className: 'dim' },
+        h('label', { className: 'lbl', htmlFor: p.id }, p.label, p.aside ? h('span', { className: 'aside' }, p.aside) : null),
+        h(Range, { value: p.value, min: p.min, max: p.max, step: p.step, label: p.label, onChange: p.onChange }),
+        h(Num, { id: p.id, value: p.value, min: p.min, max: p.max, step: p.step, label: p.label, onChange: p.onChange })
+      );
     }
 
-    function Check(p) {
-      return h('div', { className: 'checkline' },
+    function Seg(p) {
+      var n = p.options.length, idx = 0, i, pad = /glass/.test(p.className || '') ? 3 : 2;
+      for (i = 0; i < n; i++) if (p.options[i][0] === p.value) idx = i;
+      return h('div', { className: 'seg' + (p.className ? ' ' + p.className : ''), role: 'radiogroup', 'aria-label': p.label },
+        h('span', { className: 'thumb', 'aria-hidden': 'true',
+          style: { width: 'calc((100% - ' + 2 * pad + 'px) / ' + n + ')', transform: 'translateX(' + idx * 100 + '%)' } }),
+        p.options.map(function (o) {
+          var on = o[0] === p.value;
+          return h('button', {
+            key: o[0], type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false',
+            className: on ? 'on' : '', onClick: function () { p.onChange(o[0]); }
+          }, o[2] ? h(Icon, { name: o[2] }) : null, o[1]);
+        })
+      );
+    }
+
+    function Switch(p) {
+      return h('label', { className: 'switch' + (p.disabled ? ' disabled' : ''), title: p.disabled || undefined },
+        h('span', { className: 'sw-text' },
+          h('div', { className: 'sw-title' }, p.title),
+          p.desc ? h('div', { className: 'sw-desc' }, p.desc) : null),
         h('input', {
-          type: 'checkbox', id: p.id, checked: !!p.checked,
+          type: 'checkbox', role: 'switch', checked: !!p.checked && !p.disabled, disabled: !!p.disabled,
           onChange: function (e) { p.onChange(e.target.checked); }
-        }),
-        h('label', { htmlFor: p.id }, p.label)
+        })
       );
     }
 
-    function Select(p) {
-      var stOpen = React.useState(false); var open = stOpen[0], setOpen = stOpen[1];
-      var ref = React.useRef(null);
+    function Note(p) {
+      return h('div', { className: 'note' + (p.kind ? ' ' + p.kind : ''), role: p.kind ? 'status' : undefined },
+        h(Icon, { name: p.kind ? 'warn' : 'info' }), h('div', null, p.children));
+    }
 
-      React.useEffect(function () {
-        var close = function (e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-        var esc = function (e) { if (e.key === 'Escape') setOpen(false); };
-        document.addEventListener('mousedown', close);
-        document.addEventListener('scroll', close, true);
-        document.addEventListener('keydown', esc);
-        return function () {
-          document.removeEventListener('mousedown', close);
-          document.removeEventListener('scroll', close, true);
-          document.removeEventListener('keydown', esc);
-        };
-      }, []);
-
-      var chosen = p.options.filter(function (o) { return o[0] === p.value; })[0];
-
-      return h('div', { ref: ref, className: 'select-wrapper' + (open ? ' open' : '') },
+    function Section(p) {
+      var bodyId = 'sec-' + p.id;
+      return h('section', { className: 'sec' + (p.open ? ' open' : '') },
         h('button', {
-          type: 'button', className: 'select-button',
-          'aria-haspopup': 'listbox', 'aria-expanded': open ? 'true' : 'false',
-          onClick: function (e) { e.stopPropagation(); setOpen(!open); }
+          type: 'button', className: 'sec-head', 'aria-expanded': p.open ? 'true' : 'false', 'aria-controls': bodyId,
+          onClick: p.onToggle
         },
-          h('span', { className: 'select-label' }, chosen ? chosen[1] : ''),
-          h('svg', {
-            xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 20 20',
-            fill: 'currentColor', className: 'select-arrow', 'aria-hidden': 'true'
-          }, h('path', { fillRule: 'evenodd', clipRule: 'evenodd', d: CHEVRON }))
+          h('span', { className: 'sec-ico', style: { '--c': p.color } }, h(Icon, { name: p.icon })),
+          h('span', { className: 'sec-title' }, p.title),
+          h('span', { className: 'sec-val' }, p.value),
+          h(Icon, { name: 'chevron', className: 'sec-chev' })
         ),
-        open ? h('div', { className: 'select-menu open', role: 'listbox' },
-          p.options.map(function (o) {
-            return h('button', {
-              key: String(o[0]), type: 'button', role: 'option',
-              'aria-selected': o[0] === p.value ? 'true' : 'false',
-              className: 'select-option' + (o[0] === p.value ? ' selected' : ''),
-              onMouseDown: function (e) {
-                e.preventDefault(); e.stopPropagation();
-                setOpen(false); p.onChange(o[0]);
-              }
-            }, o[1]);
-          })
-        ) : null
+        p.open ? h('div', { className: 'sec-body', id: bodyId }, p.children) : null
+      );
+    }
+
+    // Plan view of the box: back at the top, front at the bottom, each side
+    // a toggle. A side that cannot take the feature says why on hover.
+    var WALLS = ['YP', 'YN', 'XN', 'XP'];
+    var WALL_TAG = { YP: 'y+', YN: 'y-', XN: 'x-', XP: 'x+' };
+    var WALL_AXIS = { YP: '+Y', YN: '−Y', XN: '−X', XP: '+X' };
+    var WALL_POS = { YN: 'n', YP: 's', XN: 'w', XP: 'e' };
+    function WallPicker(p) {
+      var t = p.t;
+      return h('div', { className: 'walls', role: 'group', 'aria-label': p.label },
+        ['YN', 'XN', 'XP', 'YP'].map(function (w) {
+          var why = p.disabled && p.disabled[w];
+          var on = !!p.value[w] && !why;
+          return h('button', {
+            key: w, type: 'button', className: 'wallbtn ' + WALL_POS[w] + (on ? ' on' : ''),
+            'aria-pressed': on ? 'true' : 'false', disabled: !!why, title: why || undefined,
+            onClick: function () { p.onToggle(w, !p.value[w]); }
+          }, t('side' + w), h('small', null, WALL_AXIS[w]));
+        }),
+        h('div', { className: 'plan', 'aria-hidden': 'true' }, t('planView'))
+      );
+    }
+
+    // One swatch per pattern, drawn from the engine's own lattice so the
+    // picture is the part. Built once; the shapes never change.
+    var PATTERN_ORDER = ['hex', 'diamond', 'round', 'triangle', 'slots', 'brick', 'solid'];
+    var PATTERN_KEY = { hex: 'patHex', diamond: 'patDiamond', round: 'patRound', triangle: 'patTriangle',
+                        slots: 'patSlots', brick: 'patBrick', solid: 'patSolid' };
+    var SWATCH = { w: 56, h: 36 };
+    var swatchPaths = {};
+    function swatchPath(kind) {
+      if (swatchPaths[kind] != null) return swatchPaths[kind];
+      var d = '';
+      if (kind !== 'solid') {
+        BE.previewCells(kind, SWATCH.w, SWATCH.h).forEach(function (poly) {
+          d += 'M' + poly.map(function (q) {
+            return (q[0] + SWATCH.w / 2).toFixed(2) + ' ' + (SWATCH.h / 2 - q[1]).toFixed(2);
+          }).join('L') + 'Z';
+        });
+      }
+      return (swatchPaths[kind] = d);
+    }
+    function PatternPicker(p) {
+      var t = p.t;
+      return h('div', { className: 'tiles', role: 'radiogroup', 'aria-label': p.label },
+        PATTERN_ORDER.map(function (kind) {
+          var on = p.value === kind, clip = 'sw-' + kind;
+          return h('button', {
+            key: kind, type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false',
+            className: 'tile' + (on ? ' on' : ''), title: t(PATTERN_KEY[kind]),
+            onClick: function () { p.onChange(kind); }
+          },
+            h('svg', { viewBox: '0 0 ' + SWATCH.w + ' ' + SWATCH.h, 'aria-hidden': 'true' },
+              h('defs', null, h('clipPath', { id: clip }, h('rect', { width: SWATCH.w, height: SWATCH.h, rx: 5 }))),
+              h('g', { clipPath: 'url(#' + clip + ')' },
+                h('rect', { className: 'mat', width: SWATCH.w, height: SWATCH.h }),
+                h('path', { className: 'air', d: swatchPath(kind) }))),
+            h('span', null, t(PATTERN_KEY[kind])));
+        })
+      );
+    }
+
+    function Swatch(p) {
+      return h('label', { className: 'swatch' },
+        h('span', { className: 'dot', style: { background: p.value } }),
+        p.label,
+        h('input', { type: 'color', value: p.value, 'aria-label': p.label, onChange: function (e) { p.onChange(e.target.value); } })
       );
     }
 
     // -------------------------------------------------------------
-    // Shared WebGL viewport
+    // WebGL viewport
     // -------------------------------------------------------------
-    function useStage3D(o) {
+    var HOME = { azimuth: Math.PI - 0.7, polar: 1.0 };   // three-quarter view of the front (+Y)
+    function useStage3D() {
       var hostRef = React.useRef(null), ref = React.useRef(null);
-      var camRef = React.useRef(null), dragRef = React.useRef(null);
+      var camRef = React.useRef({
+        azimuth: HOME.azimuth, polar: HOME.polar, distance: 3.2, home: 3.2,
+        min: 0.6, max: 14, target: { x: 0, y: 0, z: 0 }
+      });
+      var dragRef = React.useRef(null), offsetRef = React.useRef(null);
       var stFail = React.useState(false); var failed = stFail[0], setFailed = stFail[1];
-      var stMax = React.useState(false); var maxed = stMax[0], setMaxed = stMax[1];
-
-      if (!camRef.current) camRef.current = {
-        azimuth: o.azimuth, polar: o.polar, distance: o.distance,
-        min: o.min, max: o.max, target: { x: 0, y: 0, z: 0 }
-      };
 
       React.useEffect(function () {
         var host = hostRef.current;
         if (!host || !window.THREE) { setFailed(true); return; }
-
         var renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({ antialias: true });
-        } catch (e) { setFailed(true); return; }
+        try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+        catch (e) { setFailed(true); return; }
 
         THREE.ColorManagement.legacyMode = false;
         renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.setClearColor(0x000000, 0);
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
         host.appendChild(renderer.domElement);
 
         var scene = new THREE.Scene();
-        scene.background = new THREE.Color('#eef0f3');
-        var camera = new THREE.PerspectiveCamera(38, 1.6, 0.05, 200);
+        var camera = new THREE.PerspectiveCamera(34, 1.6, 0.02, 200);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xd8dbe2, 0.55));
+        var key = new THREE.DirectionalLight(0xffffff, 0.95);
+        key.position.set(2.4, 4.6, 2.8); scene.add(key);
+        var rim = new THREE.DirectionalLight(0xffffff, 0.35);
+        rim.position.set(-3, 2, -2.4); scene.add(rim);
 
-        scene.add(new THREE.AmbientLight(0xffffff, 0.62));
-        var key = new THREE.DirectionalLight(0xffffff, 0.85);
-        key.position.set(2.4, 4.2, 2.2); scene.add(key);
-        var fill = new THREE.DirectionalLight(0xffffff, 0.3);
-        fill.position.set(-2.6, 1.6, -2.2); scene.add(fill);
+        // A quiet floor grid, 10 mm squares, so size reads at a glance.
+        var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var grid = null, hemi = scene.children[0];
+        function makeGrid() {
+          if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+          var night = isNight();
+          grid = new THREE.GridHelper(6, 60, night ? 0x3b3f4a : 0xbfc6d1, night ? 0x24262d : 0xd6dbe3);
+          grid.material.transparent = true; grid.material.opacity = night ? 0.9 : 0.75;
+          scene.add(grid);
+          hemi.groundColor.set(night ? 0x30323a : 0xd8dbe2);
+          if (st) st.request();
+        }
+        var st = null;
+        makeGrid();
+        if (dark && dark.addEventListener) dark.addEventListener('change', makeGrid);
+        window.addEventListener('themechange', makeGrid);
 
-        var st = { renderer: renderer, scene: scene, camera: camera, frame: 0 };
-
+        st = { renderer: renderer, scene: scene, camera: camera, frame: 0 };
         function render() {
           st.frame = 0;
-          var c = camRef.current, sp = Math.sin(c.polar), t = c.target;
+          var c = camRef.current, sp = Math.sin(c.polar), tg = c.target;
           camera.position.set(
-            t.x + c.distance * sp * Math.sin(c.azimuth),
-            t.y + c.distance * Math.cos(c.polar),
-            t.z + c.distance * sp * Math.cos(c.azimuth)
+            tg.x + c.distance * sp * Math.sin(c.azimuth),
+            tg.y + c.distance * Math.cos(c.polar),
+            tg.z + c.distance * sp * Math.cos(c.azimuth)
           );
-          camera.lookAt(t.x, t.y, t.z);
+          camera.lookAt(tg.x, tg.y, tg.z);
           renderer.render(scene, camera);
         }
-        // Nothing moves on its own, so only draw when something changed.
         st.request = function () { if (!st.frame) st.frame = requestAnimationFrame(render); };
         ref.current = st;
 
@@ -2882,23 +3836,44 @@
           if (!w || !hh) return;
           renderer.setSize(w, hh, false);
           camera.aspect = w / hh;
+          // Keep the model centred in the free space beside the floating
+          // panel rather than behind it.
+          var off = offsetRef.current ? offsetRef.current() : null;
+          if (off && (off.x || off.y)) camera.setViewOffset(w, hh, -off.x, -off.y, w, hh);
+          else camera.clearViewOffset();
           camera.updateProjectionMatrix();
           st.request();
         }
+        st.relayout = resize;
+        window.addEventListener('resize', resize);
         var ro = new ResizeObserver(resize);
-        ro.observe(host);
-        resize();
+        ro.observe(host); resize();
 
+        // Zoom towards whatever is under the cursor, not the middle of the
+        // view, so closing in on a detail does not need a pan as well.
+        var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
         function onWheel(e) {
           e.preventDefault();
-          var c = camRef.current;
-          c.distance = clamp(c.distance * (e.deltaY < 0 ? 0.9 : 1 / 0.9), c.min, c.max);
+          var c = camRef.current, r = host.getBoundingClientRect();
+          var next = clamp(c.distance * Math.pow(1.0015, e.deltaY), c.min, c.max);
+          var f = 1 - next / c.distance;
+          ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+          ray.setFromCamera(ndc, camera);
+          var hit = ray.intersectObjects(scene.children.filter(function (o) { return o.isMesh; }), false)[0];
+          var p = hit ? hit.point : ray.ray.at(c.distance, new THREE.Vector3());
+          c.target.x += (p.x - c.target.x) * f;
+          c.target.y += (p.y - c.target.y) * f;
+          c.target.z += (p.z - c.target.z) * f;
+          c.distance = next;
           st.request();
         }
         host.addEventListener('wheel', onWheel, { passive: false });
 
         return function () {
           ro.disconnect();
+          window.removeEventListener('resize', resize);
+          if (dark && dark.removeEventListener) dark.removeEventListener('change', makeGrid);
+          window.removeEventListener('themechange', makeGrid);
           host.removeEventListener('wheel', onWheel);
           if (st.frame) cancelAnimationFrame(st.frame);
           scene.traverse(function (obj) {
@@ -2911,158 +3886,148 @@
         };
       }, []);
 
-      React.useEffect(function () {
-        if (!maxed) return;
-        var previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        function onKey(e) { if (e.key === 'Escape') setMaxed(false); }
-        document.addEventListener('keydown', onKey);
-        return function () {
-          document.body.style.overflow = previous;
-          document.removeEventListener('keydown', onKey);
-        };
-      }, [maxed]);
-
-      return {
-        ref: ref, hostRef: hostRef, cam: camRef, drag: dragRef,
-        failed: failed, maxed: maxed, setMaxed: setMaxed,
-        request: function () { if (ref.current) ref.current.request(); }
-      };
+      function request() { if (ref.current) ref.current.request(); }
+      function reset() {
+        var c = camRef.current;
+        c.azimuth = HOME.azimuth; c.polar = HOME.polar; c.distance = c.home;
+        c.target.x = 0; c.target.y = 0; c.target.z = 0;
+        request();
+      }
+      function relayout() { if (ref.current && ref.current.relayout) ref.current.relayout(); }
+      return { ref: ref, hostRef: hostRef, cam: camRef, drag: dragRef, offset: offsetRef, failed: failed,
+               request: request, reset: reset, relayout: relayout };
     }
 
-    var EXPAND = 'M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5';
-    var SHRINK = 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5';
-
-    function Stage3D(p) {
-      var s = p.stage, t = p.t, maxed = s.maxed;
-
-      function onPointerDown(e) {
+    function Canvas(p) {
+      var s = p.stage;
+      function down(e) {
+        if (e.target.closest('.overlay')) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        s.drag.current = {
-          x: e.clientX, y: e.clientY,
-          pan: e.shiftKey || e.button === 1 || e.button === 2
-        };
+        s.drag.current = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 1 || e.button === 2 };
       }
-      function onPointerMove(e) {
-        var drag = s.drag.current;
-        if (!drag) return;
-        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        drag.x = e.clientX; drag.y = e.clientY;
+      function move(e) {
+        var d = s.drag.current;
+        if (!d) return;
+        var dx = e.clientX - d.x, dy = e.clientY - d.y;
+        d.x = e.clientX; d.y = e.clientY;
         var c = s.cam.current;
-        if (drag.pan) {
-          var polar = c.polar, az = c.azimuth;
-          var sx = Math.sin(polar), cx = Math.cos(polar);
-          var sy = Math.sin(az), cy = Math.cos(az);
-          var rx = cy, rz = -sy;
-          var ux = -cx * sy, uy = sx, uz = -cx * cy;
-          var k = c.distance * 0.0022;
-          c.target.x += (rx * dx - ux * dy) * k;
-          c.target.y += (-uy * dy) * k;
-          c.target.z += (rz * dx - uz * dy) * k;
+        if (d.pan) {
+          var sx = Math.sin(c.polar), cx = Math.cos(c.polar), sy = Math.sin(c.azimuth), cy = Math.cos(c.azimuth);
+          var k = c.distance * 0.0016;
+          c.target.x += (cy * dx + cx * sy * dy) * k;
+          c.target.y += (sx * dy) * k;
+          c.target.z += (-sy * dx + cx * cy * dy) * k;
         } else {
           c.azimuth -= dx * 0.008;
-          c.polar = clamp(c.polar - dy * 0.006, 0.06, 1.5);
+          c.polar = clamp(c.polar - dy * 0.006, 0.05, 1.55);
         }
         s.request();
       }
-      function onPointerUp(e) {
+      function up(e) {
         s.drag.current = null;
         if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
       }
-
-      return h(React.Fragment, null,
-        maxed ? h('div', {
-          className: 'stageBackdrop', onClick: function () { s.setMaxed(false); }
-        }) : null,
-        h('div', { className: 'stageBox' },
-          h('div', {
-            className: 'stage3d' + (maxed ? ' max' : ''), ref: s.hostRef,
-            onPointerDown: onPointerDown, onPointerMove: onPointerMove,
-            onPointerUp: onPointerUp, onPointerCancel: onPointerUp,
-            onContextMenu: function (e) { e.preventDefault(); }
-          },
-            h('button', {
-              type: 'button', className: 'expand',
-              title: t(maxed ? 'minimize' : 'maximize'),
-              'aria-label': t(maxed ? 'minimize' : 'maximize'),
-              onPointerDown: function (e) { e.stopPropagation(); },
-              onClick: function (e) { e.stopPropagation(); s.setMaxed(!maxed); }
-            },
-              h('svg', {
-                viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-                strokeWidth: '1.9', strokeLinecap: 'round', strokeLinejoin: 'round'
-              }, h('path', { d: maxed ? SHRINK : EXPAND }))
-            )
-          )
-        )
-      );
+      return h('div', {
+        className: 'canvas', ref: s.hostRef,
+        onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up,
+        onDoubleClick: function (e) { if (!e.target.closest('.overlay')) s.reset(); },
+        onContextMenu: function (e) { e.preventDefault(); }
+      });
     }
 
     // -------------------------------------------------------------
     // App
     // -------------------------------------------------------------
     var PRESETS = [
-      ['100x200x64', '100 × 200 × 64', { boxX: 100, boxY: 200, boxZ: 64 }],
-      ['100x100x64', '100 × 100 × 64', { boxX: 100, boxY: 100, boxZ: 64 }],
-      ['200x200x64', '200 × 200 × 64', { boxX: 200, boxY: 200, boxZ: 64 }],
-      ['150x150x40', '150 × 150 × 40', { boxX: 150, boxY: 150, boxZ: 40 }],
-      ['80x160x100', '80 × 160 × 100', { boxX: 80, boxY: 160, boxZ: 100 }]
+      [100, 200, 64], [100, 100, 64], [200, 200, 64], [150, 150, 40], [80, 160, 100]
     ];
 
-    // The order the wall checkboxes read in, reused for the label cards.
-    var WALLS = ['YP', 'YN', 'XN', 'XP'];
-    var WALL_TAG = { YP: 'y+', YN: 'y-', XN: 'x-', XP: 'x+' };
-    var WALL_AXIS = { YP: '+Y', YN: '−Y', XN: '−X', XP: '+X' };
+    function usePersisted(key, initial) {
+      var st = React.useState(function () {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw) return Object.assign({}, initial, JSON.parse(raw));
+        } catch (e) {}
+        return initial;
+      });
+      React.useEffect(function () {
+        var id = setTimeout(function () {
+          try { localStorage.setItem(key, JSON.stringify(st[0])); } catch (e) {}
+        }, 250);
+        return function () { clearTimeout(id); };
+      }, [st[0]]);
+      return st;
+    }
+
+    var INITIAL = {
+      boxX: 100, boxY: 200, boxZ: 64,
+      wall: 3, floorT: 3, baseH: 7, rimH: 7, cornerR: 10,
+      cell: 10, rib: 1.333,
+      pattern: 'hex', wallHoneycomb: true, floorHoneycomb: false, plateRotate: false,
+      handleXP: false, handleXN: false, handleYP: false, handleYN: false,
+      labelXP: false, labelXN: false, labelYP: false, labelYN: false,
+      textXP: '', textXN: '', textYP: '', textYN: '',
+      widthXP: 0, widthXN: 0, widthYP: 0, widthYN: 0,
+      withLid: false, lidMode: 'loose', lidT: 4, lidClear: 0.3,
+      lidGrip: false, lidHoneycomb: false,
+      colour: '#5b6470', cardColour: null, inkColour: null
+    };
 
     function App() {
       var t = useLang();
-      var st = React.useState({
-        boxX: 100, boxY: 200, boxZ: 64,
-        wall: 3, floorT: 3, baseH: 7, rimH: 7, cornerR: 10,
-        cell: 10, rib: 1.333,
-        floorHoneycomb: false,
-        handleXP: false, handleXN: false, handleYP: false, handleYN: false,
-        labelXP: false, labelXN: false, labelYP: false, labelYN: false,
-        textXP: '', textXN: '', textYP: '', textYN: '',
-        widthXP: 0, widthXN: 0, widthYP: 0, widthYN: 0,
-        withLid: false, lidT: 4, lidClear: 0.3,
-        lidGrip: false, lidHoneycomb: false
-      });
+      var st = usePersisted('organizer-box.v2', INITIAL);
       var o = st[0], setO = st[1];
-      function set(k, v) { var patch = {}; patch[k] = v; setO(Object.assign({}, o, patch)); }
+      function set(k, v) { setO(function (prev) { var p = Object.assign({}, prev); p[k] = v; return p; }); }
+      function patch(obj) { setO(function (prev) { return Object.assign({}, prev, obj); }); }
 
-      var stColor = React.useState('#5b6470'); var colour = stColor[0], setColour = stColor[1];
-      var stView = React.useState('box'); var view = stView[0], setView = stView[1];
-      // Left alone, a card sits a fifth darker than the box and its letters
-      // take whichever of black or white stands off that. Once either picker
-      // is touched it holds, and stops following the box colour.
-      var stCard = React.useState(null); var cardSet = stCard[0], setCardSet = stCard[1];
-      var stInk = React.useState(null); var inkSet = stInk[0], setInkSet = stInk[1];
-      var cardColour = cardSet || shade(colour, 0.8);
-      var inkColour = inkSet || contrast(cardColour);
-
-      var P = React.useMemo(function () { return BE.compute(o); }, [o]);
-      var model = React.useMemo(function () {
-        return P.valid ? BE.build(P) : null;
-      }, [P]);
-      var lidModel = React.useMemo(function () {
-        return P.valid && P.withLid ? BE.buildLid(P) : null;
-      }, [P]);
-      var label = React.useMemo(function () { return BE.labelSpec(P); }, [P]);
-      var sides = React.useMemo(function () {
-        return P.valid ? BE.labelSides(P) : [];
-      }, [P]);
-      function sideOf(w) {
-        return sides.filter(function (x) { return x.wall === w; })[0];
+      var stOpen = React.useState({ size: true, walls: true, handles: false, labels: false, lid: true });
+      var open = stOpen[0], setOpen = stOpen[1];
+      function toggle(k) { setOpen(function (prev) { var p = Object.assign({}, prev); p[k] = !prev[k]; return p; }); }
+      var stMore = React.useState(false); var more = stMore[0], setMore = stMore[1];
+      var stView = React.useState(o.withLid ? 'both' : 'box'); var view = stView[0], setView = stView[1];
+      var stAngle = React.useState(75); var angle = stAngle[0], setAngle = stAngle[1];
+      var stMax = React.useState(false); var maxed = stMax[0], setMaxed = stMax[1];
+      var stSheet = React.useState(false); var sheetMin = stSheet[0], setSheetMin = stSheet[1];
+      var stTheme = React.useState(function () {
+        try { return localStorage.getItem('organizer-box.theme') || 'auto'; } catch (e) { return 'auto'; }
+      });
+      var theme = stTheme[0];
+      function cycleTheme() {
+        var next = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+        stTheme[1](next); applyTheme(next);
+        try { localStorage.setItem('organizer-box.theme', next); } catch (e) {}
       }
-      // Walls asked for a holder that the grip above it has squeezed out.
+
+      var colour = o.colour;
+      var cardColour = o.cardColour || shade(colour, 0.8);
+      var inkColour = o.inkColour || contrast(cardColour);
+
+      // Big boxes with a fine pattern take a moment to build. While a
+      // slider is being dragged, those wait for it to settle instead of
+      // rebuilding on every step; small ones still follow the finger.
+      var cost = React.useRef(0);
+      var stSettled = React.useState(o), settled = stSettled[0], setSettled = stSettled[1];
+      React.useEffect(function () {
+        if (cost.current < 45) { setSettled(o); return; }
+        var id = setTimeout(function () { setSettled(o); }, 160);
+        return function () { clearTimeout(id); };
+      }, [o]);
+      var P = React.useMemo(function () { return BE.compute(settled); }, [settled]);
+      var model = React.useMemo(function () {
+        var t0 = performance.now();
+        var m = P.valid ? BE.build(P) : null;
+        cost.current = performance.now() - t0;
+        return m;
+      }, [P]);
+      var lidModel = React.useMemo(function () { return P.valid && P.withLid ? BE.buildLid(P) : null; }, [P]);
+      var label = React.useMemo(function () { return BE.labelSpec(P); }, [P]);
+      var sides = React.useMemo(function () { return P.valid ? BE.labelSides(P) : []; }, [P]);
+      function sideOf(w) { return sides.filter(function (x) { return x.wall === w; })[0]; }
       var cramped = label.ok ? WALLS.filter(function (w) {
         var sd = sideOf(w);
-        return o['label' + w] && sd && sd.grip && !sd.room;
-      }).map(function (w) { return WALL_AXIS[w]; }) : [];
+        return o['label' + w] && sd && !sd.room;
+      }).map(function (w) { return t('side' + w); }) : [];
 
-      // A card for every holder that has something written on it. A blank one
-      // is nothing worth printing, so it stays out of the preview too.
       var font = useFont();
       var texts = WALLS.map(function (w) { return o['text' + w]; }).join('\u0000');
       var plates = React.useMemo(function () {
@@ -3075,446 +4040,433 @@
         }).filter(function (x) { return x; });
       }, [P, texts, font.font, o.labelYP, o.labelYN, o.labelXN, o.labelXP]);
 
-      var stage = useStage3D({ azimuth: 0.85, polar: 1.02, distance: 3.2, min: 0.9, max: 14 });
-      var meshRef = React.useRef(null);
-      var lidRef = React.useRef(null);
-      var cardRef = React.useRef([]);
+      var stage = useStage3D();
+      var meshes = React.useRef([]);
 
-      function toPreviewMesh(v, colour, yLift) {
+      function mesh(v, col) {
         var geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.BufferAttribute(v.slice(), 3));
         geo.computeVertexNormals();
-        var k = 0.01;
         geo.rotateX(-Math.PI / 2);
-        geo.scale(k, k, k);
-        geo.translate(0, yLift, 0);
-        return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-          color: colour, roughness: 0.62, metalness: 0.02
-        }));
+        geo.scale(0.01, 0.01, 0.01);
+        return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: 0.6, metalness: 0.02 }));
       }
 
-      // Rebuild the preview mesh whenever the solid changes. The scene works
-      // in units of 100 mm so the camera never has to travel far.
+      // The scene works in units of 100 mm, floor at y = 0.
       React.useEffect(function () {
         var stg = stage.ref.current;
         if (!stg) return;
-        function clear(ref) {
-          if (!ref.current) return;
-          stg.scene.remove(ref.current);
-          ref.current.geometry.dispose();
-          ref.current.material.dispose();
-          ref.current = null;
-        }
-        clear(meshRef);
-        clear(lidRef);
-        cardRef.current.forEach(function (m) {
-          stg.scene.remove(m); m.geometry.dispose(); m.material.dispose();
-        });
-        cardRef.current = [];
+        meshes.current.forEach(function (m) { stg.scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+        meshes.current = [];
+        function add(m) { meshes.current.push(m); stg.scene.add(m); return m; }
         var k = 0.01;
-        var showBox = view === 'box' || view === 'both';
-        var showLid = (view === 'lid' || view === 'both') && lidModel;
-        if (showBox && model) {
-          meshRef.current = toPreviewMesh(model.v, colour, -P.boxZ * k / 2);
-          stg.scene.add(meshRef.current);
-          // The cards ride with the box, seated in the holders they belong to.
-          // Plate and letters go up as two meshes so each takes its own
-          // colour, the way a two-material print would come out.
+        var showBox = view !== 'lid' && model;
+        var showLid = view !== 'box' && lidModel;
+        if (showBox) {
+          add(mesh(model.v, colour));
           plates.forEach(function (pl) {
             var v = BE.placeLabel(pl.part.v, P, pl.wall), n = pl.part.base;
-            [[v.subarray(0, n), cardColour], [v.subarray(n), inkColour]]
-              .forEach(function (part) {
-                if (!part[0].length) return;
-                var m = toPreviewMesh(part[0], part[1], -P.boxZ * k / 2);
-                cardRef.current.push(m);
-                stg.scene.add(m);
-              });
+            [[v.subarray(0, n), cardColour], [v.subarray(n), inkColour]].forEach(function (part) {
+              if (part[0].length) add(mesh(part[0], part[1]));
+            });
           });
         }
         if (showLid) {
-          // Hold the lid clear of the mouth when both are shown, skirt and all.
-          var foot = P.baseChamfer + P.lidClear;
-          var lift = view === 'both'
-            ? P.boxZ * k / 2 + (foot + 8) * k
-            : -(P.lidT - foot) * k / 2;
-          lidRef.current = toPreviewMesh(lidModel.v, colour, lift);
-          stg.scene.add(lidRef.current);
+          var m;
+          if (view === 'both' && P.lidHinged) {
+            m = add(mesh(BE.placeLid(lidModel.v, P, angle), colour));
+          } else if (view === 'both') {
+            // A loose lid hovers above the mouth, foot and all.
+            m = add(mesh(lidModel.v, colour));
+            m.position.y = (P.boxZ - lidModel.bottom + 14) * k;
+          } else {
+            m = add(mesh(lidModel.v, colour));
+            m.position.y = -lidModel.bottom * k;
+          }
+        }
+        // Centre the model on the floor grid.
+        var box = new THREE.Box3();
+        meshes.current.forEach(function (mm) { box.expandByObject(mm); });
+        if (!box.isEmpty()) {
+          var cx = (box.min.x + box.max.x) / 2, cz = (box.min.z + box.max.z) / 2;
+          meshes.current.forEach(function (mm) { mm.position.x -= cx; mm.position.z -= cz; });
+          stage.cam.current.target.y = (box.max.y - box.min.y) * 0.42;
         }
         stage.request();
-      }, [model, lidModel, plates, colour, cardColour, inkColour, view,
-          P.boxZ, P.baseChamfer, P.lidClear, P.lidT]);
+      }, [model, lidModel, plates, colour, cardColour, inkColour, view, angle, P]);
 
-      // Frame the piece: enough distance that the longest side always fits.
+      // Frame the piece whenever its footprint changes.
       React.useEffect(function () {
-        var tall = P.boxZ + (P.withLid ? P.lidT + P.baseChamfer + 12 : 0);
+        var c = stage.cam.current;
+        var tall = P.boxZ + (P.withLid && view === 'both' ? (P.lidHinged ? P.boxY : P.lidT + 20) : 0);
         var span = Math.max(P.boxX, P.boxY, tall) * 0.01;
-        stage.cam.current.distance = clamp(span * 2.4, 0.9, 14);
-        stage.cam.current.max = Math.max(14, span * 8);
+        // A tall, narrow free area (a phone, or a squeezed window) needs the
+        // camera further back for the model's width to fit.
+        var el = document.querySelector('.panel'), W = window.innerWidth, H = window.innerHeight;
+        if (el && !maxed) {
+          if (W > 820) W -= el.offsetLeft + el.offsetWidth;
+          else H = el.offsetTop;
+        }
+        // The view offset slides the picture but keeps its scale, so fit the
+        // model to the free height and width against the full canvas height.
+        var CH = window.innerHeight;
+        var fit = clamp(Math.max(1, 0.92 * CH / Math.max(1, H), 1.1 * CH / Math.max(1, W)), 1, 3);
+        c.home = clamp(span * 2.6 * fit, 0.8, 20);
+        c.distance = c.home;
+        c.max = Math.max(14, span * 8 * fit);
         stage.request();
-      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidT, P.baseChamfer]);
+      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidHinged, view, maxed, sheetMin]);
 
+      React.useEffect(function () { if (!P.withLid && view !== 'box') setView('box'); }, [P.withLid]);
+      // The panel floats over the scene: aim the camera at the space beside
+      // it (or above it, where it is a bottom sheet), and re-aim on toggle.
+      stage.offset.current = function () {
+        if (maxed) return null;
+        var el = document.querySelector('.panel');
+        if (!el) return null;
+        if (window.innerWidth > 820) return { x: (el.offsetLeft + el.offsetWidth) / 2, y: 0 };
+        return { x: 0, y: -(window.innerHeight - el.offsetTop) / 2 };
+      };
+      // Re-aim once the sheet or panel has finished moving.
       React.useEffect(function () {
-        if (!P.withLid && view !== 'box') setView('box');
-      }, [P.withLid]);
+        stage.relayout();
+        var id = setTimeout(stage.relayout, 480);
+        return function () { clearTimeout(id); };
+      }, [maxed, sheetMin]);
+      React.useEffect(function () {
+        if (!maxed) return;
+        function onKey(e) { if (e.key === 'Escape') setMaxed(false); }
+        document.addEventListener('keydown', onKey);
+        return function () { document.removeEventListener('keydown', onKey); };
+      }, [maxed]);
 
-      var presetValue = 'custom';
-      PRESETS.forEach(function (p) {
-        if (p[2].boxX === +o.boxX && p[2].boxY === +o.boxY && p[2].boxZ === +o.boxZ) presetValue = p[0];
-      });
+      var lidMode = !o.withLid ? 'none' : (o.lidMode === 'hinged' ? 'hinged' : 'loose');
+      function setLidMode(m) {
+        if (m === 'none') { patch({ withLid: false }); return; }
+        patch({ withLid: true, lidMode: m });
+        if (view === 'box') setView('both');
+      }
 
+      // ---- files --------------------------------------------------
       function baseName() {
         return 'box-' + Math.round(P.boxX) + 'x' + Math.round(P.boxY) + 'x' + Math.round(P.boxZ)
-          + '-c' + n1(P.cell) + '-n' + n2(P.rib);
+          + (P.wallHoneycomb ? '-' + P.pattern + '-c' + n1(P.cell) + '-n' + n2(P.rib) : '-solid');
       }
-      // Saves whatever the preview is showing, so the toggle above picks the
-      // files as well as the view.
       var wantsBox = view !== 'lid' && !!model;
       var wantsLid = view !== 'box' && !!lidModel;
-      // The cards print on their own, flat and text upwards, so they leave as
-      // one file each rather than joining the box.
       var wantsCards = wantsBox ? plates : [];
-      var files = (wantsBox ? 1 : 0) + (wantsLid ? 1 : 0) + wantsCards.length;
-      function saveSelection() {
-        var name = baseName(), queue = [];
-        if (wantsBox) {
-          queue.push([model.v, 'Organizer box ' + name, name + '.stl']);
-        }
-        if (wantsLid) {
-          queue.push([lidModel.v, 'Organizer lid ' + name, name + '-lid.stl']);
-        }
+      var queue = [];
+      (function () {
+        var name = baseName();
+        if (wantsBox) queue.push([model.v, 'Organizer box ' + name, name + '.stl', 'box']);
+        if (wantsLid) queue.push([lidModel.v, 'Organizer lid ' + name, name + '-lid.stl', 'lid']);
         wantsCards.forEach(function (pl) {
-          queue.push([pl.part.v, 'Organizer label ' + pl.part.text,
-            name + '-label-' + WALL_TAG[pl.wall] + '.stl']);
+          queue.push([pl.part.v, 'Organizer label ' + pl.part.text, name + '-label-' + WALL_TAG[pl.wall] + '.stl', 'label', pl.wall]);
         });
+      })();
+      function save() {
         if (!queue.length) return;
-        // Every piece prints on its own, so each one stays its own STL. Sent
-        // one after another the browser stops all but the first, so once
-        // there is more than one they travel together in a ZIP.
         if (queue.length === 1) {
           download(new Blob([BE.toStl(queue[0][0], queue[0][1])], { type: 'model/stl' }), queue[0][2]);
           return;
         }
         download(BE.toZip(queue.map(function (job) {
           return { name: job[2], data: BE.toStl(job[0], job[1]) };
-        })), name + '.zip');
+        })), baseName() + '.zip');
       }
 
+      // ---- read-outs ----------------------------------------------
       var warnings = [];
       if (!P.valid) warnings.push(['err', t('errSize')]);
       else {
-        if (P.band < P.cell) warnings.push(['warn', t('warnBand', n1(P.band))]);
-        if (P.rib < 1.2) warnings.push(['warn', t('warnRib', n2(P.rib))]);
+        if (P.wallHoneycomb && P.pattern !== 'slots' && P.band < P.cell) warnings.push(['warn', t('warnBand', n1(P.band))]);
+        if ((P.wallHoneycomb || P.floorHoneycomb || (P.withLid && P.lidHoneycomb)) && P.rib < 1.2) warnings.push(['warn', t('warnRib', n2(P.rib))]);
         if (Math.max(P.boxX, P.boxY) > 230) warnings.push(['warn', t('warnBed', n1(P.boxX), n1(P.boxY))]);
+        if (o.withLid && o.lidMode === 'hinged' && !P.lidHinged) warnings.push(['warn', t('hingeNoFit')]);
       }
-
       var litres = model ? model.area * (P.boxZ - P.floorT) / 1e6 : 0;
-      var cm3 = model ? model.volume / 1000 : 0;
+      var cm3 = (wantsBox && model ? model.volume : 0) + (wantsLid && lidModel ? lidModel.volume : 0);
+      cm3 /= 1000;
+      var usesComb = P.wallHoneycomb || P.floorHoneycomb || (P.withLid && P.lidHoneycomb);
+      var pinLen = P.hinge ? Math.round(P.hinge.half * 2) : 0;
 
-      return h(React.Fragment, null,
-        h('div', { className: 'row' },
-          h('div', { className: 'col' },
-            h('div', { className: 'card' },
-              h('h2', null, t('sizeCard')),
-              h(Field, { label: t('preset') },
-                h(Select, {
-                  value: presetValue,
-                  options: PRESETS.map(function (p) { return [p[0], p[1] + ' mm']; })
-                    .concat([['custom', t('presetCustom')]]),
-                  onChange: function (v) {
-                    var p = PRESETS.filter(function (x) { return x[0] === v; })[0];
-                    if (p) setO(Object.assign({}, o, p[2]));
-                  }
-                })
-              ),
-              h('div', { className: 'grid2' },
-                h(Field, { label: t('width') },
-                  h(NumberInput, { value: o.boxX, min: 24, max: 500, onChange: function (v) { set('boxX', v); } })),
-                h(Field, { label: t('length') },
-                  h(NumberInput, { value: o.boxY, min: 24, max: 500, onChange: function (v) { set('boxY', v); } })),
-                h(Field, { label: t('height') },
-                  h(NumberInput, { value: o.boxZ, min: 10, max: 400, onChange: function (v) { set('boxZ', v); } }))
-              )
-            ),
+      function picked(prefix, disabled) {
+        var on = WALLS.filter(function (w) { return o[prefix + w] && !(disabled && disabled[w]); });
+        return on.length ? on.map(function (w) { return t('side' + w); }).join(', ') : t('none');
+      }
+      var handleBlocked = P.lidHinged ? { YN: t('hingeNoHandle') } : null;
 
-            h('div', { className: 'card' },
-              h('h2', null, t('shellCard')),
-              h('div', { className: 'grid2' },
-                h(Field, { label: t('wall') },
-                  h(NumberInput, { value: o.wall, min: 1, max: 12, step: 0.1, onChange: function (v) { set('wall', v); } })),
-                h(Field, { label: t('floor') },
-                  h(NumberInput, { value: o.floorT, min: 0.8, max: 20, step: 0.2, onChange: function (v) { set('floorT', v); } })),
-                h(Field, { label: t('base') },
-                  h(NumberInput, { value: o.baseH, min: 0, max: 40, step: 0.5, onChange: function (v) { set('baseH', v); } })),
-                h(Field, { label: t('rim') },
-                  h(NumberInput, { value: o.rimH, min: 1.5, max: 40, step: 0.5, onChange: function (v) { set('rimH', v); } })),
-                h(Field, { label: t('corner') },
-                  h(NumberInput, { value: o.cornerR, min: P.wall, max: 60, step: 0.5, onChange: function (v) { set('cornerR', v); } }))
-              ),
-              h('div', { className: 'hint' }, t('shellHint'))
-            ),
+      var labelsOn = WALLS.filter(function (w) { return o['label' + w]; });
 
-            h('div', { className: 'card' },
-              h('h2', null, t('gridCard')),
-              h('div', { className: 'grid2' },
-                h(Field, { label: t('cell'), badge: t('keepsScale') },
-                  h(NumberInput, { value: o.cell, min: 3, max: 80, step: 0.5, onChange: function (v) { set('cell', v); } })),
-                h(Field, { label: t('rib'), badge: t('keepsScale') },
-                  h(NumberInput, { value: o.rib, min: 0.3, max: 10, step: 0.1, onChange: function (v) { set('rib', v); } }))
-              ),
-              h('div', { className: 'hint' }, t('gridHint')),
-              h('div', { className: 'hint', style: { marginTop: '6px' } },
-                t('gridHole', n2(P.holeAF), n2(2 * P.holeR))),
-              h(Check, {
-                id: 'floorHoneycomb', label: t('floorHoneycomb'),
-                checked: o.floorHoneycomb,
-                onChange: function (v) { set('floorHoneycomb', v); }
+      // ---- render -------------------------------------------------
+      var panel = h('aside', { className: 'panel glass', 'aria-label': t('settings') },
+        h('button', {
+          type: 'button', className: 'grabber', 'aria-expanded': sheetMin ? 'false' : 'true',
+          'aria-label': t('settings'),
+          onClick: function () { setSheetMin(!sheetMin); }
+        }),
+        h('div', { className: 'panel-scroll' },
+
+          h(Section, {
+            id: 'size', color: 'var(--blue)', icon: 'ruler', title: t('secSize'), open: open.size, onToggle: function () { toggle('size'); },
+            value: nice(P.boxX) + ' × ' + nice(P.boxY) + ' × ' + nice(P.boxZ) + ' mm'
+          },
+            h('div', { className: 'chips', role: 'group', 'aria-label': t('preset') },
+              PRESETS.map(function (pr) {
+                var on = pr[0] === +o.boxX && pr[1] === +o.boxY && pr[2] === +o.boxZ;
+                return h('button', {
+                  key: pr.join('x'), type: 'button', className: 'chip' + (on ? ' on' : ''),
+                  'aria-pressed': on ? 'true' : 'false',
+                  onClick: function () { patch({ boxX: pr[0], boxY: pr[1], boxZ: pr[2] }); }
+                }, pr.join(' × '));
               })
             ),
-
-            h('div', { className: 'card' },
-              h('h2', null, t('handlesCard')),
-              h('div', { className: 'checkgrid' },
-                h(Check, { id: 'handleYP', label: t('wallYP'), checked: o.handleYP, onChange: function (v) { set('handleYP', v); } }),
-                h(Check, { id: 'handleYN', label: t('wallYN'), checked: o.handleYN, onChange: function (v) { set('handleYN', v); } }),
-                h(Check, { id: 'handleXN', label: t('wallXN'), checked: o.handleXN, onChange: function (v) { set('handleXN', v); } }),
-                h(Check, { id: 'handleXP', label: t('wallXP'), checked: o.handleXP, onChange: function (v) { set('handleXP', v); } })
-              ),
-              h('div', { className: 'hint' }, t('handlesHint'))
-            ),
-
-            h('div', { className: 'card' },
-              h('h2', null, t('labelsCard')),
-              h('div', { className: 'checkgrid' },
-                h(Check, { id: 'labelYP', label: t('wallYP'), checked: o.labelYP, onChange: function (v) { set('labelYP', v); } }),
-                h(Check, { id: 'labelYN', label: t('wallYN'), checked: o.labelYN, onChange: function (v) { set('labelYN', v); } }),
-                h(Check, { id: 'labelXN', label: t('wallXN'), checked: o.labelXN, onChange: function (v) { set('labelXN', v); } }),
-                h(Check, { id: 'labelXP', label: t('wallXP'), checked: o.labelXP, onChange: function (v) { set('labelXP', v); } })
-              ),
-              WALLS.filter(function (w) { return o['label' + w]; }).map(function (w) {
-                // Below about 4 mm of body the strokes come out thinner than a
-                // single bead and the letters print ragged.
-                var made = plates.filter(function (pl) { return pl.wall === w; })[0];
-                var sd = sideOf(w);
-                return h(React.Fragment, { key: w },
-                  h(Field, {
-                    label: t('labelText', WALL_AXIS[w]),
-                    hint: made && made.part.size > 0 && made.part.size < 4 ? t('labelSmall') : null
-                  },
-                    h(TextInput, {
-                      value: o['text' + w], label: t('labelText', WALL_AXIS[w]),
-                      placeholder: t('labelTextHint'),
-                      onChange: function (v) { set('text' + w, v); }
-                    })
-                  ),
-                  sd ? h(Field, {
-                    label: t('labelWidth', WALL_AXIS[w]),
-                    hint: t('labelSize', n1(sd.card), n1(label.winH), n1(label.card))
-                  },
-                    h(NumberInput, {
-                      value: o['width' + w] || n1(sd.card),
-                      min: n1(Math.min(sd.minCard, sd.maxCard)), max: n1(sd.maxCard), step: 0.5,
-                      onChange: function (v) { set('width' + w, v); }
-                    })
-                  ) : null
-                );
-              }),
-              cramped.length
-                ? h('div', { className: 'alert warn' }, t('labelNoRoom', cramped.join(', ')))
-                : null,
-              font.failed ? h('div', { className: 'alert warn' }, t('labelFontOff')) : null,
-              WALLS.some(function (w) { return o['label' + w]; })
-                ? h(React.Fragment, null,
-                  h('div', { className: 'swatches' },
-                    h('div', { className: 'swatch' },
-                      h('input', {
-                        type: 'color', value: cardColour, 'aria-label': t('labelBaseColour'),
-                        onChange: function (e) { setCardSet(e.target.value); }
-                      }),
-                      h('label', null, t('labelBaseColour'))
-                    ),
-                    h('div', { className: 'swatch' },
-                      h('input', {
-                        type: 'color', value: inkColour, 'aria-label': t('labelTextColour'),
-                        onChange: function (e) { setInkSet(e.target.value); }
-                      }),
-                      h('label', null, t('labelTextColour'))
-                    )
-                  ),
-                  h('div', { className: 'hint' }, t('labelPrintHint'))
-                ) : null,
-              h('div', { className: 'hint' }, t('labelsHint'))
-            ),
-
-            h('div', { className: 'card' },
-              h('h2', null, t('lidCard')),
-              h(Check, {
-                id: 'withLid', label: t('withLid'),
-                checked: o.withLid,
-                onChange: function (v) { set('withLid', v); if (v && view === 'box') setView('both'); }
-              }),
-              o.withLid ? h(React.Fragment, null,
-                h('div', { className: 'grid2' },
-                  h(Field, { label: t('lidT') },
-                    h(NumberInput, {
-                      value: o.lidT, min: P.lidMinT, max: 20, step: 0.5,
-                      onChange: function (v) { set('lidT', v); }
-                    })),
-                  h(Field, { label: t('lidClear') },
-                    h(NumberInput, {
-                      value: o.lidClear, min: 0, max: P.lidMaxClear, step: 0.05,
-                      onChange: function (v) { set('lidClear', v); }
-                    }))
-                ),
-                h(Check, {
-                  id: 'lidGrip', label: t('lidGrip'),
-                  checked: o.lidGrip, onChange: function (v) { set('lidGrip', v); }
-                }),
-                h(Check, {
-                  id: 'lidHoneycomb', label: t('lidHoneycomb'),
-                  checked: o.lidHoneycomb, onChange: function (v) { set('lidHoneycomb', v); }
-                }),
-                h('div', { className: 'hint' }, t('lidHint'))
-              ) : null
-            )
+            h(Dim, { id: 'boxX', label: t('dimX'), aside: 'X', value: o.boxX, min: 24, max: 300, step: 1, onChange: function (v) { set('boxX', v); } }),
+            h(Dim, { id: 'boxY', label: t('dimY'), aside: 'Y', value: o.boxY, min: 24, max: 300, step: 1, onChange: function (v) { set('boxY', v); } }),
+            h(Dim, { id: 'boxZ', label: t('dimZ'), aside: 'Z', value: o.boxZ, min: 10, max: 200, step: 1, onChange: function (v) { set('boxZ', v); } }),
+            h('p', { className: 'hint' }, t('sizeHint', n1(P.boxX - 2 * P.wall), n1(P.boxY - 2 * P.wall), n1(P.boxZ - P.floorT)))
           ),
 
-          h('div', { className: 'col col-wide' },
-            h('div', { className: 'card' },
-              h('h2', null, t('previewCard')),
-              warnings.map(function (w, i) {
-                return h('div', { key: i, className: 'alert ' + w[0] }, w[1]);
-              }),
-              stage.failed
-                ? h('div', { className: 'alert err' }, t('error3D'))
-                : h(Stage3D, { stage: stage, t: t }),
-              P.withLid ? h('div', { className: 'seg' },
-                [['box', t('viewBox')], ['lid', t('viewLid')], ['both', t('viewBoth')]].map(function (opt) {
-                  return h('button', {
-                    key: opt[0], type: 'button',
-                    className: view === opt[0] ? 'on' : '',
-                    onClick: function () { setView(opt[0]); }
-                  }, opt[1]);
-                })
-              ) : null,
-              h('div', { className: 'swatch' },
-                h('input', {
-                  type: 'color', value: colour, 'aria-label': t('colour'),
-                  onChange: function (e) { setColour(e.target.value); }
-                }),
-                h('div', { className: 'hint' }, t('dragHint'))
-              )
+          h(Section, {
+            id: 'walls', color: 'var(--orange)', icon: 'walls', title: t('secWalls'), open: open.walls, onToggle: function () { toggle('walls'); },
+            value: t(PATTERN_KEY[P.pattern]) + ' · ' + nice(P.wall) + ' mm'
+          },
+            h(Field, { label: t('wallPattern') },
+              h(PatternPicker, {
+                t: t, label: t('wallPattern'), value: P.pattern,
+                onChange: function (v) { patch({ pattern: v, wallHoneycomb: v !== 'solid' }); }
+              })
             ),
+            h('div', { className: 'grid2' },
+              h(Field, { id: 'wall', label: t('wallT') },
+                h(Num, { id: 'wall', value: o.wall, min: 1, max: 12, step: 0.2, onChange: function (v) { set('wall', v); } })),
+              h(Field, { id: 'cornerR', label: t('cornerR') },
+                h(Num, { id: 'cornerR', value: o.cornerR, min: 1, max: 60, step: 0.5, onChange: function (v) { set('cornerR', v); } }))
+            ),
+            h(Switch, {
+              title: t('floorHoneycomb'), desc: t('floorHoneycombDesc'),
+              checked: o.floorHoneycomb, onChange: function (v) { set('floorHoneycomb', v); }
+            }),
+            (o.floorHoneycomb || (o.withLid && o.lidHoneycomb)) && P.platePattern !== 'round'
+              ? h(Switch, {
+                  title: t('plateRotate'), desc: t('plateRotateDesc'),
+                  checked: o.plateRotate, onChange: function (v) { set('plateRotate', v); }
+                }) : null,
+            h('button', { type: 'button', className: 'more' + (more ? ' open' : ''), 'aria-expanded': more ? 'true' : 'false', onClick: function () { setMore(!more); } },
+              t(more ? 'fewerOptions' : 'moreOptions'), h(Icon, { name: 'chevron', w: 2.2 })),
+            more ? h(React.Fragment, null,
+              h('div', { className: 'grid3' },
+                h(Field, { id: 'floorT', label: t('floorT') },
+                  h(Num, { id: 'floorT', value: o.floorT, min: 0.8, max: 20, step: 0.2, onChange: function (v) { set('floorT', v); } })),
+                h(Field, { id: 'baseH', label: t('baseH') },
+                  h(Num, { id: 'baseH', value: o.baseH, min: 0, max: 40, step: 0.5, onChange: function (v) { set('baseH', v); } })),
+                h(Field, { id: 'rimH', label: t('rimH') },
+                  h(Num, { id: 'rimH', value: o.rimH, min: 1.5, max: 40, step: 0.5, onChange: function (v) { set('rimH', v); } }))
+              ),
+              h('p', { className: 'hint' }, t('shellHint')),
+              usesComb ? h('div', { className: 'grid2' },
+                h(Field, { id: 'cell', label: t('cellS'), aside: t('keepsScale') },
+                  h(Num, { id: 'cell', value: o.cell, min: 3, max: 80, step: 0.5, onChange: function (v) { set('cell', v); } })),
+                h(Field, { id: 'rib', label: t('ribS'), aside: t('keepsScale') },
+                  h(Num, { id: 'rib', value: o.rib, min: 0.3, max: 10, step: 0.1, onChange: function (v) { set('rib', v); } }))
+              ) : null,
+              usesComb ? h('p', { className: 'hint' }, t('gridHint') + (P.platePattern === 'hex' ? ' ' + t('gridHole', n2(P.holeAF), n2(2 * P.holeR)) : '')) : null
+            ) : null
+          ),
 
-            h('div', { className: 'card' },
-              h('h2', null, t('summaryCard')),
-              h('div', { className: 'stat' }, h('span', null, t('inner')),
-                h('b', null, n1(P.boxX - 2 * P.wall) + ' × ' + n1(P.boxY - 2 * P.wall) + ' × ' + n1(P.boxZ - P.floorT) + ' mm')),
-              h('div', { className: 'stat' }, h('span', null, t('capacity')),
-                h('b', null, n2(litres) + ' L')),
-              h('div', { className: 'stat' }, h('span', null, t('cells')),
-                h('b', null, model ? String(model.holes) : '—')),
-              h('div', { className: 'stat' }, h('span', null, t('rowsCols')),
-                h('b', null, model ? model.rows + ' × ' + model.cols : '—')),
-              h('div', { className: 'stat' }, h('span', null, t('material')),
-                h('b', null, n1(cm3) + ' cm³')),
-              h('div', { className: 'stat' }, h('span', null, t('weight')),
-                h('b', null, n1(cm3 * 1.24) + ' g')),
-              h('div', { className: 'stat' }, h('span', null, t('triangles')),
-                h('b', null, model ? String(model.v.length / 9) : '—')),
-              h('div', { className: 'controls bar' },
-                h('button', {
-                  type: 'button', className: 'btn grow',
-                  disabled: !files, onClick: saveSelection
-                },
-                  h('svg', {
-                    viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-                    strokeWidth: '1.9', strokeLinecap: 'round', strokeLinejoin: 'round'
-                  }, h('path', { d: 'M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17' })),
-                  files > 1 ? t('downloadZip', files)
-                    : (wantsLid ? t('downloadLid') : t('download')))
-              )
+          h(Section, {
+            id: 'handles', color: 'var(--green)', icon: 'grip', title: t('secHandles'), open: open.handles, onToggle: function () { toggle('handles'); },
+            value: picked('handle', handleBlocked)
+          },
+            h(WallPicker, {
+              t: t, label: t('secHandles'),
+              value: { YP: o.handleYP, YN: o.handleYN, XN: o.handleXN, XP: o.handleXP },
+              disabled: handleBlocked,
+              onToggle: function (w, v) { set('handle' + w, v); }
+            }),
+            h('p', { className: 'hint' }, t('handlesHint'))
+          ),
+
+          h(Section, {
+            id: 'labels', color: 'var(--purple)', icon: 'tag', title: t('secLabels'), open: open.labels, onToggle: function () { toggle('labels'); },
+            value: picked('label')
+          },
+            h(WallPicker, {
+              t: t, label: t('secLabels'),
+              value: { YP: o.labelYP, YN: o.labelYN, XN: o.labelXN, XP: o.labelXP },
+              onToggle: function (w, v) { set('label' + w, v); }
+            }),
+            labelsOn.map(function (w) {
+              var made = plates.filter(function (pl) { return pl.wall === w; })[0];
+              var sd = sideOf(w);
+              return h('div', { key: w, className: 'subcard' },
+                h('div', { className: 'sub-head' }, h('span', { className: 'tag' }, WALL_AXIS[w]), t('side' + w)),
+                h(Field, { id: 'text' + w, label: t('labelTextS') },
+                  h('input', {
+                    id: 'text' + w, type: 'text', className: 'txt', value: o['text' + w] || '', maxLength: 40,
+                    placeholder: t('labelTextHint'), onChange: function (e) { set('text' + w, e.target.value); }
+                  })),
+                sd ? h(Field, { id: 'width' + w, label: t('labelWidthS'), hint: t('labelSize', n1(sd.card), n1(label.winH), n1(label.card)) },
+                  h(Num, {
+                    id: 'width' + w, value: o['width' + w] || n1(sd.card),
+                    min: n1(Math.min(sd.minCard, sd.maxCard)), max: n1(sd.maxCard), step: 0.5,
+                    onChange: function (v) { set('width' + w, v); }
+                  })) : null,
+                made && made.part.size > 0 && made.part.size < 4 ? h(Note, { kind: 'warn' }, t('labelSmall')) : null
+              );
+            }),
+            cramped.length ? h(Note, { kind: 'warn' }, t('labelNoRoomS', cramped.join(', '))) : null,
+            font.failed && labelsOn.length ? h(Note, { kind: 'warn' }, t('labelFontOff')) : null,
+            labelsOn.length ? h('div', { className: 'swatches' },
+              h(Swatch, { label: t('labelBaseColour'), value: cardColour, onChange: function (v) { set('cardColour', v); } }),
+              h(Swatch, { label: t('labelTextColour'), value: inkColour, onChange: function (v) { set('inkColour', v); } })
+            ) : null,
+            h('p', { className: 'hint' }, labelsOn.length ? t('labelPrintHint') : t('labelsHint'))
+          ),
+
+          h(Section, {
+            id: 'lid', color: 'var(--teal)', icon: 'lid', title: t('secLid'), open: open.lid, onToggle: function () { toggle('lid'); },
+            value: t(lidMode === 'none' ? 'lidNone' : lidMode === 'hinged' ? 'lidHinged' : 'lidLoose')
+          },
+            h(Seg, {
+              label: t('secLid'), value: lidMode,
+              options: [['none', t('lidNone')], ['loose', t('lidLoose')], ['hinged', t('lidHinged')]],
+              onChange: setLidMode
+            }),
+            lidMode === 'none' ? h('p', { className: 'hint' }, t('lidNoneHint')) : h(React.Fragment, null,
+              h('p', { className: 'hint' }, lidMode === 'hinged' ? t('lidHingedHint', pinLen, String(+P.pin.toFixed(2))) : t('lidLooseHint')),
+              h('div', { className: 'grid2' },
+                h(Field, { id: 'lidT', label: t('lidTS') },
+                  h(Num, { id: 'lidT', value: o.lidT, min: n1(P.lidMinT), max: 20, step: 0.5, onChange: function (v) { set('lidT', v); } })),
+                h(Field, { id: 'lidClear', label: t('lidClearS') },
+                  h(Num, { id: 'lidClear', value: o.lidClear, min: 0, max: n2(P.lidMaxClear), step: 0.05, onChange: function (v) { set('lidClear', v); } }))
+              ),
+              h(Switch, { title: t('lidGrip'), desc: t('lidGripDesc'), checked: o.lidGrip, onChange: function (v) { set('lidGrip', v); } }),
+              h(Switch, { title: t('lidHoneycomb'), desc: t('lidHoneycombDesc'), checked: o.lidHoneycomb, onChange: function (v) { set('lidHoneycomb', v); } })
             )
           )
+        ),
+
+        h('div', { className: 'panel-foot' },
+          queue.length ? h('div', { className: 'files', 'aria-label': t('files') },
+            queue.map(function (q) {
+              return h('span', { key: q[2], className: 'file', title: q[2] }, h(Icon, { name: 'file' }),
+                q[3] === 'box' ? t('fileBox') : q[3] === 'lid' ? t('fileLid') : t('fileLabel', WALL_AXIS[q[4]]));
+            })
+          ) : null,
+          h('button', { type: 'button', className: 'btn', disabled: !queue.length, onClick: save },
+            h(Icon, { name: 'download', w: 2 }),
+            queue.length > 1 ? t('downloadZip', queue.length) : (wantsLid ? t('downloadLid') : t('download')))
         )
+      );
+
+      var stats = [
+        [t('inner'), n1(P.boxX - 2 * P.wall) + ' × ' + n1(P.boxY - 2 * P.wall) + ' × ' + n1(P.boxZ - P.floorT)],
+        [t('capacity'), n2(litres) + ' L'],
+        [t('weight'), nice(cm3 * 1.24) + ' g'],
+        [t('material'), nice(cm3) + ' cm³'],
+        [t('cells'), model ? String(model.holes + model.floorHoles) : '—']
+      ];
+
+      var stageEl = h('main', { className: 'stage', 'aria-label': t('previewCard') },
+        stage.failed
+          ? h('div', { className: 'stage-error' }, h(Note, { kind: 'err' }, t('error3D')))
+          : h(Canvas, { stage: stage }));
+
+      return h('div', { className: 'app' + (maxed ? ' immersive' : '') + (sheetMin ? ' sheet-min' : '') },
+        stageEl,
+
+        h('header', { className: 'float f-brand glass brand' },
+          h('div', { className: 'brand-mark' }, h(Icon, { name: 'hex', w: 2.2 })),
+          h('div', { className: 'brand-text' },
+            h('h1', null, t('title')),
+            h('span', { className: 'sub' }, t('headerHint')))
+        ),
+
+        h('div', { className: 'float f-tools' },
+          P.withLid ? h(Seg, {
+            className: 'glass', label: t('previewCard'), value: view,
+            options: [['box', t('viewBox')], ['lid', t('viewLid')], ['both', t('viewBoth')]],
+            onChange: setView
+          }) : null,
+          h('div', { className: 'cluster glass' },
+            h('label', { className: 'iconbtn', title: t('modelColour') },
+              h('span', { className: 'dot', style: { background: colour } }),
+              h('input', { type: 'color', value: colour, 'aria-label': t('modelColour'), onChange: function (e) { set('colour', e.target.value); } })),
+            h('button', { type: 'button', className: 'iconbtn', title: t('resetView'), 'aria-label': t('resetView'), onClick: stage.reset },
+              h(Icon, { name: 'reset' })),
+            h('button', {
+              type: 'button', className: 'iconbtn', onClick: cycleTheme,
+              title: t('theme') + ': ' + t('theme_' + theme), 'aria-label': t('theme') + ': ' + t('theme_' + theme)
+            }, h(Icon, { name: theme === 'light' ? 'sun' : theme === 'dark' ? 'moon' : 'auto' })),
+            h('button', {
+              type: 'button', className: 'iconbtn',
+              title: t(maxed ? 'minimize' : 'maximize'), 'aria-label': t(maxed ? 'minimize' : 'maximize'),
+              'aria-pressed': maxed ? 'true' : 'false',
+              onClick: function () { setMaxed(!maxed); }
+            }, h(Icon, { name: maxed ? 'shrink' : 'expand' }))
+          ),
+          h('div', { className: 'cluster glass' }, h(LanguageMenu, { t: t }))
+        ),
+
+        panel,
+
+        warnings.length ? h('div', { className: 'float f-notes' },
+          warnings.map(function (w, i) { return h(Note, { key: i, kind: w[0] }, w[1]); })) : null,
+
+        h('div', { className: 'float f-stats' },
+          h('div', { className: 'glass stats' },
+            stats.map(function (s) { return h('div', { key: s[0], className: 'st' }, h('span', null, s[0]), h('b', null, s[1])); }))),
+
+        h('div', { className: 'float f-aside' },
+          P.lidHinged && view === 'both'
+            ? h('div', { className: 'glass opener' },
+                h('span', { className: 'lbl' }, t('openAngle')),
+                h(Range, { value: angle, min: 0, max: 110, step: 1, label: t('openAngle'), onChange: function (v) { setAngle(+v); } }),
+                h('b', null, angle + '°'))
+            : h('div', { className: 'glass orbit-hint' }, t('dragHint')))
       );
     }
 
-    function LanguageSelector() {
-      var stL = React.useState(window.__currentLanguage); var lang = stL[0], setLang = stL[1];
-      var stO = React.useState(false); var isOpen = stO[0], setIsOpen = stO[1];
+    var LANGS = [
+      ['en', 'gb', 'English'], ['pt', 'pt', 'Português'], ['es', 'es', 'Español'], ['fr', 'fr', 'Français'],
+      ['de', 'de', 'Deutsch'], ['it', 'it', 'Italiano'], ['zh', 'cn', '中文'], ['ja', 'jp', '日本語']
+    ];
+    function LanguageMenu(p) {
+      var t = p.t, lang = t.lang;
+      var st = React.useState(false); var isOpen = st[0], setIsOpen = st[1];
       var ref = React.useRef(null);
-      var t = function (k) { return (window.I18N[lang] && window.I18N[lang][k]) || window.I18N.en[k] || k; };
-
       React.useEffect(function () {
-        var close = function (e) { if (ref.current && !ref.current.contains(e.target)) setIsOpen(false); };
+        function close(e) { if (ref.current && !ref.current.contains(e.target)) setIsOpen(false); }
+        function esc(e) { if (e.key === 'Escape') setIsOpen(false); }
         document.addEventListener('mousedown', close);
-        document.addEventListener('scroll', close, true);
-        return function () {
-          document.removeEventListener('mousedown', close);
-          document.removeEventListener('scroll', close, true);
-        };
+        document.addEventListener('keydown', esc);
+        return function () { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
       }, []);
-
       React.useEffect(function () {
         document.documentElement.lang = lang;
         document.title = t('title');
-        document.getElementById('header-title').textContent = t('title');
-        document.getElementById('header-hint').textContent = t('headerHint');
       }, [lang]);
-
-      function change(code) {
-        setLang(code); setIsOpen(false);
-        window.__currentLanguage = code;
-        window.__languageListeners.forEach(function (l) { l(code); });
-      }
-
-      var languages = [
-        { code: 'en', flag: 'https://flagcdn.com/w20/gb.png', name: 'English' },
-        { code: 'pt', flag: 'https://flagcdn.com/w20/pt.png', name: 'Português' },
-        { code: 'es', flag: 'https://flagcdn.com/w20/es.png', name: 'Español' },
-        { code: 'fr', flag: 'https://flagcdn.com/w20/fr.png', name: 'Français' },
-        { code: 'de', flag: 'https://flagcdn.com/w20/de.png', name: 'Deutsch' },
-        { code: 'it', flag: 'https://flagcdn.com/w20/it.png', name: 'Italiano' },
-        { code: 'zh', flag: 'https://flagcdn.com/w20/cn.png', name: '中文' },
-        { code: 'ja', flag: 'https://flagcdn.com/w20/jp.png', name: '日本語' }
-      ];
-      var sel = languages.filter(function (l) { return l.code === lang; })[0];
-
-      return h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } },
-        h('span', null, t('language') + ':'),
-        h('div', { ref: ref, className: 'custom-select-wrapper' },
-          h('button', {
-            type: 'button', className: 'custom-select-button',
-            onClick: function (e) { e.stopPropagation(); setIsOpen(!isOpen); }
-          },
-            h('span', { className: 'custom-select-label' },
-              h('img', { src: sel.flag, alt: sel.code.toUpperCase(), className: 'flag-icon' }),
-              h('span', null, sel.name)),
-            h('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 20 20', fill: 'currentColor', className: 'custom-select-arrow' },
-              h('path', { fillRule: 'evenodd', clipRule: 'evenodd', d: CHEVRON }))
-          ),
-          isOpen ? h('div', { className: 'custom-select-menu open' },
-            languages.map(function (l) {
-              return h('button', {
-                key: l.code, type: 'button',
-                className: 'custom-select-option' + (l.code === lang ? ' selected' : ''),
-                onMouseDown: function (e) { e.preventDefault(); e.stopPropagation(); change(l.code); }
-              },
-                h('img', { src: l.flag, alt: l.code.toUpperCase(), className: 'flag-icon' }),
-                h('span', null, l.name));
-            })
-          ) : null
-        )
+      var sel = LANGS.filter(function (l) { return l[0] === lang; })[0] || LANGS[0];
+      function flag(code) { return 'https://flagcdn.com/w40/' + code + '.png'; }
+      return h('div', { className: 'lang', ref: ref },
+        h('button', {
+          type: 'button', className: 'lang-btn', 'aria-haspopup': 'listbox', 'aria-expanded': isOpen ? 'true' : 'false',
+          'aria-label': t('language'), onClick: function () { setIsOpen(!isOpen); }
+        },
+          h('img', { className: 'flag', src: flag(sel[1]), alt: '' }), h('span', { className: 'lang-name' }, sel[2]), h(Icon, { name: 'chevron', w: 2.2 })),
+        isOpen ? h('div', { className: 'lang-menu glass', role: 'listbox' },
+          LANGS.map(function (l) {
+            return h('button', {
+              key: l[0], type: 'button', role: 'option', 'aria-selected': l[0] === lang ? 'true' : 'false',
+              className: 'lang-opt' + (l[0] === lang ? ' on' : ''),
+              onClick: function () { setLanguage(l[0]); setIsOpen(false); }
+            }, h('img', { className: 'flag', src: flag(l[1]), alt: '' }), l[2]);
+          })) : null
       );
     }
 
-    ReactDOM.createRoot(document.getElementById('app')).render(h(App));
-    ReactDOM.createRoot(document.getElementById('language-selector')).render(h(LanguageSelector));
-
-    var init = window.I18N[window.__currentLanguage] || window.I18N.en;
-    document.title = init.title;
-    document.getElementById('header-title').textContent = init.title;
-    document.getElementById('header-hint').textContent = init.headerHint;
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
   })();
   </script>
 </body>

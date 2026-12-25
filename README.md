@@ -2,23 +2,25 @@
 
 A single-page browser app that generates made-to-measure **honeycomb organizer boxes** for FDM 3D printing. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
 
-![App overview](docs/screenshots/01-overview.png)
+![Organizer Box — light](docs/screenshots/01-overview.jpg)
+
+![Organizer Box — dark, triangle pattern](docs/screenshots/02-dark-patterns.jpg)
 
 ## What you get
 
 | Piece | File | Notes |
 |---|---|---|
-| Box | `box-{X}x{Y}x{Z}-c{cell}-n{rib}.stl` | Squircle corners, solid rims, honeycomb walls |
+| Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}.stl` | Squircle corners, solid rims, honeycomb walls |
 | Lid | `…-lid.stl` | Same stacking interlock as the boxes |
 | Label | `…-label-y+.stl` (etc.) | One file per wall, flat, text up |
 
 One piece downloads as a plain STL. Two or more travel together in a ZIP (browsers block a page that tries to fire several downloads in a row). Every mesh is closed, millimetre-scaled, and ready for the slicer.
 
-Languages: English (default), Portuguese, Spanish, French, German, Italian, Simplified Chinese, Japanese.
+Languages: English, Portuguese, Spanish, French, German, Italian, Simplified Chinese, Japanese — picked from the browser language on first visit.
 
 ## Quick start
 
-1. Open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required.
+1. Open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
 2. Pick a preset or type outer size, wall, floor and rim thicknesses.
 3. Optionally enable a honeycomb floor, wall handles, label holders (with text, width and colours) and a lid.
 4. Orbit the 3D preview (drag to orbit, wheel to zoom, Shift+drag to pan).
@@ -47,7 +49,21 @@ A larger box gets **more** honeycomb cells of the same size, not bigger cells. T
 
 ## Features
 
-### Honeycomb walls (always on)
+### Wall pattern
+
+Under *Walls*, pick one of seven patterns from the swatches (each swatch is drawn from the same lattice as the part):
+
+| Pattern | Lattice |
+|---|---|
+| **Honeycomb** | Hexagons, staggered — the original |
+| **Diamond** | 60° rhombi; ribs run in straight diagonals |
+| **Circles** | Round openings on the honeycomb lattice |
+| **Triangles** | Isogrid: alternating up/down triangles, ribs in three straight directions |
+| **Fluted** | One tall vertical slot per column, filling the band |
+| **Brick** | Horizontal stadium slots laid like brickwork |
+| **Solid** | No openings: rims, chamfers, handles and label holders stay |
+
+*Cell* sets the pattern's scale and *Rib* the material left between openings; both stay fixed as the box grows. The perforated floor and lid use the walls' pattern (honeycomb when the walls are solid). **Turn pattern on floor and lid** rotates it 90° on those plates (handy for flutes and bricks). Pointed ends (diamond and triangle tips) are cut back to a 0.24 mm flat so the mesh never folds through a zero-width edge.
 
 The perforated band sits between the solid bottom and top rims. Openings are regular hexagons on a triangular lattice; clipped cells are kept only when at least 30 % of the opening survives. Walls are built by sweeping a cross-section along a superellipse outline (exponent 2.4), so corners stay smooth and the openings keep a constant size in the unrolled wall plane.
 
@@ -57,13 +73,9 @@ Toggle **Honeycomb floor** to punch the same lattice through the base. The floor
 
 ### Wall handles
 
-![Box with handles and honeycomb floor](docs/screenshots/02-box-preview.png)
-
 Per-wall checkboxes (`+Y` front, `−Y` back, `−X` left, `+X` right) cut a **stadium** (capsule) slot near the top of the honeycomb — the same shape and width as the lid finger slot. Width is shared: `clamp(min(X, Y) × 0.13, 11, 26)` mm, then capped by the perforated band so at least 2 mm of material remains above and below.
 
 ### Label holders
-
-![Label holders panel](docs/screenshots/05-label-holders-ui.png)
 
 A three-sided raised frame on the outer skin of each wall you pick: bottom sill + left and right rails, open at the top so a card drops in from above.
 
@@ -79,8 +91,6 @@ A wall may carry **both** a handle and a label holder. When it does, the frame s
 
 ### Printed labels
 
-![Label seated in its holder](docs/screenshots/06-label-closeup.png)
-
 Each enabled holder opens a text field. What you type becomes a separate plate:
 
 - **2 mm** base + **1 mm** raised lettering in **Exo SemiBold**
@@ -95,16 +105,23 @@ The plate is exported lying flat with the text facing up, which is how it must b
 
 ### Lid
 
-![Box and lid together](docs/screenshots/03-preview-both.png)
-
-![Lid with finger slot and honeycomb](docs/screenshots/04-lid-preview.png)
-
 The lid is a solid part that reuses the box stacking geometry:
 
 - **Underside** — the same chamfered foot a stacked box would carry
 - **Top** — the same mouth recess, so another box can stack on a closed lid
 - **Clearance** — how far the foot is taken in, per side (default 0.3 mm)
 - Optional **finger slot** and/or **honeycomb** through the plate, in any combination
+
+Under *Lid* choose **None**, **Loose** or **Hinged**:
+
+- **Loose** is the stacking lid described above.
+- **Hinged** adds a barrel hinge along the back (−Y) wall and a snap latch on the front (+Y):
+  - Knuckles alternate box / lid / box… (3 or 5, depending on the width), with 0.4 mm axial and radial clearance.
+  - The pin is a length of **1.75 mm filament** through a 1.95 mm hole (the panel quotes the length).
+  - Box knuckles hang off the rim on a 45° web; lid knuckles sit flush with the bed, so the box prints upright and the lid flat on its foot, both without supports.
+  - The latch is a 1.2 mm springy tab rooted low in the front rim, with a 45° lead-in and a 0.6 mm hook over the lid's top edge.
+  - With a hinge, the back wall cannot take a handle, and label holders on the back and front drop below the hinge web and the latch root.
+  - In **Both** view, a slider swings the lid from 0° to 110°.
 
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
 
@@ -146,19 +163,16 @@ organizer-box/
 ├── README.md
 ├── .gitignore
 └── docs/
-    └── screenshots/        # Playwright captures used above
+    └── screenshots/        # Captures used above
 ```
 
-## Screenshots
+## Interface
 
-| | |
-|---|---|
-| Full UI | ![overview](docs/screenshots/01-overview.png) |
-| Feature-rich box | ![features](docs/screenshots/02-box-preview.png) |
-| Box + lid | ![both](docs/screenshots/03-preview-both.png) |
-| Lid alone | ![lid](docs/screenshots/04-lid-preview.png) |
-| Label UI | ![labels ui](docs/screenshots/05-label-holders-ui.png) |
-| Label on the wall | ![label](docs/screenshots/06-label-closeup.png) |
+- **Liquid-glass layout:** the model fills the window, and the settings, the tools and the read-outs float above it on translucent glass. **Light** and **dark** follow the system, or the sun/moon button holds either one.
+- **Sections:** Size, Walls, Handles, Labels and Lid fold open and closed, each echoing its current value. Handles and labels are picked on a plan view of the box.
+- **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
+- **Phones:** the panel becomes a bottom sheet; tap its grabber to collapse it to just the download button.
+- **Responsiveness:** big boxes with fine patterns rebuild once a slider settles, rather than on every step.
 
 ## License
 
