@@ -159,7 +159,9 @@
     /* Floating layers sit right of the panel, and slide left with it. */
     .float { position:absolute; z-index:10; display:flex; align-items:center; gap:10px;
       transition:left .5s var(--ease), right .5s var(--ease), transform .5s var(--ease), opacity .3s var(--ease); }
-    .f-brand { top:var(--gap); left:var(--gap); height:52px; padding:0 18px 0 8px; border-radius:999px; gap:11px; }
+    .f-brand { top:var(--gap); left:var(--gap); width:var(--pw); box-sizing:border-box; height:52px; padding:0 18px 0 8px; border-radius:999px; gap:11px; }
+    .f-brand .brand-text { min-width:0; }
+    .f-brand .brand-text > * { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .f-tools { top:var(--gap); right:var(--gap); }
     .f-notes { top:calc(var(--gap) + 66px); left:calc(var(--pw) + var(--gap) * 2); right:var(--gap);
       justify-content:center; pointer-events:none; flex-direction:column; }
@@ -224,6 +226,8 @@
     .hint { font-size:11.5px; color:var(--label-2); line-height:1.45; margin:0; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .grid2 > *, .grid3 > * { min-width:0; }
+    .num input { width:100%; }
 
     .num { display:flex; align-items:center; height:34px; border-radius:var(--r-ctl); background:var(--fill);
       transition:box-shadow .2s var(--ease), background .2s var(--ease); overflow:hidden; }
@@ -345,6 +349,17 @@
     .sub-head { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; }
     .tag { font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; background:var(--blue); color:#fff; }
     .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+    .plan-div { display:block; width:100%; height:auto; margin:2px 0 4px; }
+    .pd-wall { fill:var(--fill-3); }
+    .plan-div { max-height:170px; touch-action:none; user-select:none; }
+    .pd-cell { fill:var(--card); cursor:pointer; transition:fill .2s var(--ease); }
+    .pd-cell:hover { fill:color-mix(in srgb, var(--indigo) 10%, var(--card)); }
+    .pd-cell.on { fill:color-mix(in srgb, var(--indigo) 24%, var(--card)); }
+    .pd-bar { fill:var(--indigo); pointer-events:none; }
+    .pd-hit { fill:transparent; }
+    .pd-hit.ew { cursor:ew-resize; } .pd-hit.ns { cursor:ns-resize; }
+    .pd-hit.ew.t { cursor:ns-resize; } .pd-hit.ns.t { cursor:ew-resize; }
+    .pd-hit:hover { fill:color-mix(in srgb, var(--indigo) 22%, transparent); }
     .colour-row { display:grid; grid-template-columns:repeat(auto-fill, minmax(30px, 1fr)); gap:8px; }
     .cdot { position:relative; width:30px; height:30px; border-radius:50%; border:none; padding:0; cursor:pointer;
       background:var(--dot, var(--fill)); justify-self:center;
@@ -450,7 +465,7 @@
     @media (max-width: 820px) {
       :root { --gap:10px; --sheet:min(52vh, 560px); }
       .app.sheet-min { --sheet:136px; }
-      .f-brand { height:46px; padding:0 14px 0 6px; }
+      .f-brand { width:auto; height:46px; padding:0 14px 0 6px; }
       .f-brand .sub { display:none; }
       .brand-mark { width:34px; height:34px; }
       .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; height:var(--sheet); border-radius:28px;
@@ -1420,6 +1435,88 @@
         ja: ['パターン', 'ハニカム', 'ダイヤ', 'サークル', 'トライアングル', 'フルート', 'ブリック', 'ソリッド',
              '穴あきの底', '側壁と同じパターン。', '穴あきのフタ', '側壁と同じパターン。軽くなり、中身も見えます。']
       };
+      var DV = {
+        en: { secDividers: 'Compartments', divFixed: 'Fixed', divRemovable: 'Removable', divColsS: 'Columns', divMainS: 'Columns across',
+              divSel: 'Selected compartment', divW: 'Width', divL: 'Length', divRowsS: 'Splits in this column',
+              divCopy: 'Same in every column', divEven: 'Even sizes', divPatternS: 'Divider pattern',
+              divTS: 'Divider thickness', divHS: 'Divider height', divClearS: 'Fit clearance',
+              divCell: 'This compartment: {0} × {1} mm, {2} mm deep.',
+              divHint: 'Split the inside with more columns, or split a column by picking it on the plan.',
+              divFixedHint: 'Dividers fuse with the walls and floor.',
+              divRemHint: 'Dividers come as a separate file, printed flat; they slide into guides on the walls and drop into slots in each other.',
+              divDrag: 'Drag a divider to move it; tap a compartment to edit it.', fileDividers: 'Dividers',
+              divColourS: 'Dividers in another colour', divColourDesc: 'Removable dividers print on their own.', divColourL: 'Dividers' },
+        pt: { secDividers: 'Compartimentos', divFixed: 'Fixos', divRemovable: 'Amovíveis', divColsS: 'Colunas', divMainS: 'Colunas ao longo de',
+              divSel: 'Compartimento escolhido', divW: 'Largura', divL: 'Comprimento', divRowsS: 'Divisões nesta coluna',
+              divCopy: 'Igual em todas as colunas', divEven: 'Tamanhos iguais', divPatternS: 'Padrão das divisórias',
+              divTS: 'Espessura das divisórias', divHS: 'Altura das divisórias', divClearS: 'Folga do encaixe',
+              divCell: 'Este compartimento: {0} × {1} mm, {2} mm de fundo.',
+              divHint: 'Divide o interior com mais colunas, ou escolhe uma coluna na planta para a dividir.',
+              divFixedHint: 'As divisórias ficam unidas às paredes e ao fundo.',
+              divRemHint: 'As divisórias vêm num ficheiro à parte e imprimem-se deitadas; deslizam em calhas nas paredes e encaixam umas nas outras por ranhuras.',
+              divDrag: 'Arrasta uma divisória para a mover; toca num compartimento para o editar.', fileDividers: 'Divisórias',
+              divColourS: 'Divisórias com outra cor', divColourDesc: 'As divisórias amovíveis imprimem-se à parte.', divColourL: 'Divisórias' },
+        es: { secDividers: 'Compartimentos', divFixed: 'Fijos', divRemovable: 'Extraíbles', divColsS: 'Columnas', divMainS: 'Columnas a lo largo de',
+              divSel: 'Compartimento elegido', divW: 'Ancho', divL: 'Largo', divRowsS: 'Divisiones en esta columna',
+              divCopy: 'Igual en todas las columnas', divEven: 'Tamaños iguales', divPatternS: 'Patrón de los separadores',
+              divTS: 'Grosor de los separadores', divHS: 'Altura de los separadores', divClearS: 'Holgura del encaje',
+              divCell: 'Este compartimento: {0} × {1} mm, {2} mm de fondo.',
+              divHint: 'Divide el interior con más columnas, o elige una columna en el plano para dividirla.',
+              divFixedHint: 'Los separadores quedan unidos a las paredes y al fondo.',
+              divRemHint: 'Los separadores van en un archivo aparte y se imprimen tumbados; se deslizan en guías de las paredes y encajan entre sí por ranuras.',
+              divDrag: 'Arrastra un separador para moverlo; toca un compartimento para editarlo.', fileDividers: 'Separadores',
+              divColourS: 'Separadores de otro color', divColourDesc: 'Los separadores extraíbles se imprimen aparte.', divColourL: 'Separadores' },
+        fr: { secDividers: 'Compartiments', divFixed: 'Fixes', divRemovable: 'Amovibles', divColsS: 'Colonnes', divMainS: 'Colonnes le long de',
+              divSel: 'Compartiment choisi', divW: 'Largeur', divL: 'Longueur', divRowsS: 'Divisions dans cette colonne',
+              divCopy: 'Pareil dans toutes les colonnes', divEven: 'Tailles égales', divPatternS: 'Motif des cloisons',
+              divTS: 'Épaisseur des cloisons', divHS: 'Hauteur des cloisons', divClearS: 'Jeu d\'emboîtement',
+              divCell: 'Ce compartiment : {0} × {1} mm, {2} mm de profondeur.',
+              divHint: 'Divisez l\'intérieur avec plus de colonnes, ou choisissez une colonne sur le plan pour la diviser.',
+              divFixedHint: 'Les cloisons sont soudées aux parois et au fond.',
+              divRemHint: 'Les cloisons sont dans un fichier à part, imprimées à plat ; elles glissent dans des guides sur les parois et s\'emboîtent par des fentes.',
+              divDrag: 'Faites glisser une cloison pour la déplacer ; touchez un compartiment pour le modifier.', fileDividers: 'Cloisons',
+              divColourS: 'Cloisons d\'une autre couleur', divColourDesc: 'Les cloisons amovibles s\'impriment à part.', divColourL: 'Cloisons' },
+        de: { secDividers: 'Fächer', divFixed: 'Fest', divRemovable: 'Herausnehmbar', divColsS: 'Spalten', divMainS: 'Spalten entlang',
+              divSel: 'Gewähltes Fach', divW: 'Breite', divL: 'Länge', divRowsS: 'Teilungen in dieser Spalte',
+              divCopy: 'In allen Spalten gleich', divEven: 'Gleiche Größen', divPatternS: 'Muster der Trennwände',
+              divTS: 'Trennwandstärke', divHS: 'Trennwandhöhe', divClearS: 'Passungsspiel',
+              divCell: 'Dieses Fach: {0} × {1} mm, {2} mm tief.',
+              divHint: 'Teile den Innenraum mit mehr Spalten, oder wähle eine Spalte im Plan, um sie zu teilen.',
+              divFixedHint: 'Die Trennwände verschmelzen mit Wänden und Boden.',
+              divRemHint: 'Die Trennwände kommen als eigene Datei und werden liegend gedruckt; sie gleiten in Führungen an den Wänden und stecken über Schlitze ineinander.',
+              divDrag: 'Ziehe eine Trennwand, um sie zu verschieben; tippe auf ein Fach, um es zu bearbeiten.', fileDividers: 'Trennwände',
+              divColourS: 'Trennwände in anderer Farbe', divColourDesc: 'Herausnehmbare Trennwände werden separat gedruckt.', divColourL: 'Trennwände' },
+        it: { secDividers: 'Scomparti', divFixed: 'Fissi', divRemovable: 'Rimovibili', divColsS: 'Colonne', divMainS: 'Colonne lungo',
+              divSel: 'Scomparto scelto', divW: 'Larghezza', divL: 'Lunghezza', divRowsS: 'Divisioni in questa colonna',
+              divCopy: 'Uguale in tutte le colonne', divEven: 'Misure uguali', divPatternS: 'Motivo dei divisori',
+              divTS: 'Spessore dei divisori', divHS: 'Altezza dei divisori', divClearS: 'Gioco d\'incastro',
+              divCell: 'Questo scomparto: {0} × {1} mm, profondo {2} mm.',
+              divHint: 'Dividi l\'interno con più colonne, o scegli una colonna sulla pianta per dividerla.',
+              divFixedHint: 'I divisori si fondono con pareti e fondo.',
+              divRemHint: 'I divisori sono in un file a parte e si stampano distesi; scorrono in guide sulle pareti e si incastrano tra loro con fessure.',
+              divDrag: 'Trascina un divisore per spostarlo; tocca uno scomparto per modificarlo.', fileDividers: 'Divisori',
+              divColourS: 'Divisori di un altro colore', divColourDesc: 'I divisori rimovibili si stampano a parte.', divColourL: 'Divisori' },
+        zh: { secDividers: '分隔格', divFixed: '固定', divRemovable: '可拆卸', divColsS: '列数', divMainS: '列的方向',
+              divSel: '所选格子', divW: '宽度', divL: '长度', divRowsS: '此列的分隔数',
+              divCopy: '所有列相同', divEven: '平均尺寸', divPatternS: '隔板图案',
+              divTS: '隔板厚度', divHS: '隔板高度', divClearS: '配合间隙',
+              divCell: '此格：{0} × {1} mm，深 {2} mm。',
+              divHint: '增加列数来分隔内部，或在平面图中选择一列再分隔。',
+              divFixedHint: '隔板与盒壁和底部连为一体。',
+              divRemHint: '隔板为单独文件，平放打印；插入盒壁上的导槽，并通过槽口相互卡合。',
+              divDrag: '拖动隔板来移动；点按格子进行编辑。', fileDividers: '隔板',
+              divColourS: '隔板使用其他颜色', divColourDesc: '可拆卸隔板单独打印。', divColourL: '隔板' },
+        ja: { secDividers: '仕切り', divFixed: '固定', divRemovable: '取り外し式', divColsS: '列', divMainS: '列の向き',
+              divSel: '選択した区画', divW: '幅', divL: '長さ', divRowsS: 'この列の分割数',
+              divCopy: 'すべての列を同じに', divEven: '均等なサイズ', divPatternS: '仕切りのパターン',
+              divTS: '仕切りの厚さ', divHS: '仕切りの高さ', divClearS: 'はめ合いのすき間',
+              divCell: 'この区画：{0} × {1} mm、深さ {2} mm。',
+              divHint: '列を増やして内部を分けるか、平面図で列を選んで分割します。',
+              divFixedHint: '仕切りは壁と底に一体化します。',
+              divRemHint: '仕切りは別ファイルで、寝かせて印刷します。壁のガイドに差し込み、スリットで互いに組み合わせます。',
+              divDrag: '仕切りをドラッグして移動、区画をタップして編集します。', fileDividers: '仕切り',
+              divColourS: '仕切りを別の色に', divColourDesc: '取り外し式の仕切りは別に印刷します。', divColourL: '仕切り' }
+      };
       var CL = {
         en: ['Colours', 'Box', 'Lid in another colour', 'The lid prints on its own, so it can take a different filament.', 'Lid', 'Other colour…', 'Colours are for the preview: an STL carries none, so pick the filament when you print.'],
         pt: ['Cores', 'Estrutura', 'Tampa com outra cor', 'A tampa imprime-se à parte, por isso pode usar outro filamento.', 'Tampa', 'Outra cor…', 'As cores servem para a pré-visualização: o STL não guarda cor, escolhe o filamento ao imprimir.'],
@@ -1474,7 +1571,7 @@
           secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
           share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
-        });
+        }, DV[code]);
       });
     })(window.I18N);
   </script>
@@ -1515,7 +1612,10 @@
         lidGrip: false,      // finger slot through the lid
         lidHoneycomb: false, // honeycomb through the lid
         lidMode: 'loose',    // 'loose' sits in the mouth; 'hinged' pins to the back
-        pin: 1.75            // hinge pin: a length of 1.75 mm filament
+        pin: 1.75,           // hinge pin: a length of 1.75 mm filament
+        divX: 1, divY: 1,    // legacy even grid; divCols / divRows supersede it
+        divT: 1.6,           // divider thickness
+        divH: 100            // divider height, % of what the mouth allows
       };
 
       function num(v, d) { var x = parseFloat(v); return isFinite(x) ? x : d; }
@@ -1677,6 +1777,14 @@
           P.latch = latchSpec(P);
           if (!P.hinge.ok) P.lidHinged = false;
         }
+        // Compartments: at least 5 mm of room in each.
+        P.divT = clamp(num(o.divT, D.divT), 0.8, 5);
+        P.divH = clamp(num(o.divH, D.divH), 20, 100);
+        P.divRemovable = o.divMode === 'removable';
+        P.divClear = clamp(num(o.divClear, 0.25), 0.1, 0.8);
+        P.divPattern = PATTERNS.indexOf(o.divPattern) >= 0 ? o.divPattern : null;
+        P.layout = divLayout(o, P);
+        P.div = P.valid ? divSpec(P) : null;
         return P;
       }
 
@@ -1924,6 +2032,374 @@
       // How low a grip opening reaches, measured at its deepest. The slot
       // shrinks where a wall is short, so taking the widest case here means a
       // holder tucked underneath never has to know the run it sits on.
+      // The grip slot on a wall whose straight run is 2 * half long, or null
+      // where it does not fit.
+      function handleSpec(P, half) {
+        if (!(half > 14 && P.band > 14)) return null;
+        var gr = Math.min(gripWidth(P) / 2, (P.band - 4) / 2);
+        // Never past the ends of the straight run, even if that means a
+        // shallower slot than the proportions ask for.
+        var gL = Math.min(Math.max(half * 0.32, gr + 8), half * 0.6, 45);
+        gr = Math.min(gr, gL - 4);
+        var gZ = P.rimBottom - gr - 1.5;
+        return gr > 3 && gL > gr + 4 && gZ - gr > P.bandBottom + 0.8 ? { L: gL, r: gr, z: gZ } : null;
+      }
+
+      // ------------------------------------------------------ compartments
+
+      // The layout is a row of columns across one axis (`main`), and each
+      // column split on its own along the other, so no two columns need
+      // match. Sizes are kept as weights: millimetres when last edited, and
+      // scaled to fit whenever the box changes.
+      function divWeights(arr, max) {
+        var w = (Array.isArray(arr) ? arr : []).filter(function (v) {
+          return typeof v === 'number' && isFinite(v) && v > 0;
+        }).slice(0, max);
+        return w.length ? w : [1];
+      }
+      function divLayout(o, P) {
+        var main = o.divMain === 'y' ? 'y' : 'x', t = P.divT, i, ones;
+        var spanA = (main === 'x' ? P.boxX : P.boxY) - 2 * P.wall;
+        var spanB = (main === 'x' ? P.boxY : P.boxX) - 2 * P.wall;
+        var maxC = Math.max(1, Math.min(12, Math.floor((spanA + t) / (5 + t))));
+        var maxR = Math.max(1, Math.min(12, Math.floor((spanB + t) / (5 + t))));
+        var cols = o.divCols, rows = o.divRows;
+        if (!Array.isArray(cols)) {
+          // Older settings: an even grid of divX by divY.
+          var nx = Math.max(1, Math.round(num(o.divX, 1))), ny = Math.max(1, Math.round(num(o.divY, 1)));
+          var nc = main === 'x' ? nx : ny, nr = main === 'x' ? ny : nx;
+          cols = []; for (i = 0; i < nc; i++) cols.push(1);
+          ones = []; for (i = 0; i < nr; i++) ones.push(1);
+          rows = cols.map(function () { return ones.slice(); });
+        }
+        cols = divWeights(cols, maxC);
+        rows = cols.map(function (c, k) { return divWeights(Array.isArray(rows) ? rows[k] : null, maxR); });
+        return { main: main, cols: cols, rows: rows, maxC: maxC, maxR: maxR, spanA: spanA, spanB: spanB };
+      }
+      // Weights into sizes that fill a span, n - 1 dividers between them,
+      // each kept at 4 mm or more while there is room.
+      function divSizes(w, span, t) {
+        var n = w.length, free = span - (n - 1) * t, sum = 0, i, it;
+        for (i = 0; i < n; i++) sum += w[i];
+        var s = w.map(function (v) { return v / sum * free; });
+        var min = Math.min(4, free / n * 0.999);
+        for (it = 0; it < 4; it++) {
+          var short = 0, rest = 0;
+          s.forEach(function (v) { if (v < min) short += min - v; else rest += v - min; });
+          if (short < 1e-9 || rest <= 0) break;
+          s = s.map(function (v) { return v < min ? min : v - (v - min) / rest * short; });
+        }
+        return s;
+      }
+
+      // A plate with any number of openings, extruded along x from x0 to x1;
+      // the outline (u, z) lands on (y, z). Openings run counter-clockwise.
+      function prismMulti(s, outer, holes, x0, x1) {
+        function P3(x, p) { return [x, p[0], p[1]]; }
+        var n = outer.length, i, k, a, b, hl;
+        for (i = 0; i < n; i++) {
+          a = outer[i]; b = outer[(i + 1) % n];
+          s.quad(P3(x0, a), P3(x0, b), P3(x1, b), P3(x1, a));
+        }
+        var flat = [], idx = [];
+        for (i = 0; i < n; i++) flat.push(outer[i][0], outer[i][1]);
+        for (k = 0; k < holes.length; k++) {
+          hl = holes[k];
+          for (i = 0; i < hl.length; i++) {
+            a = hl[i]; b = hl[(i + 1) % hl.length];
+            s.quad(P3(x0, a), P3(x1, a), P3(x1, b), P3(x0, b));
+          }
+          idx.push(flat.length / 2);
+          for (i = 0; i < hl.length; i++) flat.push(hl[i][0], hl[i][1]);
+        }
+        var tri = typeof earcut === 'function' ? earcutAll(flat, idx) : null;
+        if (!tri) { tri = []; for (i = 1; i + 1 < n; i++) tri.push(0, i, i + 1); }
+        function pt(q) { return [flat[q * 2], flat[q * 2 + 1]]; }
+        for (i = 0; i < tri.length; i += 3) {
+          var p = pt(tri[i]), q = pt(tri[i + 1]), r = pt(tri[i + 2]);
+          if (cross2(q[0] - p[0], q[1] - p[1], r[0] - p[0], r[1] - p[1]) < 0) { var tt = q; q = r; r = tt; }
+          s.tri(P3(x1, p), P3(x1, q), P3(x1, r));
+          s.tri(P3(x0, p), P3(x0, r), P3(x0, q));
+        }
+      }
+      // An axis-aligned block.
+      function cuboid(s, x0, x1, y0, y1, z0, z1) {
+        var p = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], i, a, b;
+        for (i = 0; i < 4; i++) {
+          a = p[i]; b = p[(i + 1) % 4];
+          s.quad([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]);
+        }
+        s.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]);
+        s.quad([x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]);
+      }
+      // Soup that maps every point through fn, turning the winding when fn
+      // mirrors.
+      function mapped(s, fn, flip) {
+        var o = {
+          tri: function (a, b, c) { if (flip) s.tri(fn(a), fn(c), fn(b)); else s.tri(fn(a), fn(b), fn(c)); },
+          quad: function (a, b, c, d) { o.tri(a, b, c); o.tri(a, c, d); }
+        };
+        return o;
+      }
+
+      // The dividers as plates. Fixed ones stand on the floor and sink into
+      // the walls and into each other, so the slicer fuses the lot. Removable
+      // ones are separate parts: the long ones slide between pairs of guide
+      // ribs on the walls, and the short ones hang off them by a tongue that
+      // drops into a slot cut down from the top, or slide between ribs where
+      // they meet a wall. Where a divider meets a grip it steps down below
+      // the slot, so fingers still get in. Every wall is told where the
+      // dividers land, so no opening of the pattern sits behind an end.
+      function divSpec(P) {
+        var L = P.layout;
+        if (L.cols.length <= 1 && L.rows.every(function (r) { return r.length <= 1; })) return null;
+        var t = P.divT, w = P.wall, r = P.cornerR, n = P.cornerN, main = L.main;
+        var rem = P.divRemovable, cl = rem ? P.divClear : 0;
+        var hx = P.boxX / 2, hy = P.boxY / 2;
+        var ha = main === 'x' ? hx : hy, hb = main === 'x' ? hy : hx, haI = ha - w, hbI = hb - w;
+        function ext(hAlong, hAcross, x) {
+          x = Math.abs(x);
+          var cA = hAcross - r, cL = hAlong - r;
+          if (x <= cA) return hAlong;
+          var u = Math.min(1, (x - cA) / r);
+          return cL + r * Math.pow(1 - Math.pow(u, n), 1 / n);
+        }
+        function G(a, b) { return main === 'x' ? [a, b] : [b, a]; }
+        var WT = main === 'x' ? { ap: 'xp', an: 'xn', bp: 'yp', bn: 'yn' } : { ap: 'yp', an: 'yn', bp: 'xp', bn: 'xn' };
+        function wallOff(wall, xy) {
+          return wall === 'xp' ? xy[1] : wall === 'xn' ? -xy[1] : wall === 'yp' ? -xy[0] : xy[0];
+        }
+        var zb = rem ? P.floorT : P.floorT - Math.min(0.5, P.floorT / 2);
+        // Clear of the mouth's funnel and of whatever sits in it: the lid's
+        // foot, or the base of a box stacked on top.
+        var topMax = P.boxZ - Math.max(P.rimChamfer, lidFootInset(P)) - 0.6;
+        var zt = P.floorT + (topMax - P.floorT) * P.divH / 100;
+        if (zt - P.floorT < 3) return null;
+        var embed = Math.min(1, w * 0.4);
+        var RB = 1.2, RD = 1.6;                    // guide ribs: thickness, reach
+        var hS = (zt - zb) * 0.5;                  // depth of a removable slot
+        var fc = P.floorChamfer + cl;              // clears the floor's fillet
+        var walls = { xp: [], xn: [], yp: [], yn: [] }, plates = [], ribs = [], foot = [];
+        var wantHandle = { xp: P.handleXP, xn: P.handleXN, yp: P.handleYP, yn: P.handleYN };
+
+        function endTop(wall, pos) {
+          if (!wantHandle[wall]) return zt;
+          var hs = handleSpec(P, (wall === 'xp' || wall === 'xn' ? P.boxY : P.boxX) / 2 - r);
+          if (!hs || Math.abs(pos) >= hs.L + t / 2 + cl + RB + 1.5 || zt <= hs.z - hs.r - 1) return zt;
+          return Math.max(zb + 2, hs.z - hs.r - 1.5);
+        }
+        // How far a plate standing at `at` reaches towards a wall that lies
+        // along hAl.
+        function reach(hAl, hAc, at) {
+          var near = Math.max(0, Math.abs(at) - t / 2), far = Math.abs(at) + t / 2;
+          if (!rem) return Math.min(ext(hAl - w, hAc - w, near) + embed, ext(hAl, hAc, far) - 0.6);
+          return ext(hAl - w, hAc - w, far + cl + RB) - cl;
+        }
+        // Guide ribs either side of a removable plate's end, on the wall that
+        // lies along hAl at sign * hAl; `q` is the plate's place along it.
+        function guide(hAl, hAc, sign, q, top, alongA) {
+          [-1, 1].forEach(function (sd) {
+            var c = q + sd * (t / 2 + cl + RB / 2), lo = Math.abs(c) - RB / 2, hi = Math.abs(c) + RB / 2;
+            var d0 = ext(hAl - w, hAc - w, hi) - RD;
+            var d1 = Math.min(ext(hAl - w, hAc - w, Math.max(0, lo)) + embed, ext(hAl, hAc, hi) - 0.6);
+            var u0 = c - RB / 2, u1 = c + RB / 2, v0 = sign > 0 ? d0 : -d1, v1 = sign > 0 ? d1 : -d0;
+            // alongA: the wall runs along a (so it sits at b = ±), else along b.
+            var A0 = alongA ? u0 : v0, A1 = alongA ? u1 : v1, B0 = alongA ? v0 : u0, B1 = alongA ? v1 : u1;
+            var p = G(A0, B0), q2 = G(A1, B1);
+            ribs.push([Math.min(p[0], q2[0]), Math.max(p[0], q2[0]), Math.min(p[1], q2[1]), Math.max(p[1], q2[1]),
+                       P.floorT - Math.min(0.4, P.floorT / 2), top - 1]);
+          });
+        }
+
+        // Top edge, walked from u1 down to u0, lowered wherever `lowers` say.
+        function profile(uL, uR, lowers, tongL, tongR, chamL, chamR) {
+          var pts = [];
+          if (chamL) pts.push([uL, zb + fc], [uL + fc, zb]); else pts.push([uL, zb]);
+          if (chamR) pts.push([uR - fc, zb], [uR, zb + fc]); else pts.push([uR, zb]);
+          var right = uR, left = uL;
+          if (tongR) { pts.push([uR, tongR.zg], [tongR.tip, tongR.zg]); right = tongR.tip; }
+          if (tongL) left = tongL.tip;
+          function hAt(u) {
+            var hh = zt;
+            lowers.forEach(function (lw) { if (u > lw[0] && u < lw[1]) hh = Math.min(hh, lw[2]); });
+            return hh;
+          }
+          var B = [right, left];
+          lowers.forEach(function (lw) {
+            if (lw[0] > left + 1e-6 && lw[0] < right - 1e-6) B.push(lw[0]);
+            if (lw[1] > left + 1e-6 && lw[1] < right - 1e-6) B.push(lw[1]);
+          });
+          B.sort(function (a, b) { return b - a; });
+          B = B.filter(function (v, i) { return i === 0 || B[i - 1] - v > 1e-6; });
+          var prev = null, k, hh;
+          for (k = 0; k + 1 < B.length; k++) {
+            hh = hAt((B[k] + B[k + 1]) / 2);
+            if (prev === null) pts.push([B[k], hh]);
+            else if (Math.abs(hh - prev) > 1e-9) pts.push([B[k], prev], [B[k], hh]);
+            prev = hh;
+          }
+          pts.push([B[B.length - 1], prev]);
+          if (tongL) pts.push([tongL.tip, tongL.zg], [uL, tongL.zg]);
+          return pts;
+        }
+
+        // Openings of the chosen pattern through a plate, clear of its ends,
+        // of the slots and joints listed in `excl`, and of any step in its top.
+        function plateHoles(uL, uR, lowers, excl) {
+          if (!P.divPattern) return [];
+          var m = P.rib * 0.55 + 0.8, z0 = zb + Math.max(2.2, m + 1), z1 = zt - Math.max(2.2, m + 1);
+          var H = z1 - z0, u0 = uL + m + 1.2, u1 = uR - m - 1.2;
+          if (H < 3 || u1 - u0 < 3) return [];
+          var kind = P.divPattern;
+          var spec = patternSpec(Object.assign({}, P, { band: H + 2 * Math.max(1.2, P.rib) }), kind === 'slots' ? 'wall' : 'xy', kind);
+          if (!spec) return [];
+          var uc = (u0 + u1) / 2, zc = (z0 + z1) / 2;
+          return plateCells(spec, (u1 - u0) / 2, H / 2, function (poly) {
+            var a = Infinity, b = -Infinity, top = -Infinity, i;
+            for (i = 0; i < poly.length; i++) {
+              a = Math.min(a, poly[i][0] + uc); b = Math.max(b, poly[i][0] + uc);
+              top = Math.max(top, poly[i][1] + zc);
+            }
+            for (i = 0; i < excl.length; i++) if (b > excl[i][0] - m && a < excl[i][1] + m) return false;
+            for (i = 0; i < lowers.length; i++) {
+              if (b > lowers[i][0] - m && a < lowers[i][1] + m && top > lowers[i][2] - m - 1) return false;
+            }
+            return true;
+          }).map(function (poly) { return poly.map(function (p) { return [p[0] + uc, p[1] + zc]; }); });
+        }
+
+        function addPlate(kind, at, uL, uR, prof, holes, wallsHit) {
+          plates.push({ kind: kind, at: at, uL: uL, uR: uR, prof: prof, holes: holes });
+          // Footprint on the floor, for the floor's own openings.
+          var e = t / 2 + cl + (rem ? RB : 0);
+          var p = kind === 'col' ? G(at - e, uL) : G(uL, at - e), q = kind === 'col' ? G(at + e, uR) : G(uR, at + e);
+          foot.push([Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1])]);
+          wallsHit.forEach(function (wh) {
+            walls[wh.wall].push({ pos: wh.pos, top: wh.top, half: t / 2 + cl + (rem ? RB : 0) });
+          });
+        }
+
+        // --- columns
+        var cs = divSizes(L.cols, 2 * haI, t), colC = [], acc = -haI, i, j;
+        for (i = 0; i < cs.length; i++) { acc += cs[i]; if (i < cs.length - 1) { colC.push(acc + t / 2); acc += t; } }
+        var rowD = L.rows.map(function (rw) {
+          var rs = divSizes(rw, 2 * hbI, t), ds = [], ac = -hbI;
+          for (var k = 0; k < rs.length; k++) { ac += rs[k]; if (k < rs.length - 1) { ds.push(ac + t / 2); ac += t; } }
+          return { sizes: rs, at: ds };
+        });
+
+        colC.forEach(function (c, ci) {
+          var E = reach(hb, ha, c);
+          var gHi = G(c, hb), gLo = G(c, -hb);
+          var pHi = wallOff(WT.bp, gHi), pLo = wallOff(WT.bn, gLo);
+          var zHi = endTop(WT.bp, pHi), zLo = endTop(WT.bn, pLo), Ln = Math.min(20, E * 0.6);
+          var lowers = [], excl = [];
+          if (zHi < zt) lowers.push([E - Ln, E + 1, zHi]);
+          if (zLo < zt) lowers.push([-E - 1, -E + Ln, zLo]);
+          // Short dividers either side meet this one.
+          var meet = rowD[ci].at.concat(rowD[ci + 1].at);
+          meet.forEach(function (d) {
+            var a = d - t / 2 - cl, b = d + t / 2 + cl;
+            excl.push([a, b]);
+            if (rem) lowers.push([a, b, zt - hS]);
+          });
+          var prof = profile(-E, E, lowers, null, null, rem, rem);
+          addPlate('col', c, -E, E, prof, plateHoles(-E, E, lowers, excl),
+                   [{ wall: WT.bp, pos: pHi, top: zHi }, { wall: WT.bn, pos: pLo, top: zLo }]);
+          if (rem) { guide(hb, ha, 1, c, zHi, true); guide(hb, ha, -1, c, zLo, true); }
+        });
+
+        rowD.forEach(function (rd, ci) {
+          rd.at.forEach(function (d) {
+            var first = ci === 0, last = ci === colC.length;
+            var Ew = reach(ha, hb, d), uL, uR, tongL = null, tongR = null, hits = [], lowers = [];
+            var zg = zt - hS + cl;
+            if (first) uL = -Ew;
+            else if (rem) { uL = colC[ci - 1] + t / 2 + cl; tongL = { tip: colC[ci - 1] + cl, zg: zg }; }
+            else uL = colC[ci - 1];
+            if (last) uR = Ew;
+            else if (rem) { uR = colC[ci] - t / 2 - cl; tongR = { tip: colC[ci] - cl, zg: zg }; }
+            else uR = colC[ci];
+            var Ln = Math.min(20, (uR - uL) * 0.3);
+            if (first) {
+              var pA = wallOff(WT.an, G(-ha, d)), zA = endTop(WT.an, pA);
+              if (zA < zt) lowers.push([uL - 1, uL + Ln, zA]);
+              hits.push({ wall: WT.an, pos: pA, top: zA });
+              if (rem) guide(ha, hb, -1, d, zA, false);
+            }
+            if (last) {
+              var pB = wallOff(WT.ap, G(ha, d)), zB = endTop(WT.ap, pB);
+              if (zB < zt) lowers.push([uR - Ln, uR + 1, zB]);
+              hits.push({ wall: WT.ap, pos: pB, top: zB });
+              if (rem) guide(ha, hb, 1, d, zB, false);
+            }
+            // Fixed: the openings keep clear of the column dividers it sinks into.
+            var excl = [];
+            if (!first && !rem) excl.push([uL - 1, uL + t / 2]);
+            if (!last && !rem) excl.push([uR - t / 2, uR + 1]);
+            if (tongL) excl.push([tongL.tip - 1, uL + 0.5]);
+            if (tongR) excl.push([uR - 0.5, tongR.tip + 1]);
+            var prof = profile(uL, uR, lowers, tongL, tongR, rem && first, rem && last);
+            addPlate('row', d, tongL ? tongL.tip : uL, tongR ? tongR.tip : uR, prof,
+                     plateHoles(uL, uR, lowers, excl), hits);
+          });
+        });
+
+        var count = rowD.reduce(function (a, rd) { return a + rd.sizes.length; }, 0);
+        return {
+          main: main, t: t, top: zt, zb: zb, removable: rem, clear: cl,
+          plates: plates, ribs: ribs, walls: walls, foot: foot, count: count,
+          colSizes: cs, colAt: colC, rows: rowD, ha: haI, hb: hbI,
+          // Each compartment's inside, as global X by Y.
+          cells: cs.map(function (cw, ci) {
+            return rowD[ci].sizes.map(function (rs) { return main === 'x' ? [cw, rs] : [rs, cw]; });
+          })
+        };
+      }
+
+      // Plates into soup s: standing in place, or (`flat`) laid on the bed
+      // side by side for printing.
+      function divPlates(s, P, flat) {
+        var dv = P.div, ox = 0, oy = 0, colW = 0, H = dv.top - dv.zb, main = dv.main;
+        dv.plates.forEach(function (pl) {
+          var fn, flip = false;
+          if (flat) {
+            var len = pl.uR - pl.uL;
+            if (oy > 0 && oy + H > 200) { ox += colW + 6; oy = 0; colW = 0; }
+            var X0 = ox - pl.uL, Y0 = oy - dv.zb;
+            fn = function (p) { return [p[1] + X0, p[2] + Y0, p[0] + dv.t / 2]; };
+            oy += H + 6; colW = Math.max(colW, len);
+          } else if (pl.kind === 'col') {
+            fn = function (p) { var a = pl.at + p[0], b = p[1]; return main === 'x' ? [a, b, p[2]] : [b, a, p[2]]; };
+            flip = main === 'y';
+          } else {
+            fn = function (p) { var a = p[1], b = pl.at + p[0]; return main === 'x' ? [a, b, p[2]] : [b, a, p[2]]; };
+            flip = main === 'x';
+          }
+          prismMulti(mapped(s, fn, flip), pl.prof, pl.holes, -dv.t / 2, dv.t / 2);
+        });
+      }
+      function dividers(s, P) {
+        var dv = P.div;
+        if (!dv) return;
+        if (!dv.removable) { divPlates(s, P, false); return; }
+        dv.ribs.forEach(function (rb) { cuboid(s, rb[0], rb[1], rb[2], rb[3], rb[4], rb[5]); });
+      }
+      function hitsDivider(P, poly, m) {
+        var dv = P.div;
+        if (!dv) return false;
+        var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, i, f;
+        for (i = 0; i < poly.length; i++) {
+          x0 = Math.min(x0, poly[i][0]); x1 = Math.max(x1, poly[i][0]);
+          y0 = Math.min(y0, poly[i][1]); y1 = Math.max(y1, poly[i][1]);
+        }
+        for (i = 0; i < dv.foot.length; i++) {
+          f = dv.foot[i];
+          if (x1 > f[0] - m && x0 < f[1] + m && y1 > f[2] - m && y0 < f[3] + m) return true;
+        }
+        return false;
+      }
+
       function gripFloor(P) {
         return P.rimBottom - 1.5 - 2 * Math.min(gripWidth(P) / 2, (P.band - 4) / 2);
       }
@@ -2779,6 +3255,17 @@
           return false;
         }
 
+        // Nor behind the end of a divider, up to that end's top.
+        function blockedByDivider(wall, off, z) {
+          if (!P.div) return false;
+          var L = P.div.walls[wall], q;
+          for (q = 0; q < L.length; q++) {
+            if (Math.abs(off - L[q].pos) < pat.halfS + L[q].half + P.rib * 0.5 + 0.3 &&
+                z - pat.halfZ < L[q].top + P.rib * 0.5) return true;
+          }
+          return false;
+        }
+
         var wantHandle = {
           xp: P.handleXP, xn: P.handleXN, yp: P.handleYP, yn: P.handleYN
         };
@@ -2796,25 +3283,19 @@
               m = rows[k].m;
               if (pat.stagger && (((j - m) % 2) + 2) % 2 !== 0) continue;
               if (blockedByLid(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
+              if (blockedByDivider(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
               holes.push({ kind: 'cell', s: mid + j * pat.colPitch, z: rows[k].z,
                            hs: pat.halfS, hz: pat.halfZ, prof: pat.prof(rows[k].z, j, m) });
             }
           }
           // Grip near the top of the band, the same stadium the lid uses for
           // its finger slot, laid on its side along the wall.
-          if (wantHandle[loop.runs[r].wall] && half > 14 && P.band > 14) {
-            var gr = Math.min(gripWidth(P) / 2, (P.band - 4) / 2);
-            // Never past the ends of the straight run, even if that means a
-            // shallower slot than the proportions ask for.
-            var gL = Math.min(Math.max(half * 0.32, gr + 8), half * 0.6, 45);
-            gr = Math.min(gr, gL - 4);
-            var gZ = P.rimBottom - gr - 1.5;
-            if (gr > 3 && gL > gr + 4 && gZ - gr > P.bandBottom + 0.8) {
-              holes.push({
-                kind: 'handle', s: mid, z: gZ, L: gL, r: gr, hs: gL, hz: gr,
-                prof: gripProfile(gZ, gL, gr)
-              });
-            }
+          var hs = wantHandle[loop.runs[r].wall] ? handleSpec(P, half) : null;
+          if (hs) {
+            holes.push({
+              kind: 'handle', s: mid, z: hs.z, L: hs.L, r: hs.r, hs: hs.L, hz: hs.r,
+              prof: gripProfile(hs.z, hs.L, hs.r)
+            });
           }
         }
         // Drop honeycomb cells that collide with a grip opening.
@@ -3059,7 +3540,9 @@
           var fp = patternSpec(P, 'xy', P.platePattern);
           if (!fp) return [];
           var margin = P.rib * 0.55 + 0.6;
-          return plateCells(fp, lim.x - margin, lim.y - margin, null, P.plateRotate);
+          return plateCells(fp, lim.x - margin, lim.y - margin, P.div ? function (poly) {
+            return !hitsDivider(P, poly, margin);
+          } : null, P.plateRotate);
         }
         // Same vertex count as the outer outline, walked around a rectangle so
         // the annulus helpers can join the perforated plate to the footprint.
@@ -3149,10 +3632,19 @@
 
         var labels = labelHolders(s, P);
         if (P.lidHinged) { hingeBox(s, P); latchBox(s, P); }
+        dividers(s, P);
 
         var v = s.done();
+        // Removable dividers: in place for the preview, flat for the bed.
+        var divPlaced = null, divFlat = null, divVolume = 0;
+        if (P.div && P.div.removable) {
+          var sp = soup(), sf = soup();
+          divPlates(sp, P, false); divPlates(sf, P, true);
+          divPlaced = sp.done(); divFlat = sf.done(); divVolume = volumeOf(divFlat);
+        }
         return {
           v: v,
+          divPlaced: divPlaced, divFlat: divFlat, divVolume: divVolume,
           holes: holes.length,
           labels: labels,
           floorHoles: floorHoleCount,
@@ -3477,7 +3969,7 @@
         DEFAULTS: D, PATTERNS: PATTERNS, previewCells: previewCells, compute: compute, build: build, buildLid: buildLid,
         labelSpec: labelSpec, labelSides: labelSides,
         labelPlate: labelPlate, placeLabel: placeLabel, placeLid: placeLid,
-        toStl: toStl, toZip: toZip
+        toStl: toStl, toZip: toZip, divSizes: divSizes
       };
 
     })(typeof window !== 'undefined' ? window : this);
@@ -3614,6 +4106,7 @@
       download: 'M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17',
       expand: 'M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5',
       check: 'M5 12.5l4.5 4.5L19 7.5',
+      grid: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM12 3v18M3 12h18',
       palette: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3ZM7.5 12.5h.01M9.5 8h.01M14.5 8h.01M17 11.5h.01',
       share: 'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
       shrink: 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5',
@@ -3813,6 +4306,81 @@
         p.label,
         h('input', { type: 'color', value: p.value, 'aria-label': p.label, onChange: function (e) { p.onChange(e.target.value); } })
       );
+    }
+
+    // Top view of the compartments, drawn to the box's proportions. Each
+    // divider can be dragged, and a tap picks the compartment to edit.
+    function CompartmentPlan(p) {
+      var W = 220, H = 132, X = p.boxX, Y = p.boxY;
+      var turn = Y > X;                         // longer side across
+      var L = turn ? Y : X, S = turn ? X : Y;
+      var k = Math.min((W - 10) / L, (H - 10) / S);
+      var x0 = (W - L * k) / 2, y0 = (H - S * k) / 2;
+      // Box mm (x, y) to the drawing, front (+Y) at the bottom when upright.
+      function sv(x, y) { return turn ? [x0 + (y + Y / 2) * k, y0 + (x + X / 2) * k] : [x0 + (x + X / 2) * k, y0 + (Y / 2 - y) * k]; }
+      function mm(px, py) { return turn ? [(py - y0) / k - X / 2, (px - x0) / k - Y / 2] : [(px - x0) / k - X / 2, Y / 2 - (py - y0) / k]; }
+      function G(a, b) { return p.main === 'x' ? [a, b] : [b, a]; }
+      function rect(a0, a1, b0, b1, props) {
+        var A = sv.apply(null, G(a0, b0)), B = sv.apply(null, G(a1, b1));
+        return h('rect', Object.assign({ x: Math.min(A[0], B[0]), y: Math.min(A[1], B[1]),
+          width: Math.abs(B[0] - A[0]), height: Math.abs(B[1] - A[1]) }, props));
+      }
+      var svgRef = React.useRef(null), drag = React.useRef(null);
+      function local(e) {
+        var svg = svgRef.current, pt = svg.createSVGPoint();
+        pt.x = e.clientX; pt.y = e.clientY;
+        var q = pt.matrixTransform(svg.getScreenCTM().inverse()), g = mm(q.x, q.y);
+        return p.main === 'x' ? { a: g[0], b: g[1] } : { a: g[1], b: g[0] };
+      }
+      function down(kind, i, j) {
+        return function (e) {
+          e.preventDefault(); e.stopPropagation();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          drag.current = { kind: kind, i: i, j: j };
+        };
+      }
+      function move(e) {
+        var d = drag.current;
+        if (!d) return;
+        var q = local(e);
+        if (d.kind === 'col') p.onDragCol(d.i, q.a); else p.onDragRow(d.i, d.j, q.b);
+      }
+      function up() { drag.current = null; }
+      var t = p.t, ha = p.ha, hb = p.hb, wl = Math.max(1.5, p.wall * k);
+      var o0 = sv(-X / 2, Y / 2), o1 = sv(X / 2, -Y / 2);
+      var ow = Math.abs(o1[0] - o0[0]), oh = Math.abs(o1[1] - o0[1]), rr = Math.min(p.cornerR * k, Math.min(ow, oh) / 2);
+      var cells = [], divs = [], hits = [];
+      p.cols.forEach(function (c, ci) {
+        p.rows[ci].forEach(function (rw, ri) {
+          var on = p.sel.c === ci && p.sel.r === ri;
+          cells.push(rect(c[0], c[1], rw[0], rw[1], {
+            key: 'c' + ci + '-' + ri, className: 'pd-cell' + (on ? ' on' : ''),
+            onClick: function () { p.onSelect(ci, ri); }
+          }));
+          if (ri < p.rows[ci].length - 1) {
+            var bm = rw[1] + t / 2;
+            divs.push(rect(c[0], c[1], bm - t / 2, bm + t / 2, { key: 'r' + ci + '-' + ri, className: 'pd-bar' }));
+            hits.push(rect(c[0], c[1], bm - 3, bm + 3, {
+              key: 'hr' + ci + '-' + ri, className: 'pd-hit ' + (p.main === 'x' ? 'ns' : 'ew') + (turn ? ' t' : ''),
+              onPointerDown: down('row', ci, ri)
+            }));
+          }
+        });
+        if (ci < p.cols.length - 1) {
+          var am = c[1] + t / 2;
+          divs.push(rect(am - t / 2, am + t / 2, -hb, hb, { key: 'k' + ci, className: 'pd-bar' }));
+          hits.push(rect(am - 3, am + 3, -hb, hb, {
+            key: 'hk' + ci, className: 'pd-hit ' + (p.main === 'x' ? 'ew' : 'ns') + (turn ? ' t' : ''),
+            onPointerDown: down('col', ci)
+          }));
+        }
+      });
+      return h('svg', {
+        ref: svgRef, className: 'plan-div', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': p.label,
+        onPointerMove: move, onPointerUp: up, onPointerCancel: up
+      },
+        h('rect', { className: 'pd-wall', x: Math.min(o0[0], o1[0]), y: Math.min(o0[1], o1[1]), width: ow, height: oh, rx: rr }),
+        h('g', null, cells), h('g', null, divs), h('g', null, hits));
     }
 
     // A row of common filament colours, plus a picker for any other.
@@ -4038,7 +4606,12 @@
       Object.keys(initial).forEach(function (k) {
         if (!(k in raw)) return;
         var v = raw[k], d = initial[k];
-        if (/^(colour|lidColour|cardColour|inkColour)$/.test(k)) {
+        if (k === 'divCols' || k === 'divRows') {
+          var okN = function (x) { return typeof x === 'number' && isFinite(x) && x > 0; };
+          if (Array.isArray(v) && v.length <= 12 && v.every(function (x) {
+            return k === 'divCols' ? okN(x) : Array.isArray(x) && x.length <= 12 && x.every(okN);
+          })) out[k] = v;
+        } else if (/^(colour|lidColour|cardColour|inkColour|divColour)$/.test(k)) {
           if (v === null && d === null || typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v;
         } else if (typeof d === 'number') {
           if (typeof v === 'number' && isFinite(v)) out[k] = v;
@@ -4092,6 +4665,9 @@
       widthXP: 0, widthXN: 0, widthYP: 0, widthYN: 0,
       withLid: false, lidMode: 'loose', lidT: 4, lidClear: 0.3,
       lidGrip: false, lidHoneycomb: false,
+      divX: 1, divY: 1, divT: 1.6, divH: 100,
+      divMode: 'fixed', divMain: 'x', divCols: null, divRows: null, divPattern: 'solid', divClear: 0.25,
+      divColour: null,
       colour: '#5b6470', lidColour: null, cardColour: null, inkColour: null
     };
 
@@ -4135,7 +4711,7 @@
         else fail();
       }
 
-      var stOpen = React.useState({ size: true, walls: true, handles: false, labels: false, lid: true, colours: false });
+      var stOpen = React.useState({ size: true, walls: true, handles: false, labels: false, lid: true, dividers: false, colours: false });
       var open = stOpen[0], setOpen = stOpen[1];
       function toggle(k) { setOpen(function (prev) { var p = Object.assign({}, prev); p[k] = !prev[k]; return p; }); }
       var stMore = React.useState(false); var more = stMore[0], setMore = stMore[1];
@@ -4155,6 +4731,7 @@
 
       var colour = o.colour;
       var lidColour = o.lidColour || colour;
+      var divColour = o.divColour || colour;
       var cardColour = o.cardColour || shade(colour, 0.8);
       var inkColour = o.inkColour || contrast(cardColour);
 
@@ -4220,6 +4797,7 @@
         var showLid = view !== 'box' && lidModel;
         if (showBox) {
           add(mesh(model.v, colour));
+          if (model.divPlaced) add(mesh(model.divPlaced, divColour));
           plates.forEach(function (pl) {
             var v = BE.placeLabel(pl.part.v, P, pl.wall), n = pl.part.base;
             [[v.subarray(0, n), cardColour], [v.subarray(n), inkColour]].forEach(function (part) {
@@ -4249,7 +4827,7 @@
           stage.cam.current.target.y = (box.max.y - box.min.y) * 0.42;
         }
         stage.request();
-      }, [model, lidModel, plates, colour, lidColour, cardColour, inkColour, view, angle, P]);
+      }, [model, lidModel, plates, colour, lidColour, divColour, cardColour, inkColour, view, angle, P]);
 
       // Frame the piece whenever its footprint changes.
       React.useEffect(function () {
@@ -4303,10 +4881,66 @@
         if (view === 'box') setView('both');
       }
 
+      // ---- compartments -------------------------------------------
+      var Lay = P.layout, dvT = P.divT;
+      var colSizes = BE.divSizes(Lay.cols, Lay.spanA, dvT);
+      var rowSizes = Lay.rows.map(function (rw) { return BE.divSizes(rw, Lay.spanB, dvT); });
+      var stSel = React.useState({ c: 0, r: 0 }), sel0 = stSel[0], setSel = stSel[1];
+      var sel = { c: Math.min(sel0.c, colSizes.length - 1), r: 0 };
+      sel.r = Math.min(sel0.r, rowSizes[sel.c].length - 1);
+      function spans(sz, h0) {
+        var out = [], a = -h0;
+        sz.forEach(function (v) { out.push([a, a + v]); a += v + dvT; });
+        return out;
+      }
+      var colSpans = spans(colSizes, Lay.spanA / 2);
+      var rowSpans = rowSizes.map(function (rs) { return spans(rs, Lay.spanB / 2); });
+      function r1(v) { return Math.round(v * 10) / 10; }
+      function setLayout(cols, rows) { patch({ divCols: cols.map(r1), divRows: rows.map(function (r) { return r.map(r1); }) }); }
+      function ones(n) { var a = []; for (var i = 0; i < n; i++) a.push(1); return a; }
+      function setColCount(n) {
+        n = clamp(Math.round(+n) || 1, 1, Lay.maxC);
+        var rows = [];
+        for (var i = 0; i < n; i++) rows.push((rowSizes[i] || rowSizes[rowSizes.length - 1]).slice());
+        setLayout(ones(n), rows);
+      }
+      function setRowCount(ci, n) {
+        n = clamp(Math.round(+n) || 1, 1, Lay.maxR);
+        var rows = rowSizes.map(function (r) { return r.slice(); });
+        rows[ci] = ones(n);
+        setLayout(colSizes, rows);
+      }
+      // Resize one and give or take the difference from its neighbour.
+      function resize(sizes, i, v) {
+        var s2 = sizes.slice(), j = i < s2.length - 1 ? i + 1 : i - 1;
+        if (j < 0) return s2;
+        var tot = s2[i] + s2[j];
+        v = clamp(+v || 0, 5, tot - 5);
+        s2[i] = v; s2[j] = tot - v;
+        return s2;
+      }
+      function setColSize(i, v) { setLayout(resize(colSizes, i, v), rowSizes); }
+      function setRowSize(ci, ri, v) {
+        var rows = rowSizes.map(function (r) { return r.slice(); });
+        rows[ci] = resize(rows[ci], ri, v);
+        setLayout(colSizes, rows);
+      }
+      function dragCol(i, a) { setColSize(i, a - dvT / 2 - colSpans[i][0]); }
+      function dragRow(ci, ri, b) { setRowSize(ci, ri, b - dvT / 2 - rowSpans[ci][ri][0]); }
+      function copyRows() { setLayout(colSizes, colSizes.map(function () { return rowSizes[sel.c].slice(); })); }
+      function evenOut() { setLayout(ones(colSizes.length), rowSizes.map(function (r) { return ones(r.length); })); }
+      // The picked compartment's size, as X by Y.
+      var selW = Lay.main === 'x' ? colSizes[sel.c] : rowSizes[sel.c][sel.r];
+      var selL = Lay.main === 'x' ? rowSizes[sel.c][sel.r] : colSizes[sel.c];
+      function setSelW(v) { if (Lay.main === 'x') setColSize(sel.c, v); else setRowSize(sel.c, sel.r, v); }
+      function setSelL(v) { if (Lay.main === 'x') setRowSize(sel.c, sel.r, v); else setColSize(sel.c, v); }
+      var divDepth = P.div ? P.div.top - P.floorT : 0;
+
       // ---- files --------------------------------------------------
       function baseName() {
         return 'box-' + Math.round(P.boxX) + 'x' + Math.round(P.boxY) + 'x' + Math.round(P.boxZ)
-          + (P.wallHoneycomb ? '-' + P.pattern + '-c' + n1(P.cell) + '-n' + n2(P.rib) : '-solid');
+          + (P.wallHoneycomb ? '-' + P.pattern + '-c' + n1(P.cell) + '-n' + n2(P.rib) : '-solid')
+          + (P.div ? '-d' + P.div.count + (P.div.removable ? 'r' : '') : '');
       }
       var wantsBox = view !== 'lid' && !!model;
       var wantsLid = view !== 'box' && !!lidModel;
@@ -4315,6 +4949,7 @@
       (function () {
         var name = baseName();
         if (wantsBox) queue.push([model.v, 'Organizer box ' + name, name + '.stl', 'box']);
+        if (wantsBox && model.divFlat) queue.push([model.divFlat, 'Organizer dividers ' + name, name + '-dividers.stl', 'div']);
         if (wantsLid) queue.push([lidModel.v, 'Organizer lid ' + name, name + '-lid.stl', 'lid']);
         wantsCards.forEach(function (pl) {
           queue.push([pl.part.v, 'Organizer label ' + pl.part.text, name + '-label-' + WALL_TAG[pl.wall] + '.stl', 'label', pl.wall]);
@@ -4341,7 +4976,7 @@
         if (o.withLid && o.lidMode === 'hinged' && !P.lidHinged) warnings.push(['warn', t('hingeNoFit')]);
       }
       var litres = model ? model.area * (P.boxZ - P.floorT) / 1e6 : 0;
-      var cm3 = (wantsBox && model ? model.volume : 0) + (wantsLid && lidModel ? lidModel.volume : 0);
+      var cm3 = (wantsBox && model ? model.volume + model.divVolume : 0) + (wantsLid && lidModel ? lidModel.volume : 0);
       cm3 /= 1000;
       var usesComb = P.wallHoneycomb || P.floorHoneycomb || (P.withLid && P.lidHoneycomb);
       var pinLen = P.hinge ? Math.round(P.hinge.half * 2) : 0;
@@ -4444,6 +5079,65 @@
           ),
 
           h(Section, {
+            id: 'dividers', color: 'var(--indigo)', icon: 'grid', title: t('secDividers'), open: open.dividers,
+            onToggle: function () { toggle('dividers'); },
+            value: P.div ? P.div.count + ' · ' + t(P.divRemovable ? 'divRemovable' : 'divFixed') : t('none')
+          },
+            h(Seg, {
+              label: t('secDividers'), value: P.divRemovable ? 'removable' : 'fixed',
+              options: [['fixed', t('divFixed')], ['removable', t('divRemovable')]],
+              onChange: function (v) { set('divMode', v); }
+            }),
+            h(CompartmentPlan, {
+              label: t('secDividers'), boxX: P.boxX, boxY: P.boxY, wall: P.wall, cornerR: P.cornerR,
+              main: Lay.main, t: dvT, ha: Lay.spanA / 2, hb: Lay.spanB / 2,
+              cols: colSpans, rows: rowSpans, sel: sel,
+              onSelect: function (c, r) { setSel({ c: c, r: r }); },
+              onDragCol: dragCol, onDragRow: dragRow
+            }),
+            h('p', { className: 'hint', style: { marginTop: '-4px' } }, t('divDrag')),
+            h('div', { className: 'grid2' },
+              h(Field, { id: 'divCols', label: t('divColsS') },
+                h(Num, { id: 'divCols', value: colSizes.length, min: 1, max: Lay.maxC, step: 1, unit: false, onChange: setColCount })),
+              h(Field, { id: 'divMain', label: t('divMainS') },
+                h(Seg, {
+                  label: t('divMainS'), value: Lay.main,
+                  options: [['x', 'X'], ['y', 'Y']],
+                  onChange: function (v) { set('divMain', v); }
+                }))
+            ),
+            h('div', { className: 'subcard' },
+              h('div', { className: 'sub-head' },
+                h('span', { className: 'tag' }, (sel.c + 1) + '·' + (sel.r + 1)), t('divSel')),
+              h('div', { className: 'grid2' },
+                h(Field, { id: 'divSelW', label: t('divW'), aside: 'X' },
+                  h(Num, { id: 'divSelW', value: n1(selW), min: 5, step: 1, onChange: setSelW })),
+                h(Field, { id: 'divSelL', label: t('divL'), aside: 'Y' },
+                  h(Num, { id: 'divSelL', value: n1(selL), min: 5, step: 1, onChange: setSelL }))
+              ),
+              h(Field, { id: 'divRows', label: t('divRowsS') },
+                h(Num, { id: 'divRows', value: rowSizes[sel.c].length, min: 1, max: Lay.maxR, step: 1, unit: false,
+                         onChange: function (v) { setRowCount(sel.c, v); } })),
+              h('div', { className: 'chips' },
+                h('button', { type: 'button', className: 'chip', onClick: copyRows }, t('divCopy')),
+                h('button', { type: 'button', className: 'chip', onClick: evenOut }, t('divEven')))
+            ),
+            P.div ? h(React.Fragment, null,
+              h('span', { className: 'lbl' }, t('divPatternS')),
+              h(PatternPicker, { t: t, label: t('divPatternS'), value: P.divPattern || 'solid', onChange: function (v) { set('divPattern', v); } }),
+              h('div', { className: 'grid2' },
+                h(Field, { id: 'divT', label: t('divTS') },
+                  h(Num, { id: 'divT', value: o.divT, min: 0.8, max: 5, step: 0.2, onChange: function (v) { set('divT', v); } })),
+                h(Field, { id: 'divH', label: t('divHS') },
+                  h(Num, { id: 'divH', value: o.divH, min: 20, max: 100, step: 5, unit: '%', onChange: function (v) { set('divH', v); } }))
+              ),
+              P.divRemovable ? h(Field, { id: 'divClear', label: t('divClearS') },
+                h(Num, { id: 'divClear', value: o.divClear, min: 0.1, max: 0.8, step: 0.05, onChange: function (v) { set('divClear', v); } })) : null,
+              h('p', { className: 'hint' }, t('divCell', n1(selW), n1(selL), n1(divDepth)) + ' ' + t(P.divRemovable ? 'divRemHint' : 'divFixedHint'))
+            ) : h('p', { className: 'hint' }, t('divHint'))
+          ),
+
+          h(Section, {
             id: 'labels', color: 'var(--purple)', icon: 'tag', title: t('secLabels'), open: open.labels, onToggle: function () { toggle('labels'); },
             value: picked('label')
           },
@@ -4507,7 +5201,8 @@
             onToggle: function () { toggle('colours'); },
             value: h('span', { className: 'sec-dots' },
               h('i', { style: { background: colour } }),
-              P.withLid && o.lidColour ? h('i', { style: { background: lidColour } }) : null)
+              P.withLid && o.lidColour ? h('i', { style: { background: lidColour } }) : null,
+              P.div && P.divRemovable && o.divColour ? h('i', { style: { background: divColour } }) : null)
           },
             h('div', null,
               h('span', { className: 'lbl' }, t('boxColour')),
@@ -4521,6 +5216,15 @@
                 h('span', { className: 'lbl' }, t('lidColourS')),
                 h(ColourRow, { label: t('lidColourS'), customLabel: t('customColour'), value: lidColour, onChange: function (v) { set('lidColour', v); } })) : null
             ) : null,
+            P.div && P.divRemovable ? h(React.Fragment, null,
+              h(Switch, {
+                title: t('divColourS'), desc: t('divColourDesc'), checked: !!o.divColour,
+                onChange: function (v) { set('divColour', v ? (colour === '#f5c518' ? '#2fa84f' : '#f5c518') : null); }
+              }),
+              o.divColour ? h('div', null,
+                h('span', { className: 'lbl' }, t('divColourL')),
+                h(ColourRow, { label: t('divColourL'), customLabel: t('customColour'), value: divColour, onChange: function (v) { set('divColour', v); } })) : null
+            ) : null,
             h('p', { className: 'hint' }, t('colourHint'))
           )
         ),
@@ -4529,7 +5233,7 @@
           queue.length ? h('div', { className: 'files', 'aria-label': t('files') },
             queue.map(function (q) {
               return h('span', { key: q[2], className: 'file', title: q[2] }, h(Icon, { name: 'file' }),
-                q[3] === 'box' ? t('fileBox') : q[3] === 'lid' ? t('fileLid') : t('fileLabel', WALL_AXIS[q[4]]));
+                q[3] === 'box' ? t('fileBox') : q[3] === 'lid' ? t('fileLid') : q[3] === 'div' ? t('fileDividers') : t('fileLabel', WALL_AXIS[q[4]]));
             })
           ) : null,
           h('button', { type: 'button', className: 'btn', disabled: !queue.length, onClick: save },

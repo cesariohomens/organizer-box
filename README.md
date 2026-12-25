@@ -10,7 +10,7 @@ A single-page browser app that generates made-to-measure **honeycomb organizer b
 
 | Piece | File | Notes |
 |---|---|---|
-| Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}.stl` | Squircle corners, solid rims, honeycomb walls |
+| Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}[-d{count}[r]].stl` | Squircle corners, solid rims, honeycomb walls |
 | Lid | `…-lid.stl` | Same stacking interlock as the boxes |
 | Label | `…-label-y+.stl` (etc.) | One file per wall, flat, text up |
 
@@ -102,6 +102,18 @@ Each enabled holder opens a text field. What you type becomes a separate plate:
 - Below ~4 mm body height the app warns that strokes will print thinner than one bead
 
 The plate is exported lying flat with the text facing up, which is how it must be printed. Filament swap at the 2 mm layer if you want two-colour lettering.
+
+### Compartments
+
+- **Free layout, no mirroring required:** the inside is split into columns across X or Y, and each column is split on its own, so compartments can differ in size and number from one column to the next.
+- **Edit on the plan:** drag any divider on the plan view to move it, or tap a compartment and type its exact width and length; the neighbour gives or takes the difference. *Same in every column* copies the picked column's splits to the rest, and *Even sizes* evens everything out.
+- **Fixed or removable:**
+  - *Fixed* dividers stand on the floor and sink into the walls and into each other, so the slicer fuses them with the box.
+  - *Removable* dividers come as a separate `-dividers.stl`, laid flat for printing. The long ones slide between pairs of guide ribs on the walls. The short ones drop into slots cut down from the top of the long ones by a tongue, or slide between ribs where they meet a wall. **Fit clearance** (default 0.25 mm per side) sets how snug they are.
+- **Divider pattern:** any of the wall patterns can be cut through the dividers, kept clear of their ends, slots and joints. *Solid* leaves them plain.
+- **Thickness** 0.8–5 mm (default 1.6) and **height** 20–100 % of what the mouth allows. At 100 % they stop just under the rim's funnel, so a lid or a stacked box still seats.
+- The wall pattern skips the openings behind each divider's end and its guide ribs, and a perforated floor keeps its holes clear of them. Where a divider meets a handle it steps down below the slot, so fingers still reach in.
+- Removable dividers can take a colour of their own in the preview.
 
 ### Lid
 
