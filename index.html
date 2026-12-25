@@ -50,7 +50,7 @@
       --thumb: #fff;
 
       --blue: #007aff; --blue-soft: rgba(0,122,255,.12); --green: #34c759; --orange: #ff9500;
-      --purple: #af52de; --teal: #30b0c7; --red: #ff3b30; --yellow: #ffcc00; --indigo: #5856d6;
+      --purple: #af52de; --pink: #ff2d55; --teal: #30b0c7; --red: #ff3b30; --yellow: #ffcc00; --indigo: #5856d6;
       --ring: 0 0 0 4px rgba(0,122,255,.28);
 
       --glass: rgba(255,255,255,.56);
@@ -81,7 +81,7 @@
         --card: rgba(255,255,255,.055);
         --thumb: rgba(110,110,116,.95);
         --blue: #0a84ff; --blue-soft: rgba(10,132,255,.2); --green: #30d158; --orange: #ff9f0a;
-        --purple: #bf5af2; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
+        --purple: #bf5af2; --pink: #ff375f; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
         --ring: 0 0 0 4px rgba(10,132,255,.4);
         --glass: rgba(36,36,40,.5);
         --glass-strong: rgba(40,40,46,.78);
@@ -103,7 +103,7 @@
         --card: rgba(255,255,255,.055);
         --thumb: rgba(110,110,116,.95);
         --blue: #0a84ff; --blue-soft: rgba(10,132,255,.2); --green: #30d158; --orange: #ff9f0a;
-        --purple: #bf5af2; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
+        --purple: #bf5af2; --pink: #ff375f; --teal: #40c8e0; --red: #ff453a; --indigo: #5e5ce6;
         --ring: 0 0 0 4px rgba(10,132,255,.4);
         --glass: rgba(36,36,40,.5);
         --glass-strong: rgba(40,40,46,.78);
@@ -345,6 +345,21 @@
     .sub-head { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; }
     .tag { font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; background:var(--blue); color:#fff; }
     .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+    .colour-row { display:grid; grid-template-columns:repeat(auto-fill, minmax(30px, 1fr)); gap:8px; }
+    .cdot { position:relative; width:30px; height:30px; border-radius:50%; border:none; padding:0; cursor:pointer;
+      background:var(--dot, var(--fill)); justify-self:center;
+      box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.14);
+      transition:transform .25s var(--ease), box-shadow .25s var(--ease); }
+    .cdot:hover { transform:scale(1.08); }
+    .cdot.on { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--blue), 0 1px 3px rgba(0,0,0,.14); }
+    .cdot:focus-visible { outline:none; box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--blue); }
+    .cdot.pick { display:grid; place-items:center; color:var(--label-2);
+      background:conic-gradient(from 0deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30); }
+    .cdot.pick.on { background:var(--dot); }
+    .cdot.pick svg { width:14px; height:14px; color:#fff; filter:drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+    .cdot.pick input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; border-radius:50%; }
+    .sec-dots { display:inline-flex; gap:3px; vertical-align:middle; }
+    .sec-dots i { width:14px; height:14px; border-radius:50%; box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.25); }
     .swatch { display:flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 5px; border-radius:999px; background:var(--fill);
       cursor:pointer; font-size:12px; font-weight:500; position:relative; transition:background .2s; }
     .swatch:hover { background:var(--fill-2); }
@@ -420,6 +435,15 @@
     .lang-opt.on { background:var(--blue); color:#fff; }
     .flag { width:20px; height:14px; object-fit:cover; border-radius:3px; box-shadow:0 0 0 0.5px rgba(0,0,0,.2); }
 
+    .toast { top:calc(var(--gap) + 66px); left:50%; transform:translateX(-50%); z-index:40;
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;
+      padding:10px 16px; border-radius:22px; font-size:13px; font-weight:500; color:var(--label);
+      max-width:min(560px, calc(100vw - 24px)); pointer-events:auto; animation:toast-in .45s var(--ease); }
+    .toast svg { width:18px; height:18px; color:var(--green); flex-shrink:0; }
+    .toast-url { flex:1 1 100%; min-width:0; font:inherit; font-size:12px; padding:7px 10px; border-radius:12px;
+      border:none; background:var(--fill); color:var(--label-2); outline:none; }
+    .toast-url:focus { box-shadow:var(--ring); }
+    @keyframes toast-in { from { opacity:0; transform:translate(-50%, -10px) scale(.96); } }
     .grabber { display:none; }
 
     /* --- Narrow screens: the panel becomes a bottom sheet ---------- */
@@ -1396,6 +1420,26 @@
         ja: ['パターン', 'ハニカム', 'ダイヤ', 'サークル', 'トライアングル', 'フルート', 'ブリック', 'ソリッド',
              '穴あきの底', '側壁と同じパターン。', '穴あきのフタ', '側壁と同じパターン。軽くなり、中身も見えます。']
       };
+      var CL = {
+        en: ['Colours', 'Box', 'Lid in another colour', 'The lid prints on its own, so it can take a different filament.', 'Lid', 'Other colour…', 'Colours are for the preview: an STL carries none, so pick the filament when you print.'],
+        pt: ['Cores', 'Estrutura', 'Tampa com outra cor', 'A tampa imprime-se à parte, por isso pode usar outro filamento.', 'Tampa', 'Outra cor…', 'As cores servem para a pré-visualização: o STL não guarda cor, escolhe o filamento ao imprimir.'],
+        es: ['Colores', 'Estructura', 'Tapa de otro color', 'La tapa se imprime aparte, así que puede usar otro filamento.', 'Tapa', 'Otro color…', 'Los colores son para la vista previa: un STL no guarda color, elige el filamento al imprimir.'],
+        fr: ['Couleurs', 'Boîte', 'Couvercle d\'une autre couleur', 'Le couvercle s\'imprime à part, il peut donc prendre un autre filament.', 'Couvercle', 'Autre couleur…', 'Les couleurs servent à l\'aperçu : un STL n\'en garde aucune, choisissez le filament à l\'impression.'],
+        de: ['Farben', 'Box', 'Deckel in anderer Farbe', 'Der Deckel wird separat gedruckt und kann ein anderes Filament nutzen.', 'Deckel', 'Andere Farbe…', 'Farben dienen nur der Vorschau: Eine STL speichert keine, das Filament wählst du beim Drucken.'],
+        it: ['Colori', 'Struttura', 'Coperchio di un altro colore', 'Il coperchio si stampa a parte, quindi può usare un altro filamento.', 'Coperchio', 'Altro colore…', 'I colori servono all\'anteprima: un STL non li conserva, scegli il filamento in stampa.'],
+        zh: ['颜色', '盒体', '盖子使用其他颜色', '盖子单独打印，可以换用另一种耗材。', '盖子', '其他颜色…', '颜色仅用于预览：STL 不包含颜色，打印时再选择耗材。'],
+        ja: ['色', '本体', 'フタを別の色に', 'フタは別に印刷するので、違うフィラメントを使えます。', 'フタ', 'ほかの色…', '色はプレビュー用です。STL には色が含まれないので、印刷時にフィラメントを選んでください。']
+      };
+      var SH = {
+        en: ['Share project', 'Link copied: whoever opens it sees this exact project.', 'Copy this link to share the project:', 'Project opened from a shared link.'],
+        pt: ['Partilhar projeto', 'Link copiado: quem o abrir vê exatamente este projeto.', 'Copia este link para partilhar o projeto:', 'Projeto aberto a partir de um link partilhado.'],
+        es: ['Compartir proyecto', 'Enlace copiado: quien lo abra verá exactamente este proyecto.', 'Copia este enlace para compartir el proyecto:', 'Proyecto abierto desde un enlace compartido.'],
+        fr: ['Partager le projet', 'Lien copié : qui l\'ouvre voit exactement ce projet.', 'Copiez ce lien pour partager le projet :', 'Projet ouvert depuis un lien partagé.'],
+        de: ['Projekt teilen', 'Link kopiert: Wer ihn öffnet, sieht genau dieses Projekt.', 'Diesen Link kopieren, um das Projekt zu teilen:', 'Projekt aus einem geteilten Link geöffnet.'],
+        it: ['Condividi progetto', 'Link copiato: chi lo apre vede esattamente questo progetto.', 'Copia questo link per condividere il progetto:', 'Progetto aperto da un link condiviso.'],
+        zh: ['分享项目', '链接已复制：打开它的人会看到完全相同的项目。', '复制此链接以分享项目：', '已从分享链接打开项目。'],
+        ja: ['プロジェクトを共有', 'リンクをコピーしました。開いた人はこのプロジェクトをそのまま見られます。', 'このリンクをコピーして共有してください：', '共有リンクからプロジェクトを開きました。']
+      };
       var HH = {
         en: 'Made-to-measure organizer boxes for 3D printing', pt: 'Caixas organizadoras à medida para impressão 3D',
         es: 'Cajas organizadoras a medida para impresión 3D', fr: 'Boîtes de rangement sur mesure pour l\'impression 3D',
@@ -1426,7 +1470,10 @@
           floorHoneycomb: v[8], floorHoneycombDesc: v[9], lidHoneycomb: v[10], lidHoneycombDesc: v[11],
           plateRotate: R[code][0], plateRotateDesc: R[code][1],
           theme: TH[code][0], theme_auto: TH[code][1], theme_light: TH[code][2], theme_dark: TH[code][3],
-          headerHint: HH[code]
+          headerHint: HH[code],
+          secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
+          lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
+          share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
         });
       });
     })(window.I18N);
@@ -3566,6 +3613,9 @@
       minus: 'M5 12h14',
       download: 'M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17',
       expand: 'M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5',
+      check: 'M5 12.5l4.5 4.5L19 7.5',
+      palette: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3ZM7.5 12.5h.01M9.5 8h.01M14.5 8h.01M17 11.5h.01',
+      share: 'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
       shrink: 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5',
       reset: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
       info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
@@ -3765,6 +3815,26 @@
       );
     }
 
+    // A row of common filament colours, plus a picker for any other.
+    var FILAMENTS = ['#5b6470', '#1d1f24', '#f2f2ef', '#c9ced6', '#d6352b', '#f07c1b',
+                     '#f5c518', '#2fa84f', '#1f6fd1', '#7a4fd6', '#e05a9c', '#8b5a2b'];
+    function ColourRow(p) {
+      var v = (p.value || '').toLowerCase();
+      var custom = FILAMENTS.indexOf(v) < 0;
+      return h('div', { className: 'colour-row', role: 'radiogroup', 'aria-label': p.label },
+        FILAMENTS.map(function (c) {
+          return h('button', {
+            key: c, type: 'button', role: 'radio', 'aria-checked': v === c ? 'true' : 'false',
+            'aria-label': c, title: c, className: 'cdot' + (v === c ? ' on' : ''),
+            style: { '--dot': c }, onClick: function () { p.onChange(c); }
+          });
+        }),
+        h('label', { className: 'cdot pick' + (custom ? ' on' : ''), title: p.customLabel, style: custom ? { '--dot': v } : null },
+          h(Icon, { name: 'plus', w: 2.4 }),
+          h('input', { type: 'color', value: p.value, 'aria-label': p.customLabel, onChange: function (e) { p.onChange(e.target.value); } }))
+      );
+    }
+
     // -------------------------------------------------------------
     // WebGL viewport
     // -------------------------------------------------------------
@@ -3942,8 +4012,60 @@
       [100, 200, 64], [100, 100, 64], [200, 200, 64], [150, 150, 40], [80, 160, 100]
     ];
 
+    // ---- sharing: the whole project rides in the link's #fragment, which
+    // never reaches a server. Only what differs from the defaults is sent,
+    // and everything read back is checked against the defaults' types.
+    function b64url(str) {
+      var bytes = new TextEncoder().encode(str), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function unb64url(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function encodeProject(o, initial) {
+      var d = {};
+      Object.keys(initial).forEach(function (k) { if (o[k] !== initial[k]) d[k] = o[k]; });
+      return b64url(JSON.stringify(d));
+    }
+    function decodeProject(code, initial) {
+      var raw = JSON.parse(unb64url(code)), out = {};
+      if (!raw || typeof raw !== 'object') return null;
+      Object.keys(initial).forEach(function (k) {
+        if (!(k in raw)) return;
+        var v = raw[k], d = initial[k];
+        if (/^(colour|lidColour|cardColour|inkColour)$/.test(k)) {
+          if (v === null && d === null || typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v;
+        } else if (typeof d === 'number') {
+          if (typeof v === 'number' && isFinite(v)) out[k] = v;
+        } else if (typeof d === 'boolean') {
+          if (typeof v === 'boolean') out[k] = v;
+        } else if (typeof d === 'string') {
+          if (typeof v === 'string') out[k] = v.slice(0, 60);
+        }
+      });
+      return out;
+    }
+    function projectFromHash(initial) {
+      var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
+      if (!m) return null;
+      try { return decodeProject(m[1], initial); } catch (e) { return null; }
+    }
+    function shareURL(o, initial) {
+      return location.href.split('#')[0] + '#p=' + encodeProject(o, initial);
+    }
+    function clearHash() {
+      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
+    }
+
     function usePersisted(key, initial) {
       var st = React.useState(function () {
+        var shared = projectFromHash(initial);
+        if (shared) return Object.assign({}, initial, shared);
         try {
           var raw = localStorage.getItem(key);
           if (raw) return Object.assign({}, initial, JSON.parse(raw));
@@ -3970,7 +4092,7 @@
       widthXP: 0, widthXN: 0, widthYP: 0, widthYN: 0,
       withLid: false, lidMode: 'loose', lidT: 4, lidClear: 0.3,
       lidGrip: false, lidHoneycomb: false,
-      colour: '#5b6470', cardColour: null, inkColour: null
+      colour: '#5b6470', lidColour: null, cardColour: null, inkColour: null
     };
 
     function App() {
@@ -3980,7 +4102,40 @@
       function set(k, v) { setO(function (prev) { var p = Object.assign({}, prev); p[k] = v; return p; }); }
       function patch(obj) { setO(function (prev) { return Object.assign({}, prev, obj); }); }
 
-      var stOpen = React.useState({ size: true, walls: true, handles: false, labels: false, lid: true });
+      var stToast = React.useState(null), toast = stToast[0], setToast = stToast[1];
+      var toastTimer = React.useRef(0);
+      function say(msg, extra) {
+        clearTimeout(toastTimer.current);
+        setToast({ msg: msg, extra: extra || null, id: Date.now() });
+        toastTimer.current = setTimeout(function () { setToast(null); }, extra ? 9000 : 3200);
+      }
+      // Opened from a shared link: say so, and take the code out of the
+      // address bar so later changes don't sit under a stale link.
+      React.useEffect(function () {
+        if (projectFromHash(INITIAL)) { clearHash(); say(t('linkOpened')); }
+        function onHash() {
+          var shared = projectFromHash(INITIAL);
+          if (!shared) return;
+          setO(Object.assign({}, INITIAL, shared));
+          clearHash(); say(t('linkOpened'));
+        }
+        window.addEventListener('hashchange', onHash);
+        return function () { window.removeEventListener('hashchange', onHash); };
+      }, []);
+      function share() {
+        var url = shareURL(o, INITIAL);
+        var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (touch && navigator.share) {
+          navigator.share({ title: t('title'), url: url }).catch(function () {});
+          return;
+        }
+        var done = function () { say(t('linkCopied')); };
+        var fail = function () { say(t('linkCopyFail'), url); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fail);
+        else fail();
+      }
+
+      var stOpen = React.useState({ size: true, walls: true, handles: false, labels: false, lid: true, colours: false });
       var open = stOpen[0], setOpen = stOpen[1];
       function toggle(k) { setOpen(function (prev) { var p = Object.assign({}, prev); p[k] = !prev[k]; return p; }); }
       var stMore = React.useState(false); var more = stMore[0], setMore = stMore[1];
@@ -3999,6 +4154,7 @@
       }
 
       var colour = o.colour;
+      var lidColour = o.lidColour || colour;
       var cardColour = o.cardColour || shade(colour, 0.8);
       var inkColour = o.inkColour || contrast(cardColour);
 
@@ -4074,13 +4230,13 @@
         if (showLid) {
           var m;
           if (view === 'both' && P.lidHinged) {
-            m = add(mesh(BE.placeLid(lidModel.v, P, angle), colour));
+            m = add(mesh(BE.placeLid(lidModel.v, P, angle), lidColour));
           } else if (view === 'both') {
             // A loose lid hovers above the mouth, foot and all.
-            m = add(mesh(lidModel.v, colour));
+            m = add(mesh(lidModel.v, lidColour));
             m.position.y = (P.boxZ - lidModel.bottom + 14) * k;
           } else {
-            m = add(mesh(lidModel.v, colour));
+            m = add(mesh(lidModel.v, lidColour));
             m.position.y = -lidModel.bottom * k;
           }
         }
@@ -4093,7 +4249,7 @@
           stage.cam.current.target.y = (box.max.y - box.min.y) * 0.42;
         }
         stage.request();
-      }, [model, lidModel, plates, colour, cardColour, inkColour, view, angle, P]);
+      }, [model, lidModel, plates, colour, lidColour, cardColour, inkColour, view, angle, P]);
 
       // Frame the piece whenever its footprint changes.
       React.useEffect(function () {
@@ -4344,6 +4500,28 @@
               h(Switch, { title: t('lidGrip'), desc: t('lidGripDesc'), checked: o.lidGrip, onChange: function (v) { set('lidGrip', v); } }),
               h(Switch, { title: t('lidHoneycomb'), desc: t('lidHoneycombDesc'), checked: o.lidHoneycomb, onChange: function (v) { set('lidHoneycomb', v); } })
             )
+          ),
+
+          h(Section, {
+            id: 'colours', color: 'var(--pink)', icon: 'palette', title: t('secColours'), open: open.colours,
+            onToggle: function () { toggle('colours'); },
+            value: h('span', { className: 'sec-dots' },
+              h('i', { style: { background: colour } }),
+              P.withLid && o.lidColour ? h('i', { style: { background: lidColour } }) : null)
+          },
+            h('div', null,
+              h('span', { className: 'lbl' }, t('boxColour')),
+              h(ColourRow, { label: t('boxColour'), customLabel: t('customColour'), value: colour, onChange: function (v) { set('colour', v); } })),
+            P.withLid ? h(React.Fragment, null,
+              h(Switch, {
+                title: t('lidOwnColour'), desc: t('lidOwnColourDesc'), checked: !!o.lidColour,
+                onChange: function (v) { set('lidColour', v ? (colour === '#f2f2ef' ? '#1f6fd1' : '#f2f2ef') : null); }
+              }),
+              o.lidColour ? h('div', null,
+                h('span', { className: 'lbl' }, t('lidColourS')),
+                h(ColourRow, { label: t('lidColourS'), customLabel: t('customColour'), value: lidColour, onChange: function (v) { set('lidColour', v); } })) : null
+            ) : null,
+            h('p', { className: 'hint' }, t('colourHint'))
           )
         ),
 
@@ -4390,9 +4568,8 @@
             onChange: setView
           }) : null,
           h('div', { className: 'cluster glass' },
-            h('label', { className: 'iconbtn', title: t('modelColour') },
-              h('span', { className: 'dot', style: { background: colour } }),
-              h('input', { type: 'color', value: colour, 'aria-label': t('modelColour'), onChange: function (e) { set('colour', e.target.value); } })),
+            h('button', { type: 'button', className: 'iconbtn', title: t('share'), 'aria-label': t('share'), onClick: share },
+              h(Icon, { name: 'share' })),
             h('button', { type: 'button', className: 'iconbtn', title: t('resetView'), 'aria-label': t('resetView'), onClick: stage.reset },
               h(Icon, { name: 'reset' })),
             h('button', {
@@ -4410,6 +4587,14 @@
         ),
 
         panel,
+
+        toast ? h('div', { key: toast.id, className: 'float toast glass', role: 'status', 'aria-live': 'polite' },
+          h(Icon, { name: toast.extra ? 'share' : 'check' }),
+          h('span', null, toast.msg),
+          toast.extra ? h('input', {
+            className: 'toast-url', readOnly: true, value: toast.extra, 'aria-label': t('share'),
+            onFocus: function (e) { e.target.select(); }, autoFocus: true
+          }) : null) : null,
 
         warnings.length ? h('div', { className: 'float f-notes' },
           warnings.map(function (w, i) { return h(Note, { key: i, kind: w[0] }, w[1]); })) : null,

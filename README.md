@@ -170,6 +170,8 @@ organizer-box/
 
 - **Liquid-glass layout:** the model fills the window, and the settings, the tools and the read-outs float above it on translucent glass. **Light** and **dark** follow the system, or the sun/moon button holds either one.
 - **Sections:** Size, Walls, Handles, Labels and Lid fold open and closed, each echoing its current value. Handles and labels are picked on a plan view of the box.
+- **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
+- **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server.
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet; tap its grabber to collapse it to just the download button.
 - **Responsiveness:** big boxes with fine patterns rebuild once a slider settles, rather than on every step.
