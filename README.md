@@ -32,7 +32,8 @@ CDN dependencies (loaded when the page opens): React 18, three.js 0.147, earcut,
 
 | Parameter | Default | Range (clamped) |
 |---|---|---|
-| Outer size (X × Y × Z) | 100 × 200 × 64 mm | 24–500 × 24–500 × 10–400 |
+| Outer size (X × Y × Z) | 100 × 200 × 64 mm | 24–1000 × 24–1000 × 10–1000 |
+| Printer bed (X × Y × Z) | 256 × 256 × 256 mm | 100–1000 × 100–1000 × 60–1000 |
 | Wall | 3 mm | 1 … short-side / 5 |
 | Floor | 3 mm | 0.8 … Z / 3 |
 | Bottom rim | 7 mm | 0 … remaining band |
@@ -134,8 +135,22 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
   - The latch is a 1.2 mm springy tab rooted low in the front rim, with a 45° lead-in and a 0.6 mm hook over the lid's top edge.
   - With a hinge, the back wall cannot take a handle, and label holders on the back and front drop below the hinge web and the latch root.
   - In **Both** view, a slider swings the lid from 0° to 110°.
+  - **Padlock hasp** (optional): two tabs beside the latch, one on the box (on two 45° gussets) and one on the lid (standing on the bed with the foot), each with a hole for the shackle. The shackle size is adjustable (3–10 mm); the panel says how much tab the shackle must clear.
 
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
+
+### Large boxes, cut into parts
+
+Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** (presets 180³, 220 × 220 × 250, 256³, 350³, or any size). When the box (with its hinge, latch and padlock tabs) does not fit, the app cuts it into the fewest parts that do, with every joint sliding together vertically:
+
+- **Walls** lock with a dovetail pilaster on the inside face: a tongue on one part drops into a socket on the next, with a 0.2 mm clearance and a 3 mm floor under the socket that the tongue rests on.
+- **Floor and lid** are held across each cut by **bowtie keys**, printed separately (`-keys.stl`), that drop into bowtie slots; a 1.2 mm flange stops them falling through.
+- **Storeys** (boxes taller than the bed) stand on a ring rising from the storey below.
+- Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
+
+Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
+
+Limits: the joints resist pulling apart sideways, but nothing holds a part up against lifting straight out, other than friction (a drop of glue in the sockets makes it permanent). Very large boxes with a fine pattern take seconds to build. Loose divider plates longer than the bed get a warning.
 
 ## Download behaviour
 
@@ -144,6 +159,7 @@ The preview toggle switches between **Box**, **Lid** and **Both**. The download 
 | Box only | Download STL | `box-….stl` |
 | Lid only | Download lid STL | `box-…-lid.stl` |
 | Several pieces | Download ZIP (N STLs) | `box-….zip` containing each STL |
+| Box cut into parts | Download ZIP (N STLs) | `box-…-partNN.stl`, `box-…-lid-partNN.stl`, `box-…-keys.stl` |
 
 File names are always English (`box`, `lid`, `label-y+`, `label-x-`, …).
 

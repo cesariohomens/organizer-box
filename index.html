@@ -163,6 +163,8 @@
     .f-brand .brand-text { min-width:0; }
     .f-brand .brand-text > * { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .f-tools { top:var(--gap); right:var(--gap); }
+    .segs { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    .segs:empty { display:none; }
     .f-notes { top:calc(var(--gap) + 66px); left:calc(var(--pw) + var(--gap) * 2); right:var(--gap);
       justify-content:center; pointer-events:none; flex-direction:column; }
     .f-notes > * { pointer-events:auto; width:min(520px, 100%); }
@@ -470,11 +472,18 @@
        control side by side, so the control rides above them. */
     @media (min-width: 821px) and (max-width: 1279px) {
       .f-aside { bottom:calc(var(--gap) + 66px); }
+      /* Both switches (parts and view) only fit beside the brand when wide. */
+      .f-tools > .segs.two { position:absolute; top:58px; right:0; width:max-content; }
+      .app:has(.segs.two) .f-notes { top:calc(var(--gap) + 112px); }
+    }
+    @media (min-width: 821px) and (max-width: 960px) {
+      .f-tools > .segs.two { flex-direction:column; align-items:flex-end; }
+      .app:has(.segs.two) .f-notes { top:calc(var(--gap) + 158px); }
     }
     /* Narrow desktop windows: the toolbar would run into the brand pill. */
     @media (min-width: 821px) and (max-width: 1099px) {
       .lang-btn .lang-name { display:none; }
-      .f-tools > .seg.glass { position:absolute; top:58px; right:0; }
+      .f-tools > .segs { position:absolute; top:58px; right:0; }
       .f-notes { top:calc(var(--gap) + 112px); }
       .f-stats .stats .st:nth-child(n+4) { display:none; }
     }
@@ -503,7 +512,8 @@
       .app.sheet-min .panel-foot { border-top:none; padding-top:2px; }
       .panel-scroll { padding-top:0; }
       .f-tools { left:auto; }
-      .f-tools > .seg.glass { position:fixed; top:calc(var(--gap) + 56px); left:50%; transform:translateX(-50%); }
+      .f-tools > .segs { position:fixed; top:calc(var(--gap) + 56px); left:var(--gap); right:var(--gap); justify-content:center; }
+      .app:has(.segs.two) .f-notes { top:calc(var(--gap) + 104px); }
       .f-notes { left:var(--gap); top:calc(var(--gap) + 104px); }
       .f-stats { left:var(--gap); right:var(--gap); bottom:calc(var(--sheet) + 16px); justify-content:center;
         transition:bottom .45s var(--ease); }
@@ -539,7 +549,7 @@
       .app.sheet-min .panel-scroll { display:block; }
       .panel-scroll { padding-top:10px; }
       .f-tools { left:calc(var(--pw) + 16px); right:8px; justify-content:flex-end; }
-      .f-tools > .seg.glass { position:absolute; top:46px; right:0; left:auto; transform:none; }
+      .f-tools > .segs { position:absolute; top:46px; right:0; left:0; justify-content:flex-end; }
       .f-notes { left:calc(var(--pw) + 16px); top:96px; }
       .f-stats { display:none; }
       .f-aside { left:calc(var(--pw) + 16px); right:8px; bottom:8px; justify-content:flex-end; }
@@ -638,7 +648,6 @@
       download: 'Descarregar STL',
 
       warnRib: 'Uma nervura de {0} mm é fina para um bico de 0,4 mm. Acima de 1,2 mm imprime com paredes cheias.',
-      warnBed: 'Com {0} × {1} mm a caixa não cabe em muitas mesas de impressão.',
       warnBand: 'A parede perfurada tem só {0} mm: não cabe nem uma fiada completa de favos.',
       errSize: 'Estas medidas não dão uma caixa válida. Reduz a parede ou o raio dos cantos.'
     };
@@ -721,7 +730,6 @@
       download: 'Download STL',
 
       warnRib: 'A {0} mm rib is thin for a 0.4 mm nozzle. Above 1.2 mm it prints as solid walls.',
-      warnBed: 'At {0} × {1} mm the box will not fit many print beds.',
       warnBand: 'The perforated wall is only {0} mm tall: not even one full row of cells fits.',
       errSize: 'These numbers do not make a valid box. Reduce the wall or the corner radius.'
     };
@@ -804,7 +812,6 @@
       download: 'Descargar STL',
 
       warnRib: 'Un nervio de {0} mm es fino para una boquilla de 0,4 mm. Por encima de 1,2 mm imprime con paredes llenas.',
-      warnBed: 'Con {0} × {1} mm la caja no cabe en muchas mesas de impresión.',
       warnBand: 'La pared perforada solo tiene {0} mm: no cabe ni una fila completa de celdas.',
       errSize: 'Estas medidas no dan una caja válida. Reduce la pared o el radio de las esquinas.'
     };
@@ -887,7 +894,6 @@
       download: 'Télécharger STL',
 
       warnRib: 'Une nervure de {0} mm est fine pour une buse de 0,4 mm. Au-dessus de 1,2 mm elle s’imprime en parois pleines.',
-      warnBed: 'À {0} × {1} mm la boîte ne tient pas sur beaucoup de plateaux d’impression.',
       warnBand: 'La paroi perforée n’a que {0} mm : même une rangée complète de cellules n’y tient pas.',
       errSize: 'Ces mesures ne donnent pas une boîte valide. Réduisez la paroi ou le rayon des coins.'
     };
@@ -970,7 +976,6 @@
       download: 'STL herunterladen',
 
       warnRib: 'Ein Steg von {0} mm ist dünn für eine 0,4-mm-Düse. Ab 1,2 mm wird er als volle Wand gedruckt.',
-      warnBed: 'Bei {0} × {1} mm passt die Box auf viele Druckbetten nicht.',
       warnBand: 'Die gelochte Wand ist nur {0} mm hoch: es passt nicht einmal eine volle Zellenreihe.',
       errSize: 'Diese Maße ergeben keine gültige Box. Reduziere die Wand oder den Eckenradius.'
     };
@@ -1053,7 +1058,6 @@
       download: 'Scarica STL',
 
       warnRib: 'Una nervatura di {0} mm è sottile per un ugello da 0,4 mm. Sopra 1,2 mm stampa come pareti piene.',
-      warnBed: 'A {0} × {1} mm la scatola non entra in molti piani di stampa.',
       warnBand: 'La parete forata è alta solo {0} mm: non ci sta nemmeno una fila completa di celle.',
       errSize: 'Queste misure non danno una scatola valida. Riduci la parete o il raggio degli angoli.'
     };
@@ -1136,7 +1140,6 @@
       download: '下载 STL',
 
       warnRib: '{0} mm 的筋对 0.4 mm 喷嘴来说偏薄。超过 1.2 mm 会打成实心壁。',
-      warnBed: '{0} × {1} mm 的盒子放不进很多打印床。',
       warnBand: '穿孔壁只有 {0} mm 高：连一整行单元格都放不下。',
       errSize: '这些尺寸无法生成有效盒子。请减小壁厚或圆角半径。'
     };
@@ -1219,7 +1222,6 @@
       download: 'STL をダウンロード',
 
       warnRib: '{0} mm のリブは 0.4 mm ノズルには細いです。1.2 mm 超えると中実の壁として印刷されます。',
-      warnBed: '{0} × {1} mm では多くのプリントベッドに収まりません。',
       warnBand: '穴あき壁の高さは {0} mm しかなく、セルの完全な1行すら入りません。',
       errSize: 'この寸法では有効な箱になりません。壁厚か角の半径を小さくしてください。'
     };
@@ -1636,6 +1638,96 @@
         zh: ['旋转底板和盖子的图案', '在平板上旋转 90°。'],
         ja: ['底とフタのパターンを回転', '平らな部品で 90° 回転します。']
       };
+      var SPLITS = {
+        en: { bedS: 'Printer bed', bedHint: 'The box is cut into parts that fit this bed.',
+              splitNone: 'Fits your bed in one piece.',
+              splitInfo: 'Too big for your bed: {0} parts ({1}). Walls lock with dovetails that slide down into each other, floor and lid with bowtie keys ({2}), storeys sit on a ring. Assemble from the back right corner, storey by storey.',
+              splitFail: 'This box cannot be cut to fit your bed. Try a larger bed or move grips and labels.',
+              splitTall: 'The top storey is still taller than the bed: lower the box or move the grips and labels down.',
+              divTooLong: 'Some loose dividers are longer than your bed: print them diagonally or make them fixed.',
+              viewNormal: 'Normal', viewExploded: 'Exploded', viewParts: 'Assembly view',
+              parts: 'Parts', fileParts: 'Parts', fileKeys: 'Keys',
+              padlock: 'Padlock hasp', padlockDesc: 'Two tabs beside the latch, one on the box and one on the lid, with a hole for a small padlock.',
+              padD: 'Shackle', padNoFit: 'There is no room for the padlock tabs beside the latch on this wall.',
+              padHint: 'For a shackle up to {0} mm. Choose a padlock whose shackle clears {1} mm of tabs.' },
+        pt: { bedS: 'Mesa da impressora', bedHint: 'A caixa é cortada em peças que cabem nesta mesa.',
+              splitNone: 'Cabe inteira na tua mesa.',
+              splitInfo: 'Grande demais para a tua mesa: {0} peças ({1}). As paredes unem-se com caudas de andorinha que deslizam umas nas outras de cima para baixo, o fundo e a tampa com chavetas em borboleta ({2}), e os andares assentam num anel. Monta a partir do canto de trás à direita, andar a andar.',
+              splitFail: 'Esta caixa não se consegue cortar para a tua mesa. Experimenta uma mesa maior ou muda as pegas e as etiquetas de sítio.',
+              splitTall: 'O andar de cima continua mais alto do que a mesa: baixa a caixa ou desce as pegas e as etiquetas.',
+              divTooLong: 'Há divisórias amovíveis mais compridas do que a tua mesa: imprime-as na diagonal ou torna-as fixas.',
+              viewNormal: 'Normal', viewExploded: 'Explodida', viewParts: 'Vista de montagem',
+              parts: 'Peças', fileParts: 'Peças', fileKeys: 'Chavetas',
+              padlock: 'Argola para cadeado', padlockDesc: 'Duas patilhas ao lado do trinco, uma na caixa e outra na tampa, com um furo para um cadeado pequeno.',
+              padD: 'Haste', padNoFit: 'Não há espaço para as patilhas do cadeado ao lado do trinco nesta parede.',
+              padHint: 'Para uma haste até {0} mm. Escolhe um cadeado cuja haste passe {1} mm de patilhas.' },
+        es: { bedS: 'Cama de la impresora', bedHint: 'La caja se corta en piezas que caben en esta cama.',
+              splitNone: 'Cabe entera en tu cama.',
+              splitInfo: 'Demasiado grande para tu cama: {0} piezas ({1}). Las paredes se unen con colas de milano que se deslizan de arriba abajo, el fondo y la tapa con llaves de mariposa ({2}), y los pisos apoyan en un anillo. Monta desde la esquina trasera derecha, piso a piso.',
+              splitFail: 'Esta caja no se puede cortar para tu cama. Prueba una cama mayor o mueve asas y etiquetas.',
+              splitTall: 'El piso de arriba sigue siendo más alto que la cama: baja la caja o las asas y etiquetas.',
+              divTooLong: 'Hay divisores sueltos más largos que tu cama: imprímelos en diagonal o hazlos fijos.',
+              viewNormal: 'Normal', viewExploded: 'Explosionada', viewParts: 'Vista de montaje',
+              parts: 'Piezas', fileParts: 'Piezas', fileKeys: 'Llaves',
+              padlock: 'Argolla para candado', padlockDesc: 'Dos pestañas junto al cierre, una en la caja y otra en la tapa, con un agujero para un candado pequeño.',
+              padD: 'Arco', padNoFit: 'No hay sitio para las pestañas del candado junto al cierre en esta pared.',
+              padHint: 'Para un arco de hasta {0} mm. Elige un candado cuyo arco pase {1} mm de pestañas.' },
+        fr: { bedS: 'Plateau de l’imprimante', bedHint: 'La boîte est découpée en pièces qui tiennent sur ce plateau.',
+              splitNone: 'Tient d’un seul tenant sur votre plateau.',
+              splitInfo: 'Trop grande pour votre plateau : {0} pièces ({1}). Les parois s’assemblent par queues d’aronde qui coulissent de haut en bas, le fond et le couvercle par clés papillon ({2}), et les étages reposent sur un anneau. Montez depuis le coin arrière droit, étage par étage.',
+              splitFail: 'Impossible de découper cette boîte pour votre plateau. Essayez un plateau plus grand ou déplacez poignées et étiquettes.',
+              splitTall: 'L’étage du haut reste plus haut que le plateau : baissez la boîte ou descendez poignées et étiquettes.',
+              divTooLong: 'Certaines cloisons amovibles sont plus longues que votre plateau : imprimez-les en diagonale ou rendez-les fixes.',
+              viewNormal: 'Normale', viewExploded: 'Éclatée', viewParts: 'Vue de montage',
+              parts: 'Pièces', fileParts: 'Pièces', fileKeys: 'Clés',
+              padlock: 'Moraillon pour cadenas', padlockDesc: 'Deux pattes à côté du loquet, une sur la boîte et une sur le couvercle, percées pour un petit cadenas.',
+              padD: 'Anse', padNoFit: 'Pas de place pour les pattes du cadenas à côté du loquet sur cette paroi.',
+              padHint: 'Pour une anse jusqu’à {0} mm. Choisissez un cadenas dont l’anse franchit {1} mm de pattes.' },
+        de: { bedS: 'Druckbett', bedHint: 'Die Box wird in Teile geschnitten, die auf dieses Bett passen.',
+              splitNone: 'Passt in einem Stück auf dein Bett.',
+              splitInfo: 'Zu groß für dein Bett: {0} Teile ({1}). Die Wände greifen mit Schwalbenschwänzen ineinander, die von oben eingeschoben werden, Boden und Deckel mit Schmetterlingskeilen ({2}), und die Etagen sitzen auf einem Ring. Von der hinteren rechten Ecke aus zusammenbauen, Etage für Etage.',
+              splitFail: 'Diese Box lässt sich nicht für dein Bett zerteilen. Versuche ein größeres Bett oder verschiebe Griffe und Etiketten.',
+              splitTall: 'Die oberste Etage ist immer noch höher als das Bett: Box niedriger machen oder Griffe und Etiketten tiefer setzen.',
+              divTooLong: 'Einige lose Trennwände sind länger als dein Bett: diagonal drucken oder fest einbauen.',
+              viewNormal: 'Normal', viewExploded: 'Explodiert', viewParts: 'Montageansicht',
+              parts: 'Teile', fileParts: 'Teile', fileKeys: 'Keile',
+              padlock: 'Öse für Vorhängeschloss', padlockDesc: 'Zwei Laschen neben dem Verschluss, eine an der Box, eine am Deckel, mit einem Loch für ein kleines Schloss.',
+              padD: 'Bügel', padNoFit: 'Neben dem Verschluss ist an dieser Wand kein Platz für die Schlosslaschen.',
+              padHint: 'Für einen Bügel bis {0} mm. Wähle ein Schloss, dessen Bügel {1} mm Laschen überbrückt.' },
+        it: { bedS: 'Piano di stampa', bedHint: 'La scatola viene tagliata in parti che stanno su questo piano.',
+              splitNone: 'Sta intera sul tuo piano.',
+              splitInfo: 'Troppo grande per il tuo piano: {0} parti ({1}). Le pareti si uniscono con code di rondine che scorrono dall’alto, fondo e coperchio con chiavette a farfalla ({2}), e i piani poggiano su un anello. Monta dall’angolo posteriore destro, piano per piano.',
+              splitFail: 'Questa scatola non si può tagliare per il tuo piano. Prova un piano più grande o sposta maniglie ed etichette.',
+              splitTall: 'Il piano più alto supera ancora il piano di stampa: abbassa la scatola o sposta in basso maniglie ed etichette.',
+              divTooLong: 'Alcuni divisori estraibili sono più lunghi del piano: stampali in diagonale o rendili fissi.',
+              viewNormal: 'Normale', viewExploded: 'Esplosa', viewParts: 'Vista di montaggio',
+              parts: 'Parti', fileParts: 'Parti', fileKeys: 'Chiavette',
+              padlock: 'Occhiello per lucchetto', padlockDesc: 'Due linguette accanto alla chiusura, una sulla scatola e una sul coperchio, con un foro per un piccolo lucchetto.',
+              padD: 'Archetto', padNoFit: 'Su questa parete non c’è spazio per le linguette del lucchetto accanto alla chiusura.',
+              padHint: 'Per un archetto fino a {0} mm. Scegli un lucchetto il cui archetto superi {1} mm di linguette.' },
+        zh: { bedS: '打印床', bedHint: '盒子会被切成能放进这张打印床的零件。',
+              splitNone: '整个盒子可以一次打印。',
+              splitInfo: '超出打印床：{0} 个零件（{1}）。侧壁用从上往下滑入的燕尾榫相连，底板和盖子用蝴蝶键（{2}）连接，各层坐在一圈卡环上。从右后角开始，一层一层组装。',
+              splitFail: '这个盒子无法切分到你的打印床尺寸。请换更大的打印床，或移动把手和标签。',
+              splitTall: '最上一层仍高于打印床：降低盒子高度，或把把手和标签往下移。',
+              divTooLong: '有些活动隔板比打印床还长：请斜着打印，或改为固定隔板。',
+              viewNormal: '正常', viewExploded: '爆炸图', viewParts: '装配视图',
+              parts: '零件', fileParts: '零件', fileKeys: '蝴蝶键',
+              padlock: '挂锁扣', padlockDesc: '锁扣旁的两片耳板，一片在盒身、一片在盖子上，带孔可挂小挂锁。',
+              padD: '锁梁', padNoFit: '这面墙上锁扣旁没有空间放挂锁耳板。',
+              padHint: '适用于不超过 {0} mm 的锁梁。请选择锁梁能穿过 {1} mm 耳板的挂锁。' },
+        ja: { bedS: 'プリントベッド', bedHint: 'このベッドに収まる部品に分割します。',
+              splitNone: '一体でベッドに収まります。',
+              splitInfo: 'ベッドより大きいため {0} 個の部品（{1}）に分割します。壁は上から差し込むアリ継ぎ、底と蓋はちょう形のキー（{2}）でつなぎ、段はリングの上に載ります。右奥の角から一段ずつ組み立てます。',
+              splitFail: 'このボックスはベッドに合わせて分割できません。大きなベッドを選ぶか、持ち手やラベルの位置を変えてください。',
+              splitTall: '最上段がまだベッドより高いです。高さを下げるか、持ち手やラベルを下げてください。',
+              divTooLong: '取り外し式の仕切りにベッドより長いものがあります。斜めに印刷するか固定式にしてください。',
+              viewNormal: '通常', viewExploded: '分解', viewParts: '組立表示',
+              parts: '部品', fileParts: '部品', fileKeys: 'キー',
+              padlock: '南京錠用の掛け金', padlockDesc: '留め具の横に、本体と蓋に1枚ずつ穴あきのタブを付けます。小さな南京錠を掛けられます。',
+              padD: 'ツル', padNoFit: 'この壁には留め具の横に南京錠タブを置く余地がありません。',
+              padHint: '太さ {0} mm までのツル用。{1} mm のタブを通せるツルの南京錠を選んでください。' }
+      };
       Object.keys(T).forEach(function (code) {
         var v = T[code];
         I[code] = Object.assign(I[code] || {}, {
@@ -1648,7 +1740,7 @@
           secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
           share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
-        }, DV[code], PIN[code]);
+        }, DV[code], PIN[code], SPLITS[code]);
       });
     })(window.I18N);
   </script>
@@ -1748,11 +1840,17 @@
           }
           return best;
         }
-        var out = [], stack = [], guard = 0;
+        var out = [], stack = [], guard = 0, seen = new Set();
         for (i = 0; i < tri.length; i += 3) stack.push([tri[i], tri[i + 1], tri[i + 2]]);
         while (stack.length) {
           var T = stack.pop(), split = false, e;
           if (++guard > 400000) { out.push(T[0], T[1], T[2]); continue; }
+          // Near-collinear runs can split a triangle back into itself; the
+          // second time round it is a sliver that its neighbours cover.
+          var tk = T[0] < T[1] ? (T[0] < T[2] ? T : [T[2], T[0], T[1]]) : (T[1] < T[2] ? [T[1], T[2], T[0]] : [T[2], T[0], T[1]]);
+          tk = tk.join(',');
+          if (seen.has(tk)) continue;
+          seen.add(tk);
           // A sliver with no area covers nothing; its neighbours split instead.
           var x0 = flat[2 * T[0]], y0 = flat[2 * T[0] + 1];
           var ar = cross2(flat[2 * T[1]] - x0, flat[2 * T[1] + 1] - y0, flat[2 * T[2]] - x0, flat[2 * T[2] + 1] - y0);
@@ -1770,9 +1868,9 @@
       // ------------------------------------------------------------ params
 
       function compute(o) {
-        var boxX = clamp(num(o.boxX, D.boxX), 24, 500);
-        var boxY = clamp(num(o.boxY, D.boxY), 24, 500);
-        var boxZ = clamp(num(o.boxZ, D.boxZ), 10, 400);
+        var boxX = clamp(num(o.boxX, D.boxX), 24, 1000);
+        var boxY = clamp(num(o.boxY, D.boxY), 24, 1000);
+        var boxZ = clamp(num(o.boxZ, D.boxZ), 10, 1000);
         var short = Math.min(boxX, boxY);
 
         var wall = clamp(num(o.wall, D.wall), 1, short / 5);
@@ -1862,6 +1960,20 @@
         P.divPattern = PATTERNS.indexOf(o.divPattern) >= 0 ? o.divPattern : null;
         P.layout = divLayout(o, P);
         P.div = P.valid ? divSpec(P) : null;
+        // Padlock tabs beside the latch.
+        P.padD = clamp(num(o.padD, 6), 3, 10);
+        P.padlock = !!(P.valid && P.lidHinged && o.padlock);
+        if (P.padlock) { P.pad = padSpec(P); if (!P.pad.ok) { P.padlock = false; P.padNoFit = true; } }
+        // Too big for the bed: cut into parts.
+        var sp = P.valid ? splitPlan(P, o) : null;
+        P.bed = sp ? sp.bed : { x: clamp(num(o.bedX, 256), 100, 1000), y: clamp(num(o.bedY, 256), 100, 1000), z: clamp(num(o.bedZ, 256), 60, 1000) };
+        P.split = sp && sp.xs ? sp : null;
+        P.splitFail = !!(sp && !sp.xs);
+        if (P.split && P.div && (P.split.zs.length || P.withLid)) {
+          P.divTopCap = P.split.zs.length ? P.split.zs[0] - 2 : Infinity;
+          P.div = divSpec(P);
+        }
+        P.floorKeys = P.split ? floorKeys(P) : [];
         return P;
       }
 
@@ -2250,6 +2362,9 @@
         // Clear of the mouth's funnel and of whatever sits in it: the lid's
         // foot, or the base of a box stacked on top.
         var topMax = P.boxZ - Math.max(P.rimChamfer, lidFootInset(P)) - 0.6;
+        // A split lid's keys hang a flange below it; a split storey caps them.
+        if (P.split && P.withLid) topMax -= SPL.flange + 0.6;
+        if (P.divTopCap) topMax = Math.min(topMax, P.divTopCap);
         var zt = P.floorT + (topMax - P.floorT) * P.divH / 100;
         if (zt - P.floorT < 3) return null;
         var embed = Math.min(1, w * 0.4);
@@ -2475,6 +2590,538 @@
           if (x1 > f[0] - m && x0 < f[1] + m && y1 > f[2] - m && y0 < f[3] + m) return true;
         }
         return false;
+      }
+
+      // ------------------------------------------------------------ splitting
+
+      // A box bigger than the printer's bed is cut into parts that print one
+      // by one and lock together without screws or glue. Every joint slides
+      // together vertically, so the parts drop into place one after another:
+      //   - each cut wall carries a dovetail pilaster on its inside face: a
+      //     tongue on one part sliding into a socket on the other, with a
+      //     floor under the socket that the tongue rests on;
+      //   - each cut floor and lid is held by bowtie keys, printed apart,
+      //     that drop into a bowtie slot straddling the cut, with a thin
+      //     flange that keeps them from falling through;
+      //   - each storey stacked on another sits over a ring standing up from
+      //     the one below.
+      var SPL = {
+        W: 8, L: 8, LB: 11, D: 10, nA: 2.5, nB: 7.5, flare: 0.8, stop: 3,   // wall dovetail
+        ringUp: 6, ringDown: 8, ringT: 2,                                    // storey ring
+        keyL: 9, keyW: 6, keyN: 3, flange: 1.2, flangeOut: 2.5,              // bowtie keys
+        clear: 0.2, eps: 0.0137
+      };
+
+      // A bowtie, long axis along x (or y when turned), counter-clockwise.
+      function bowtie(L, W, N, turned) {
+        var p = [[-L, -W], [0, -N], [L, -W], [L, W], [0, N], [-L, W]];
+        return turned ? p.map(function (q) { return [-q[1], q[0]]; }) : p;
+      }
+
+      // Where to cut, or null when the box fits the bed whole. Cuts keep
+      // clear of grips, label holders, the latch, the padlock tabs and the
+      // dividers, and of the corners, where a pilaster has no flat to sit on.
+      function splitPlan(P, o) {
+        var bed = {
+          x: clamp(num(o.bedX, 256), 100, 1000), y: clamp(num(o.bedY, 256), 100, 1000),
+          z: clamp(num(o.bedZ, 256), 60, 1000)
+        };
+        var hx = P.boxX / 2, hy = P.boxY / 2, r = P.cornerR;
+        // What stands off the walls: the hinge at the back, the latch and
+        // the padlock tabs at the front.
+        var backY = (P.lidHinged ? P.hinge.Rk * 2 + 1 : 0) + 1;
+        var frontY = Math.max(P.lidHinged ? P.latch.yo - P.boxY / 2 + 0.5 : 0, P.padlock ? P.pad.out + 0.5 : 0) + 1;
+        var topExtra = P.lidHinged ? P.latch.zt - P.boxZ + 1 : 0;
+
+        function forbidden(axis) {
+          var out = [], sides = P.valid ? labelSides(P) : [], ls = labelSpec(P);
+          var walls = axis === 'x' ? ['yp', 'yn'] : ['xp', 'xn'];
+          var hs = handleSpec(P, (axis === 'x' ? P.boxX : P.boxY) / 2 - r);
+          walls.forEach(function (wk) {
+            if (P['handle' + wk.toUpperCase()] && hs) out.push([-hs.L - 14, hs.L + 14]);
+            var sd = sides.filter(function (q) { return q.k === wk; })[0];
+            if (P['label' + wk.toUpperCase()] && sd && sd.ok && ls.ok) out.push([-sd.outer - 10, sd.outer + 10]);
+          });
+          if (axis === 'x' && P.lidHinged) out.push([-P.latch.w / 2 - 12, P.latch.w / 2 + 12]);
+          if (axis === 'x' && P.padlock) out.push([P.pad.x - P.pad.hw - 12, P.pad.x + P.pad.hw + 12]);
+          if (P.div) P.div.plates.forEach(function (pl) {
+            var constX = (pl.kind === 'col') === (P.div.main === 'x');
+            if (constX === (axis === 'x')) out.push([pl.at - P.div.t / 2 - 16, pl.at + P.div.t / 2 + 16]);
+          });
+          return out;
+        }
+        function seams(len, bedLen, axis, extraLo, extraHi) {
+          var h = len / 2, lim = h - r - SPL.LB - 4, bad = forbidden(axis), n, k, res;
+          function ok(c) {
+            if (Math.abs(c) > lim) return false;
+            for (var q = 0; q < bad.length; q++) if (c > bad[q][0] && c < bad[q][1]) return false;
+            return true;
+          }
+          for (n = 1; n <= 24; n++) {
+            res = [];
+            var fine = true;
+            for (k = 1; k < n; k++) {
+              var ideal = -h + k * len / n, best = null;
+              for (var dlt = 0; dlt <= len / n * 0.45; dlt += 0.5) {
+                if (ok(ideal + dlt)) { best = ideal + dlt; break; }
+                if (ok(ideal - dlt)) { best = ideal - dlt; break; }
+              }
+              if (best === null) { fine = false; break; }
+              res.push(best);
+            }
+            if (!fine) continue;
+            // Each part, with its tongues and whatever hangs off its ends.
+            var edges = [-h - extraLo].concat(res, [h + extraHi]), fits = true;
+            for (k = 0; k + 1 < edges.length; k++) {
+              if (edges[k + 1] - edges[k] + (k + 1 < edges.length - 1 ? SPL.L + 1 : 0) > bedLen - 2) fits = false;
+            }
+            if (fits) return res;
+          }
+          return null;
+        }
+        function plan(bx, by) {
+          var xs = seams(P.boxX, bx, 'x', 1, 1), ys = seams(P.boxY, by, 'y', backY, frontY);
+          return xs && ys ? { xs: xs, ys: ys, n: (xs.length + 1) * (ys.length + 1) } : null;
+        }
+        var A = plan(bed.x, bed.y), B = plan(bed.y, bed.x);
+        var pick = A && (!B || A.n <= B.n) ? A : B;
+        // Storeys: the top one keeps every feature near the mouth.
+        var zs = [], zOk = true;
+        if (P.boxZ + topExtra > bed.z - 1) {
+          var low = Math.max(P.floorT + 15, P.bandBottom + 4);
+          var high = P.rimBottom - 12;
+          var sides2 = labelSides(P), ls2 = labelSpec(P);
+          WALLS_E.forEach(function (wk) {
+            var sd = sides2.filter(function (q) { return q.k === wk; })[0];
+            if (P['label' + wk.toUpperCase()] && sd && sd.ok && ls2.ok) high = Math.min(high, sd.zLedge - ls2.sill - ls2.rise - 12);
+            if (P['handle' + wk.toUpperCase()]) {
+              var hsz = handleSpec(P, ((wk === 'xp' || wk === 'xn') ? P.boxY : P.boxX) / 2 - r);
+              if (hsz) high = Math.min(high, hsz.z - hsz.r - 12);
+            }
+          });
+          if (P.lidHinged) high = Math.min(high, P.hinge.bottom - 12, P.latch.z0 - 12);
+          if (P.padlock) high = Math.min(high, P.pad.zLow - 10);
+          var topH = bed.z - 2 - topExtra;
+          var cTop = Math.max(P.boxZ - topH, low);
+          if (cTop > high) { zOk = false; cTop = high; }
+          zs.unshift(cTop);
+          // Lower storeys carry the ring on top of their own height.
+          while (zs[0] + SPL.ringUp > bed.z - 2) {
+            var c2 = Math.max(zs[0] - (bed.z - 2 - SPL.ringUp), low);
+            if (c2 >= zs[0] - 1) { zOk = false; break; }
+            zs.unshift(c2);
+          }
+        }
+        if (!pick) return { ok: false, bed: bed };
+        if (!pick.xs.length && !pick.ys.length && !zs.length) return null;
+        function e(a) { return a.map(function (c) { return c + SPL.eps; }); }
+        return {
+          ok: zOk, bed: bed, nx: pick.xs.length + 1, ny: pick.ys.length + 1, nz: zs.length + 1,
+          xs: e(pick.xs), ys: e(pick.ys), zs: e(zs), clear: SPL.clear
+        };
+      }
+      var WALLS_E = ['xp', 'xn', 'yp', 'yn'];
+
+      // Bowtie keys across the floor's cuts: spaced along each cut, at least
+      // one per stretch between crossings, clear of the walls' pilasters, of
+      // the crossings themselves and of anything standing on the floor.
+      function floorKeys(P) {
+        var S = P.split;
+        if (!S) return [];
+        var limX = P.boxX / 2 - P.wall - P.floorChamfer, limY = P.boxY / 2 - P.wall - P.floorChamfer;
+        var keys = [], gap = SPL.keyW + SPL.flangeOut + 10, edge = SPL.D + SPL.keyW + SPL.flangeOut + 4;
+        function lay(cuts, other, limA, limB, turned) {
+          cuts.forEach(function (c) {
+            var stops = [-limB + edge].concat(other.reduce(function (a, d) { return a.concat([d - gap, d + gap]); }, []), [limB - edge]);
+            for (var k = 0; k + 1 < stops.length; k += 2) {
+              var a = stops[k], b = stops[k + 1];
+              if (b - a < 0) continue;
+              var n = Math.max(1, Math.round((b - a) / 70) + 1), q;
+              for (q = 0; q < n; q++) {
+                var t = n === 1 ? (a + b) / 2 : a + (b - a) * q / (n - 1);
+                var x = turned ? t : c - SPL.eps, y = turned ? c - SPL.eps : t;
+                var fl = bowtie(SPL.keyL + SPL.flangeOut, SPL.keyW + SPL.flangeOut, SPL.keyN + SPL.flangeOut, turned)
+                  .map(function (p) { return [p[0] + x, p[1] + y]; });
+                if (hitsDivider(P, fl, 0.6)) continue;
+                keys.push({ x: x, y: y, turned: turned });
+              }
+            }
+          });
+        }
+        lay(S.xs, S.ys, limX, limY, false);
+        lay(S.ys, S.xs, limY, limX, true);
+        return keys;
+      }
+      // Whether a floor or lid opening would land on a cut's joint strip.
+      function onSeam(P, poly, m) {
+        var S = P.split;
+        if (!S) return false;
+        var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, i, w = Math.max(SPL.LB, SPL.keyL + SPL.flangeOut) + m;
+        for (i = 0; i < poly.length; i++) {
+          x0 = Math.min(x0, poly[i][0]); x1 = Math.max(x1, poly[i][0]);
+          y0 = Math.min(y0, poly[i][1]); y1 = Math.max(y1, poly[i][1]);
+        }
+        for (i = 0; i < S.xs.length; i++) if (x1 > S.xs[i] - w && x0 < S.xs[i] + w) return true;
+        for (i = 0; i < S.ys.length; i++) if (y1 > S.ys[i] - w && y0 < S.ys[i] + w) return true;
+        return false;
+      }
+
+      // Split a closed soup along the plane axis = c into the part below and
+      // the part above, each closed again with a cap across the cut.
+      function cutSoup(v, axis, c) {
+        var neg = soup(), pos = soup(), segs = [], i;
+        var o1 = (axis + 1) % 3, o2 = (axis + 2) % 3;
+        // Triangles that share an edge agree on its ends only to 1e-4 mm, so
+        // the mesh is first rounded to that grid: the same edge then gives the
+        // very same crossing to both of them.
+        var qv = new Float32Array(v.length);
+        for (i = 0; i < v.length; i++) qv[i] = Math.round(v[i] * 1e4) / 1e4;
+        v = qv;
+        function cross(p, q) {
+          var a = p, b = q;
+          if (a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2])))) { var sw = a; a = b; b = sw; }
+          var t = (c - a[axis]) / (b[axis] - a[axis]);
+          var r = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+          r[axis] = c;
+          return [Math.fround(r[0]), Math.fround(r[1]), Math.fround(r[2])];
+        }
+        c = Math.fround(c);
+        for (i = 0; i < v.length; i += 9) {
+          var p = [[v[i], v[i + 1], v[i + 2]], [v[i + 3], v[i + 4], v[i + 5]], [v[i + 6], v[i + 7], v[i + 8]]];
+          var sd = [p[0][axis] < c ? -1 : 1, p[1][axis] < c ? -1 : 1, p[2][axis] < c ? -1 : 1];
+          if (sd[0] === sd[1] && sd[1] === sd[2]) { (sd[0] < 0 ? neg : pos).tri(p[0], p[1], p[2]); continue; }
+          var k = sd[0] === sd[1] ? 2 : (sd[0] === sd[2] ? 1 : 0);
+          var a = p[k], b = p[(k + 1) % 3], d = p[(k + 2) % 3];
+          var I1 = cross(a, b), I2 = cross(a, d);
+          var lone = sd[k] < 0 ? neg : pos, pair = sd[k] < 0 ? pos : neg;
+          lone.tri(a, I1, I2);
+          pair.quad(I1, b, d, I2);
+          if (sd[k] < 0) segs.push([I2, I1]); else segs.push([I1, I2]);
+        }
+        // Chain the cut's edges into loops.
+        // The rounding above makes each edge's crossing the very same point
+        // for both its triangles, so the chain can match them exactly.
+        function key(q) { return q[0] + ',' + q[1] + ',' + q[2]; }
+        var next = new Map(), used = new Array(segs.length);
+        segs.forEach(function (sg, n) {
+          var kk = key(sg[0]);
+          if (!next.has(kk)) next.set(kk, []);
+          next.get(kk).push(n);
+        });
+        var loops = [];
+        for (i = 0; i < segs.length; i++) {
+          if (used[i]) continue;
+          var loop = [], cur = i, guard = 0;
+          while (cur !== undefined && !used[cur] && guard++ < segs.length + 2) {
+            used[cur] = true;
+            loop.push(segs[cur][0]);
+            var cand = next.get(key(segs[cur][1])) || [], nx2;
+            nx2 = undefined;
+            for (var q = 0; q < cand.length; q++) if (!used[cand[q]]) { nx2 = cand[q]; break; }
+            cur = nx2;
+          }
+          if (loop.length >= 3) loops.push(loop);
+        }
+        // Where the plane grazes thin slivers the loop folds back on itself,
+        // and along fine arcs it runs through points all but in line. Earcut
+        // cannot cap either cleanly, so each such point is cut off the loop
+        // and closed by a flat triangle of its own.
+        function P3(q) { var r = [0, 0, 0]; r[axis] = c; r[o1] = q[0]; r[o2] = q[1]; return r; }
+        loops = loops.map(function (lp) {
+          var changed = true, guard2 = 0;
+          while (changed && lp.length > 3 && guard2++ < 1e5) {
+            changed = false;
+            for (var m = 0; m < lp.length && lp.length > 3; m++) {
+              var A = lp[(m + lp.length - 1) % lp.length], B = lp[m], C = lp[(m + 1) % lp.length];
+              var ux = B[o1] - A[o1], uy = B[o2] - A[o2], wx = C[o1] - B[o1], wy = C[o2] - B[o2];
+              var lu = Math.hypot(ux, uy), lw = Math.hypot(wx, wy);
+              if (key(A) === key(B)) { lp.splice(m, 1); changed = true; m--; continue; }
+              var vx = C[o1] - A[o1], vy = C[o2] - A[o2], lv = Math.hypot(vx, vy);
+              var fold = Math.abs(cross2(ux, uy, wx, wy)) < 1e-6 * Math.max(lu, lw, 1e-9) && ux * wx + uy * wy < 0;
+              var flat2 = ux * wx + uy * wy > 0 && lv > 1e-9 && Math.abs(cross2(vx, vy, ux, uy)) < 2e-5 * lv;
+              if (fold || flat2) {
+                neg.tri(A, B, C);
+                pos.tri(A, C, B);
+                lp.splice(m, 1); changed = true; m--;
+              }
+            }
+          }
+          return lp;
+        });
+        var outers = [], holes = [];
+        loops.forEach(function (lp) {
+          var pts = lp.map(function (q) { return [q[o1], q[o2]]; }), ar = 0, n = pts.length, m;
+          for (m = 0; m < n; m++) ar += pts[m][0] * pts[(m + 1) % n][1] - pts[(m + 1) % n][0] * pts[m][1];
+          if (Math.abs(ar) < 1e-9) return;
+          (ar > 0 ? outers : holes).push({ pts: pts, area: ar / 2, holes: [] });
+        });
+        function inside(pt, poly) {
+          var hit = false, a2, b2;
+          for (a2 = 0, b2 = poly.length - 1; a2 < poly.length; b2 = a2++) {
+            var xi = poly[a2][0], yi = poly[a2][1], xj = poly[b2][0], yj = poly[b2][1];
+            if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) hit = !hit;
+          }
+          return hit;
+        }
+        holes.forEach(function (hl) {
+          var best = null;
+          outers.forEach(function (ot) {
+            if (inside(hl.pts[0], ot.pts) && (!best || ot.area < best.area)) best = ot;
+          });
+          if (best) best.holes.push(hl.pts);
+        });
+        outers.forEach(function (ot) {
+          var flat = [], idx = [], m;
+          ot.pts.forEach(function (q) { flat.push(q[0], q[1]); });
+          ot.holes.forEach(function (hp) { idx.push(flat.length / 2); hp.forEach(function (q) { flat.push(q[0], q[1]); }); });
+          var tri = typeof earcut === 'function' ? earcutAll(flat, idx) : [];
+          for (m = 0; m < tri.length; m += 3) {
+            var A2 = [flat[tri[m] * 2], flat[tri[m] * 2 + 1]], B2 = [flat[tri[m + 1] * 2], flat[tri[m + 1] * 2 + 1]],
+                C2 = [flat[tri[m + 2] * 2], flat[tri[m + 2] * 2 + 1]];
+            if (cross2(B2[0] - A2[0], B2[1] - A2[1], C2[0] - A2[0], C2[1] - A2[1]) < 0) { var tt = B2; B2 = C2; C2 = tt; }
+            neg.tri(P3(A2), P3(B2), P3(C2));
+            pos.tri(P3(A2), P3(C2), P3(B2));
+          }
+        });
+        return [neg.done(), pos.done()];
+      }
+
+      // A vertical prism of an outline (s, n) with optional openings, from z0
+      // to z1, mapped into place by fn.
+      function prismZ(s, outer, holes, z0, z1, fn, flip) {
+        var m = mapped(s, function (p) { return fn(p[0], p[1], p[2]); }, flip), i, k, a, b;
+        function side(lp, out) {
+          for (i = 0; i < lp.length; i++) {
+            a = lp[i]; b = lp[(i + 1) % lp.length];
+            if (out) m.quad([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]);
+            else m.quad([a[0], a[1], z1], [b[0], b[1], z1], [b[0], b[1], z0], [a[0], a[1], z0]);
+          }
+        }
+        side(outer, true);
+        holes.forEach(function (hl) { side(hl, false); });
+        var flat = [], idx = [];
+        outer.forEach(function (q) { flat.push(q[0], q[1]); });
+        holes.forEach(function (hl) { idx.push(flat.length / 2); hl.forEach(function (q) { flat.push(q[0], q[1]); }); });
+        var tri = earcutAll(flat, idx);
+        for (k = 0; k < tri.length; k += 3) {
+          var A = [flat[tri[k] * 2], flat[tri[k] * 2 + 1]], B = [flat[tri[k + 1] * 2], flat[tri[k + 1] * 2 + 1]],
+              C = [flat[tri[k + 2] * 2], flat[tri[k + 2] * 2 + 1]];
+          if (cross2(B[0] - A[0], B[1] - A[1], C[0] - A[0], C[1] - A[1]) < 0) { var tt = B; B = C; C = tt; }
+          m.tri([A[0], A[1], z1], [B[0], B[1], z1], [C[0], C[1], z1]);
+          m.tri([A[0], A[1], z0], [C[0], C[1], z0], [B[0], B[1], z0]);
+        }
+      }
+      function circle(cx, cy, r, n) {
+        var out = [], i;
+        for (i = 0; i < n; i++) out.push([cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)]);
+        return out;
+      }
+
+      // The parts, their joints and their keys.
+      function splitModel(P, model, lidModel) {
+        var S = P.split, cl = S.clear, w = P.wall, e = Math.min(1, w * 0.4);
+        var hxI = P.boxX / 2 - w, hyI = P.boxY / 2 - w;
+        var nx = S.nx, ny = S.ny, nz = S.nz;
+        function cutAll(v, axes) {
+          var pieces = [{ v: v, i: 0, j: 0, k: 0 }];
+          axes.forEach(function (ax) {
+            var list = ax === 0 ? S.xs : ax === 1 ? S.ys : S.zs, field = ax === 0 ? 'i' : ax === 1 ? 'j' : 'k', out = [];
+            pieces.forEach(function (pc) {
+              var rest = pc.v;
+              for (var q = 0; q <= list.length; q++) {
+                var lo;
+                if (q < list.length) { var two = cutSoup(rest, ax, list[q]); lo = two[0]; rest = two[1]; }
+                else lo = rest;
+                if (lo.length) {
+                  var np = { v: lo, i: pc.i, j: pc.j, k: pc.k };
+                  np[field] = q;
+                  out.push(np);
+                }
+              }
+            });
+            pieces = out;
+          });
+          return pieces;
+        }
+        function id(i, j, k) { return i + ',' + j + ',' + k; }
+        var extra = {};
+        function into(i, j, k) { var kk = id(i, j, k); return extra[kk] || (extra[kk] = soup()); }
+
+        function tierRange(k) {
+          var zb = k === 0 ? P.floorT - Math.min(0.4, P.floorT / 2) : S.zs[k - 1] + SPL.ringUp + cl;
+          var zt = k === nz - 1 ? P.boxZ - P.rimChamfer - 1.5 : S.zs[k] - 0.3;
+          return [zb, zt];
+        }
+        // Dovetail pair on a wall, in that wall's frame: s across the cut
+        // (part A below zero), n inwards from the inner face.
+        var tongue = [[-1, SPL.nA + SPL.flare], [0, SPL.nA + SPL.flare], [SPL.L, SPL.nA], [SPL.L, SPL.nB],
+                      [0, SPL.nB - SPL.flare], [-1, SPL.nB - SPL.flare]];
+        var base = [[-SPL.W, -e], [0, -e], [0, SPL.D], [-SPL.W, SPL.D]];
+        var block = [[0, -e], [SPL.LB, -e], [SPL.LB, SPL.D], [0, SPL.D]];
+        var socket = [[0, -e], [SPL.LB, -e], [SPL.LB, SPL.D], [0, SPL.D],
+                      [0, SPL.nB - SPL.flare + cl], [SPL.L + cl, SPL.nB + cl],
+                      [SPL.L + cl, SPL.nA - cl], [0, SPL.nA + SPL.flare - cl]];
+        function dovetail(fn, flip, A, B, zb, zt) {
+          if (zt - zb < SPL.stop + 4) return;
+          prismZ(into.apply(null, A), base, [], zb, zt, fn, flip);
+          prismZ(into.apply(null, A), tongue, [], zb + SPL.stop + cl, zt, fn, flip);
+          prismZ(into.apply(null, B), block, [], zb, zb + SPL.stop + 0.2, fn, flip);
+          prismZ(into.apply(null, B), socket, [], zb + SPL.stop, zt, fn, flip);
+        }
+        var k;
+        for (k = 0; k < nz; k++) {
+          var zr = tierRange(k);
+          S.xs.forEach(function (c, q) {
+            dovetail(function (s2, n2, z) { return [c + s2, hyI - n2, z]; }, true, [q, ny - 1, k], [q + 1, ny - 1, k], zr[0], zr[1]);
+            dovetail(function (s2, n2, z) { return [c + s2, -hyI + n2, z]; }, false, [q, 0, k], [q + 1, 0, k], zr[0], zr[1]);
+          });
+          S.ys.forEach(function (c, q) {
+            dovetail(function (s2, n2, z) { return [hxI - n2, c + s2, z]; }, false, [nx - 1, q, k], [nx - 1, q + 1, k], zr[0], zr[1]);
+            dovetail(function (s2, n2, z) { return [-hxI + n2, c + s2, z]; }, true, [0, q, k], [0, q + 1, k], zr[0], zr[1]);
+          });
+        }
+        // Rings between storeys, cut with the parts they stand on.
+        var rings = [];
+        if (S.zs.length) {
+          var cav = cavityPolyline(P), cn = normals(cav);
+          S.zs.forEach(function (c, kz) {
+            var rs = soup();
+            function annulus(dOut, dIn, z0, z1) {
+              var ou = offsetLoop(cav, cn, dOut), inn = offsetLoop(cav, cn, dIn);
+              prismZ(rs, ou, [inn], z0, z1, function (x, y, z) { return [x, y, z]; }, false);
+            }
+            // A ledge inside the lower storey's wall, and the ring standing
+            // up from it, a clearance in from the upper storey's wall.
+            annulus(-e, SPL.ringT + cl, c - SPL.ringDown, c);
+            annulus(cl, cl + SPL.ringT, c - 0.5, c + SPL.ringUp);
+            cutAll(rs.done(), [0, 1]).forEach(function (pc) { rings.push({ v: pc.v, i: pc.i, j: pc.j, k: kz }); });
+          });
+        }
+        var box = cutAll(model.v, [0, 1, 2]);
+        var byId = {};
+        box.forEach(function (pc) { byId[id(pc.i, pc.j, pc.k)] = pc; });
+        rings.forEach(function (rg) { appendSoup(into(rg.i, rg.j, rg.k), rg.v); });
+        var parts = [];
+        Object.keys(byId).forEach(function (kk) {
+          var pc = byId[kk], add = extra[kk] ? extra[kk].done() : null;
+          var v = pc.v;
+          if (add && add.length) { var m = new Float32Array(v.length + add.length); m.set(v); m.set(add, v.length); v = m; }
+          parts.push({ v: dropSlivers(v), i: pc.i, j: pc.j, k: pc.k });
+        });
+        // Order of assembly: storey by storey, and in each one from the far
+        // corner (+X, +Y) back, so every part drops into ones already there.
+        parts.sort(function (a, b) { return a.k - b.k || (b.i + b.j) - (a.i + a.j) || b.i - a.i; });
+        parts.forEach(function (pt, n) { pt.order = n + 1; pt.volume = volumeOf(pt.v); });
+
+        var lid = lidModel ? cutAll(lidModel.v, [0, 1]).map(function (pc) {
+          var lv = dropSlivers(pc.v);
+          return { v: lv, i: pc.i, j: pc.j, volume: volumeOf(lv) };
+        }) : [];
+
+        // Keys: in place for the preview (box keys in box space, lid keys in
+        // the lid's own), and flat on the bed for printing.
+        var fk = [], lk = [], kf = soup(), kc = 0, keyN = 0;
+        function key(s2, x, y, turned, zA, zB, flangeUp) {
+          var core = bowtie(SPL.keyL - cl, SPL.keyW - cl, SPL.keyN - cl, turned);
+          var fl = bowtie(SPL.keyL + SPL.flangeOut, SPL.keyW + SPL.flangeOut, SPL.keyN + SPL.flangeOut, turned);
+          var fn = function (a, b, z) { return [x + a, y + b, z]; };
+          prismZ(s2, core, [], zA, zB, fn, false);
+          if (flangeUp) prismZ(s2, fl, [], zB - 0.01, zB + SPL.flange, fn, false);
+          else prismZ(s2, fl, [], zA - SPL.flange, zA + 0.01, fn, false);
+        }
+        function flatKey(H) {
+          var col = keyN % 8, row = Math.floor(keyN / 8);
+          keyN++;
+          var x = col * (2 * (SPL.keyL + SPL.flangeOut) + 5), y = row * (2 * (SPL.keyW + SPL.flangeOut) + 5);
+          key(kf, x, y, false, SPL.flange, SPL.flange + H, false);
+        }
+        (P.floorKeys || []).forEach(function (kk) {
+          var s1 = soup();
+          key(s1, kk.x, kk.y, kk.turned, 0, P.floorT, true);
+          fk.push({ v: s1.done(), x: kk.x, y: kk.y });
+          flatKey(P.floorT); kc++;
+        });
+        (lidModel && lidModel.keys || []).forEach(function (kk) {
+          var s1 = soup();
+          key(s1, kk.x, kk.y, kk.turned, lidModel.bottom, lidModel.floor, false);
+          lk.push({ v: s1.done(), x: kk.x, y: kk.y });
+          flatKey(lidModel.floor - lidModel.bottom); kc++;
+        });
+        var keysFlat = kf.done();
+        return {
+          parts: parts, lid: lid, keyCount: kc,
+          floorKeys: fk, lidKeys: lk, keysFlat: keysFlat, keysVolume: volumeOf(keysFlat)
+        };
+      }
+      // Drop the triangles a cut leaves with two corners in one place.
+      function dropSlivers(v) {
+        var out = new Float32Array(v.length), n = 0, i, j;
+        function same(a, b) {
+          return v[a] === v[b] && v[a + 1] === v[b + 1] && v[a + 2] === v[b + 2];
+        }
+        for (i = 0; i < v.length; i += 9) {
+          if (same(i, i + 3) || same(i + 3, i + 6) || same(i, i + 6)) continue;
+          for (j = 0; j < 9; j++) out[n++] = v[i + j];
+        }
+        return out.slice(0, n);
+      }
+      // A part moved to sit on the bed, centred, for its own STL.
+      function onBed(v) {
+        var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], i, a;
+        for (i = 0; i < v.length; i += 3) for (a = 0; a < 3; a++) {
+          if (v[i + a] < lo[a]) lo[a] = v[i + a];
+          if (v[i + a] > hi[a]) hi[a] = v[i + a];
+        }
+        var d = [-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]], out = new Float32Array(v.length);
+        for (i = 0; i < v.length; i += 3) for (a = 0; a < 3; a++) out[i + a] = v[i + a] + d[a];
+        return out;
+      }
+      function appendSoup(s, v) {
+        for (var i = 0; i < v.length; i += 9) s.tri([v[i], v[i + 1], v[i + 2]], [v[i + 3], v[i + 4], v[i + 5]], [v[i + 6], v[i + 7], v[i + 8]]);
+        return true;
+      }
+
+      // ------------------------------------------------------------ padlock
+
+      // A hasp beside the latch: a tab on the box and one on the lid that
+      // sit one over the other when it is shut, each with a hole a padlock's
+      // shackle passes down through. The box's tab stands on two 45 degree
+      // gussets, clear of the shackle, so it prints upright without support.
+      function padSpec(P) {
+        var d = P.padD, r = (d + 0.8) / 2, hw = r + 3.5, out = 2 * r + 7;
+        var x = P.latch.w / 2 + hw + 6;
+        if (P.handleYP) {
+          var hs = handleSpec(P, P.boxX / 2 - P.cornerR);
+          if (hs) x = Math.max(x, hs.L + hw + 6);
+        }
+        var ok = x + hw < P.boxX / 2 - P.cornerR - 1;
+        var foot = lidFootInset(P);
+        var top = P.boxZ - foot - 0.6, th = 4;
+        return { x: x, r: r, hw: hw, out: out, ok: ok, top: top, th: th, zLow: top - th - out, lidTh: 4, foot: foot };
+      }
+      function padBox(s, P) {
+        var D = P.pad, y0 = P.boxY / 2 - 1, y1 = P.boxY / 2 + D.out, yc = P.boxY / 2 + D.out / 2 + 0.5;
+        var tab = [[D.x - D.hw, y0], [D.x + D.hw, y0], [D.x + D.hw, y1], [D.x - D.hw, y1]];
+        var hole = circle(D.x, yc, D.r, 28);
+        prismZ(s, tab, [hole], D.top - D.th, D.top, function (x, y, z) { return [x, y, z]; }, false);
+        // Gussets: a right triangle in (y, z) either side of the hole.
+        var g = [[y0, D.top - D.th - D.out + 1], [y1, D.top - D.th + 0.01], [y0, D.top - D.th + 0.01]];
+        [[D.x - D.hw, D.x - D.hw + 2.4], [D.x + D.hw - 2.4, D.x + D.hw]].forEach(function (xr) {
+          prismX(s, g, null, xr[0], xr[1], 0, 0);
+        });
+      }
+      // The lid's tab stands on the bed with the lid's foot, so it prints
+      // without support. Below the lid it keeps clear of the box's wall,
+      // and a strip at the lid's level ties it back into the lid.
+      function padLid(s, P, zBot, top) {
+        var D = P.pad, yw = P.boxY / 2 + 0.4, y1 = P.boxY / 2 + D.out, yc = P.boxY / 2 + D.out / 2 + 0.5;
+        var id = function (x, y, z) { return [x, y, z]; };
+        var tab = [[D.x - D.hw, yw], [D.x + D.hw, yw], [D.x + D.hw, y1], [D.x - D.hw, y1]];
+        prismZ(s, tab, [circle(D.x, yc, D.r, 28)], zBot, zBot + D.lidTh, id, false);
+        var tie = [[D.x - D.hw, P.boxY / 2 - 1.5], [D.x + D.hw, P.boxY / 2 - 1.5], [D.x + D.hw, yw + 0.6], [D.x - D.hw, yw + 0.6]];
+        prismZ(s, tie, [], 0, Math.min(top, zBot + D.lidTh), id, false);
+        var web = [[D.x - D.hw, yw], [D.x + D.hw, yw], [D.x + D.hw, yc - D.r - 1], [D.x - D.hw, yc - D.r - 1]];
+        prismZ(s, web, [], zBot + D.lidTh - 0.01, top, id, false);
       }
 
       function gripFloor(P) {
@@ -3343,6 +3990,22 @@
           return false;
         }
 
+        // Nor across a cut, where the joints sit, nor behind the padlock tab.
+        function blockedBySeam(wall, off, z) {
+          var S = P.split, q;
+          if (P.padlock && wall === 'yp' && Math.abs(off + P.pad.x) < pat.halfS + P.pad.hw + P.rib &&
+              z + pat.halfZ > P.pad.zLow - P.rib) return true;
+          if (!S) return false;
+          var reach = pat.halfS + Math.max(SPL.W, SPL.LB) + P.rib + 1;
+          var list = wall === 'yp' ? S.xs.map(function (c) { return -c; }) : wall === 'yn' ? S.xs
+                   : wall === 'xp' ? S.ys : S.ys.map(function (c) { return -c; });
+          for (q = 0; q < list.length; q++) if (Math.abs(off - list[q]) < reach) return true;
+          for (q = 0; q < S.zs.length; q++) {
+            if (z + pat.halfZ > S.zs[q] - SPL.ringDown - P.rib - 1 && z - pat.halfZ < S.zs[q] + SPL.ringUp + P.rib + 1) return true;
+          }
+          return false;
+        }
+
         var wantHandle = {
           xp: P.handleXP, xn: P.handleXN, yp: P.handleYP, yn: P.handleYN
         };
@@ -3361,6 +4024,7 @@
               if (pat.stagger && (((j - m) % 2) + 2) % 2 !== 0) continue;
               if (blockedByLid(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
               if (blockedByDivider(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
+              if (blockedBySeam(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
               holes.push({ kind: 'cell', s: mid + j * pat.colPitch, z: rows[k].z,
                            hs: pat.halfS, hz: pat.halfZ, prof: pat.prof(rows[k].z, j, m) });
             }
@@ -3617,8 +4281,8 @@
           var fp = patternSpec(P, 'xy', P.platePattern);
           if (!fp) return [];
           var margin = P.rib * 0.55 + 0.6;
-          return plateCells(fp, lim.x - margin, lim.y - margin, P.div ? function (poly) {
-            return !hitsDivider(P, poly, margin);
+          return plateCells(fp, lim.x - margin, lim.y - margin, P.div || P.split ? function (poly) {
+            return !hitsDivider(P, poly, margin) && !onSeam(P, poly, margin);
           } : null, P.plateRotate);
         }
         // Same vertex count as the outer outline, walked around a rectangle so
@@ -3681,11 +4345,16 @@
         if (lo - P.floorTop > 1e-7) band(inner, lo, inner, P.floorTop);
 
         var floorHoleCount = 0;
-        if (P.floorHoneycomb) {
+        // Bowtie slots for the keys across the floor's cuts.
+        var keyHoles = (P.floorKeys || []).map(function (kk) {
+          return bowtie(SPL.keyL, SPL.keyW, SPL.keyN, kk.turned).map(function (q) { return [q[0] + kk.x, q[1] + kk.y]; });
+        });
+        if (P.floorHoneycomb || keyHoles.length) {
           var lim = floorPlateLimits();
           var plate = rectLoop(lim.x, lim.y);
-          var fHoles = floorHolesXY(lim);
+          var fHoles = P.floorHoneycomb ? floorHolesXY(lim) : [];
           floorHoleCount = fHoles.length;
+          fHoles = fHoles.concat(keyHoles);
           // Chamfer down onto the rectangular plate, solid outer ring underneath,
           // honeycomb punched through the plate.
           band(inner, P.floorTop, plate, P.floorT);
@@ -3709,6 +4378,7 @@
 
         var labels = labelHolders(s, P);
         if (P.lidHinged) { hingeBox(s, P); latchBox(s, P); }
+        if (P.padlock) padBox(s, P);
         dividers(s, P);
 
         var v = s.done();
@@ -4014,9 +4684,36 @@
               var bb = bbox(poly);
               if (gripBox && bb[2] > gripBox[0] - pad && bb[0] < gripBox[2] + pad &&
                   bb[3] > gripBox[1] - pad && bb[1] < gripBox[3] + pad) return false;
+              if (onSeam(P, poly, pad)) return false;
               return fits(poly, pad * 0.55 + 0.6);
             }, P.plateRotate).forEach(function (poly) { holes.push(poly); });
           }
+        }
+
+        // Bowtie slots for the keys across the lid's cuts, clear of the
+        // walls' pilasters below, the grip and each other's crossings.
+        var lidKeys = [];
+        if (roomy && P.split) {
+          var Sp = P.split, gapK = SPL.keyW + SPL.flangeOut + 10;
+          var layK = function (cuts, other, lo, hi, turned) {
+            cuts.forEach(function (c) {
+              var n = Math.max(2, Math.round((hi - lo) / 70) + 1), q;
+              for (q = 0; q < n; q++) {
+                var tq = lo + (hi - lo) * (q + 0.5) / n;
+                if (other.some(function (d) { return Math.abs(tq - d) < gapK; })) continue;
+                var x = turned ? tq : c - SPL.eps, y = turned ? c - SPL.eps : tq;
+                var fl = bowtie(SPL.keyL + SPL.flangeOut, SPL.keyW + SPL.flangeOut, SPL.keyN + SPL.flangeOut, turned)
+                  .map(function (pp) { return [pp[0] + x, pp[1] + y]; });
+                if (!fits(fl, SPL.D + 4)) continue;
+                var bb = bbox(fl);
+                if (gripBox && bb[2] > gripBox[0] - 2 && bb[0] < gripBox[2] + 2 && bb[3] > gripBox[1] - 2 && bb[1] < gripBox[3] + 2) continue;
+                lidKeys.push({ x: x, y: y, turned: turned });
+                holes.push(bowtie(SPL.keyL, SPL.keyW, SPL.keyN, turned).map(function (pp) { return [pp[0] + x, pp[1] + y]; }));
+              }
+            });
+          };
+          layK(Sp.xs, Sp.ys, span[1], span[3], false);
+          layK(Sp.ys, Sp.xs, span[0], span[2], true);
         }
 
         // --- solid --------------------------------------------------------
@@ -4028,9 +4725,10 @@
         plane(foot, holes, zBot, false);
         for (i = 0; i < holes.length; i++) skin(holes[i], zBot, zFloor, false);
         if (P.lidHinged) hingeLid(s, P, zBot);
+        if (P.padlock) padLid(s, P, zBot, t);
 
         var v = s.done();
-        return { v: v, volume: volumeOf(v), holes: holes.length, top: t, bottom: zBot };
+        return { v: v, volume: volumeOf(v), holes: holes.length - lidKeys.length, top: t, bottom: zBot, floor: zFloor, keys: lidKeys };
       }
 
       // Openings for a little swatch of a pattern, w by h mm around the
@@ -4046,7 +4744,7 @@
         DEFAULTS: D, PATTERNS: PATTERNS, previewCells: previewCells, compute: compute, build: build, buildLid: buildLid,
         labelSpec: labelSpec, labelSides: labelSides,
         labelPlate: labelPlate, placeLabel: placeLabel, placeLid: placeLid,
-        toStl: toStl, toZip: toZip, divSizes: divSizes
+        toStl: toStl, toZip: toZip, divSizes: divSizes, splitModel: splitModel, onBed: onBed
       };
 
     })(typeof window !== 'undefined' ? window : this);
@@ -4656,6 +5354,8 @@
     var PRESETS = [
       [100, 200, 64], [100, 100, 64], [200, 200, 64], [150, 150, 40], [80, 160, 100]
     ];
+    // Common bed sizes, smallest first.
+    var BEDS = [[180, 180, 180], [220, 220, 250], [256, 256, 256], [350, 350, 350]];
 
     // ---- sharing: the whole project rides in the link's #fragment, which
     // never reaches a server. Only what differs from the defaults is sent,
@@ -4745,7 +5445,8 @@
       divX: 1, divY: 1, divT: 1.6, divH: 100,
       divMode: 'fixed', divMain: 'x', divCols: null, divRows: null, divPattern: 'solid', divClear: 0.25,
       divColour: null,
-      colour: '#5b6470', lidColour: null, cardColour: null, inkColour: null
+      colour: '#5b6470', lidColour: null, cardColour: null, inkColour: null,
+      bedX: 256, bedY: 256, bedZ: 256, padlock: false, padD: 6
     };
 
     function App() {
@@ -4869,6 +5570,15 @@
         return m;
       }, [P]);
       var lidModel = React.useMemo(function () { return P.valid && P.withLid ? BE.buildLid(P) : null; }, [P]);
+      // Too big for the bed: the parts, their joints and keys.
+      var parts = React.useMemo(function () {
+        if (!P.split || !model) return null;
+        var t0 = performance.now();
+        var r = BE.splitModel(P, model, lidModel);
+        cost.current += performance.now() - t0;
+        return r;
+      }, [model, lidModel]);
+      var stExp = React.useState(false), exploded = stExp[0] && !!parts, setExploded = stExp[1];
       var label = React.useMemo(function () { return BE.labelSpec(P); }, [P]);
       var sides = React.useMemo(function () { return P.valid ? BE.labelSides(P) : []; }, [P]);
       function sideOf(w) { return sides.filter(function (x) { return x.wall === w; })[0]; }
@@ -4911,7 +5621,34 @@
         var k = 0.01;
         var showBox = view !== 'lid' && model;
         var showLid = view !== 'box' && lidModel;
-        if (showBox) {
+        // Exploded, each part slides away from the middle by its place in
+        // the grid of parts, and each storey rises over the one below.
+        var S = P.split, gap = S ? clamp(Math.max(P.boxX, P.boxY, P.boxZ) * 0.07, 14, 70) : 0;
+        function spread(list, n, val, idx) {
+          var f = idx;
+          if (f === undefined) {
+            f = 0;
+            list.forEach(function (c) { f += Math.abs(val - c) < 0.5 ? 0.5 : val > c ? 1 : 0; });
+          }
+          return exploded ? (f - (n - 1) / 2) * gap : 0;
+        }
+        function nudge(m, dx, dy, dz) { m.position.x += dx * k; m.position.y += dz * k; m.position.z -= dy * k; return m; }
+        if (showBox && parts) {
+          parts.parts.forEach(function (pt) {
+            var alt = (pt.i + pt.j + pt.k) % 2 ? shade(colour, 0.9) : colour;
+            nudge(add(mesh(pt.v, alt)), spread(S.xs, S.nx, 0, pt.i), spread(S.ys, S.ny, 0, pt.j), exploded ? pt.k * gap * 0.9 : 0);
+          });
+          parts.floorKeys.forEach(function (kk) {
+            nudge(add(mesh(kk.v, shade(colour, 0.75))), spread(S.xs, S.nx, kk.x), spread(S.ys, S.ny, kk.y), exploded ? gap * 0.6 : 0);
+          });
+          if (model.divPlaced) add(mesh(model.divPlaced, divColour));
+          plates.forEach(function (pl) {
+            var v = BE.placeLabel(pl.part.v, P, pl.wall), n = pl.part.base;
+            [[v.subarray(0, n), cardColour], [v.subarray(n), inkColour]].forEach(function (part) {
+              if (part[0].length) add(mesh(part[0], part[1]));
+            });
+          });
+        } else if (showBox) {
           add(mesh(model.v, colour));
           if (model.divPlaced) add(mesh(model.divPlaced, divColour));
           plates.forEach(function (pl) {
@@ -4921,7 +5658,19 @@
             });
           });
         }
-        if (showLid) {
+        if (showLid && parts && parts.lid.length) {
+          var lift = view === 'both' ? (P.lidHinged ? 0 : P.boxZ - lidModel.bottom + 14) : -lidModel.bottom;
+          var up = exploded ? (view === 'both' ? S.nz * gap * 0.9 + gap : 0) : 0;
+          var place = function (v) { return view === 'both' && P.lidHinged ? BE.placeLid(v, P, angle) : v; };
+          parts.lid.forEach(function (lp) {
+            var alt = (lp.i + lp.j) % 2 ? shade(lidColour, 0.9) : lidColour;
+            nudge(add(mesh(place(lp.v), alt)), spread(S.xs, S.nx, 0, lp.i), spread(S.ys, S.ny, 0, lp.j), lift + up);
+          });
+          parts.lidKeys.forEach(function (kk) {
+            nudge(add(mesh(place(kk.v), shade(lidColour, 0.75))), spread(S.xs, S.nx, kk.x), spread(S.ys, S.ny, kk.y),
+              lift + up + (exploded ? -gap * 0.6 : 0));
+          });
+        } else if (showLid) {
           var m;
           if (view === 'both' && P.lidHinged) {
             m = add(mesh(BE.placeLid(lidModel.v, P, angle), lidColour));
@@ -4943,13 +5692,13 @@
           stage.cam.current.target.y = (box.max.y - box.min.y) * 0.42;
         }
         stage.request();
-      }, [model, lidModel, plates, colour, lidColour, divColour, cardColour, inkColour, view, angle, P]);
+      }, [model, lidModel, parts, exploded, plates, colour, lidColour, divColour, cardColour, inkColour, view, angle, P]);
 
       // Frame the piece whenever its footprint changes.
       React.useEffect(function () {
         var c = stage.cam.current;
         var tall = P.boxZ + (P.withLid && view === 'both' ? (P.lidHinged ? P.boxY : P.lidT + 20) : 0);
-        var span = Math.max(P.boxX, P.boxY, tall) * 0.01;
+        var span = Math.max(P.boxX, P.boxY, tall) * 0.01 * (exploded ? 1.35 : 1);
         // A tall, narrow free area (a phone, or a squeezed window) needs the
         // camera further back for the model's width to fit.
         var el = document.querySelector('.panel'), W = window.innerWidth, H = window.innerHeight;
@@ -4965,7 +5714,7 @@
         c.distance = c.home;
         c.max = Math.max(14, span * 8 * fit);
         stage.request();
-      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidHinged, view, maxed, sheet, winTick]);
+      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidHinged, view, maxed, sheet, winTick, exploded]);
 
       React.useEffect(function () { if (!P.withLid && view !== 'box') setView('box'); }, [P.withLid]);
       // The panel floats over the scene: aim the camera at the space beside
@@ -5064,9 +5813,22 @@
       var queue = [];
       (function () {
         var name = baseName();
-        if (wantsBox) queue.push([model.v, 'Organizer box ' + name, name + '.stl', 'box']);
+        function two(n) { return n < 10 ? '0' + n : String(n); }
+        if (wantsBox && parts) {
+          // Numbered in the order they go together.
+          parts.parts.forEach(function (pt) {
+            queue.push([pt.v, 'Organizer box part ' + pt.order, name + '-part' + two(pt.order) + '.stl', 'part', null, true]);
+          });
+        } else if (wantsBox) queue.push([model.v, 'Organizer box ' + name, name + '.stl', 'box']);
         if (wantsBox && model.divFlat) queue.push([model.divFlat, 'Organizer dividers ' + name, name + '-dividers.stl', 'div']);
-        if (wantsLid) queue.push([lidModel.v, 'Organizer lid ' + name, name + '-lid.stl', 'lid']);
+        if (wantsLid && parts && parts.lid.length) {
+          parts.lid.forEach(function (lp, n) {
+            queue.push([lp.v, 'Organizer lid part ' + (n + 1), name + '-lid-part' + two(n + 1) + '.stl', 'lidpart', null, true]);
+          });
+        } else if (wantsLid) queue.push([lidModel.v, 'Organizer lid ' + name, name + '-lid.stl', 'lid']);
+        if (parts && parts.keyCount && (wantsBox && parts.floorKeys.length || wantsLid && parts.lidKeys.length)) {
+          queue.push([parts.keysFlat, 'Organizer keys ' + name, name + '-keys.stl', 'keys']);
+        }
         wantsCards.forEach(function (pl) {
           queue.push([pl.part.v, 'Organizer label ' + pl.part.text, name + '-label-' + WALL_TAG[pl.wall] + '.stl', 'label', pl.wall]);
         });
@@ -5074,11 +5836,11 @@
       function save() {
         if (!queue.length) return;
         if (queue.length === 1) {
-          download(new Blob([BE.toStl(queue[0][0], queue[0][1])], { type: 'model/stl' }), queue[0][2]);
+          download(new Blob([BE.toStl(queue[0][5] ? BE.onBed(queue[0][0]) : queue[0][0], queue[0][1])], { type: 'model/stl' }), queue[0][2]);
           return;
         }
         download(BE.toZip(queue.map(function (job) {
-          return { name: job[2], data: BE.toStl(job[0], job[1]) };
+          return { name: job[2], data: BE.toStl(job[5] ? BE.onBed(job[0]) : job[0], job[1]) };
         })), baseName() + '.zip');
       }
 
@@ -5088,11 +5850,17 @@
       else {
         if (P.wallHoneycomb && P.pattern !== 'slots' && P.band < P.cell) warnings.push(['warn', t('warnBand', n1(P.band))]);
         if ((P.wallHoneycomb || P.floorHoneycomb || (P.withLid && P.lidHoneycomb)) && P.rib < 1.2) warnings.push(['warn', t('warnRib', n2(P.rib))]);
-        if (Math.max(P.boxX, P.boxY) > 230) warnings.push(['warn', t('warnBed', n1(P.boxX), n1(P.boxY))]);
+        if (P.splitFail) warnings.push(['warn', t('splitFail')]);
+        else if (P.split && !P.split.ok) warnings.push(['warn', t('splitTall')]);
+        if (P.split && P.div && P.div.removable && P.div.plates.some(function (pl) {
+          return pl.uR - pl.uL > Math.max(P.bed.x, P.bed.y) - 4;
+        })) warnings.push(['warn', t('divTooLong')]);
+        if (P.padNoFit) warnings.push(['warn', t('padNoFit')]);
         if (o.withLid && o.lidMode === 'hinged' && !P.lidHinged) warnings.push(['warn', t('hingeNoFit')]);
       }
       var litres = model ? model.area * (P.boxZ - P.floorT) / 1e6 : 0;
-      var cm3 = (wantsBox && model ? model.volume + model.divVolume : 0) + (wantsLid && lidModel ? lidModel.volume : 0);
+      var cm3 = (wantsBox && model ? model.volume + model.divVolume : 0) + (wantsLid && lidModel ? lidModel.volume : 0)
+        + (parts ? parts.keysVolume : 0);
       cm3 /= 1000;
       var usesComb = P.wallHoneycomb || P.floorHoneycomb || (P.withLid && P.lidHoneycomb);
       var pinLen = P.hinge ? Math.round(P.hinge.half * 2) : 0;
@@ -5133,10 +5901,32 @@
                 }, pr.join(' × '));
               })
             ),
-            h(Dim, { id: 'boxX', label: t('dimX'), aside: 'X', value: o.boxX, min: 24, max: 300, step: 1, onChange: function (v) { set('boxX', v); } }),
-            h(Dim, { id: 'boxY', label: t('dimY'), aside: 'Y', value: o.boxY, min: 24, max: 300, step: 1, onChange: function (v) { set('boxY', v); } }),
-            h(Dim, { id: 'boxZ', label: t('dimZ'), aside: 'Z', value: o.boxZ, min: 10, max: 200, step: 1, onChange: function (v) { set('boxZ', v); } }),
-            h('p', { className: 'hint' }, t('sizeHint', n1(P.boxX - 2 * P.wall), n1(P.boxY - 2 * P.wall), n1(P.boxZ - P.floorT)))
+            h(Dim, { id: 'boxX', label: t('dimX'), aside: 'X', value: o.boxX, min: 24, max: 1000, step: 1, onChange: function (v) { set('boxX', v); } }),
+            h(Dim, { id: 'boxY', label: t('dimY'), aside: 'Y', value: o.boxY, min: 24, max: 1000, step: 1, onChange: function (v) { set('boxY', v); } }),
+            h(Dim, { id: 'boxZ', label: t('dimZ'), aside: 'Z', value: o.boxZ, min: 10, max: 1000, step: 1, onChange: function (v) { set('boxZ', v); } }),
+            h('p', { className: 'hint' }, t('sizeHint', n1(P.boxX - 2 * P.wall), n1(P.boxY - 2 * P.wall), n1(P.boxZ - P.floorT))),
+            h('div', { className: 'subcard' },
+              h('div', { className: 'sub-head' },
+                h('span', { className: 'tag' }, parts ? '×' + (parts.parts.length + parts.lid.length) : '1'), t('bedS')),
+              h('div', { className: 'chips', role: 'group', 'aria-label': t('bedS') },
+                BEDS.map(function (b) {
+                  var on = b[0] === +o.bedX && b[1] === +o.bedY && b[2] === +o.bedZ;
+                  return h('button', {
+                    key: b.join('x'), type: 'button', className: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false',
+                    onClick: function () { patch({ bedX: b[0], bedY: b[1], bedZ: b[2] }); }
+                  }, b[0] === b[1] && b[1] === b[2] ? b[0] + '³' : b.join(' × '));
+                })
+              ),
+              h('div', { className: 'grid3' },
+                h(Field, { id: 'bedX', label: 'X · mm' }, h(Num, { id: 'bedX', unit: false, value: o.bedX, min: 100, max: 1000, step: 1, onChange: function (v) { set('bedX', v); } })),
+                h(Field, { id: 'bedY', label: 'Y · mm' }, h(Num, { id: 'bedY', unit: false, value: o.bedY, min: 100, max: 1000, step: 1, onChange: function (v) { set('bedY', v); } })),
+                h(Field, { id: 'bedZ', label: 'Z · mm' }, h(Num, { id: 'bedZ', unit: false, value: o.bedZ, min: 60, max: 1000, step: 1, onChange: function (v) { set('bedZ', v); } }))
+              ),
+              h('p', { className: 'hint' }, parts
+                ? t('splitInfo', parts.parts.length + parts.lid.length,
+                    P.split.nx + ' × ' + P.split.ny + ' × ' + P.split.nz + (parts.lid.length ? ' + ' + parts.lid.length : ''),
+                    parts.keyCount)
+                : t(P.split ? 'bedHint' : 'splitNone')))
           ),
 
           h(Section, {
@@ -5313,6 +6103,13 @@
                 h('ol', { className: 'steps' }, (I18N[t.lang] || I18N.en).pinSteps.map(function (st, i) {
                   return h('li', { key: i }, st);
                 }))) : null,
+              lidMode === 'hinged' && P.lidHinged ? h(Switch, {
+                title: t('padlock'), desc: t('padlockDesc'), checked: !!o.padlock, onChange: function (v) { set('padlock', v); }
+              }) : null,
+              lidMode === 'hinged' && P.lidHinged && o.padlock && P.padlock ? h(React.Fragment, null,
+                h(Field, { id: 'padD', label: t('padD') },
+                  h(Num, { id: 'padD', value: o.padD, min: 3, max: 10, step: 0.5, onChange: function (v) { set('padD', v); } })),
+                h('p', { className: 'hint' }, t('padHint', n1(P.pad.r * 2 - 0.8), n1(P.pad.th + P.pad.lidTh + 1)))) : null,
               h('div', { className: 'grid2' },
                 h(Field, { id: 'lidT', label: t('lidTS') },
                   h(Num, { id: 'lidT', value: o.lidT, min: n1(P.lidMinT), max: 20, step: 0.5, onChange: function (v) { set('lidT', v); } })),
@@ -5359,9 +6156,12 @@
 
         h('div', { className: 'panel-foot' },
           queue.length ? h('div', { className: 'files', 'aria-label': t('files') },
-            queue.map(function (q) {
+            queue.filter(function (q, i) { return !q[5] || queue[i - 1] === undefined || queue[i - 1][3] !== q[3]; }).map(function (q) {
+              var many = queue.filter(function (x) { return x[3] === q[3]; }).length;
               return h('span', { key: q[2], className: 'file', title: q[2] }, h(Icon, { name: 'file' }),
-                q[3] === 'box' ? t('fileBox') : q[3] === 'lid' ? t('fileLid') : q[3] === 'div' ? t('fileDividers') : t('fileLabel', WALL_AXIS[q[4]]));
+                q[3] === 'box' ? t('fileBox') : q[3] === 'lid' ? t('fileLid') : q[3] === 'div' ? t('fileDividers')
+                  : q[3] === 'part' ? t('fileParts') + ' ×' + many : q[3] === 'lidpart' ? t('fileLid') + ' ×' + many
+                  : q[3] === 'keys' ? t('fileKeys') + ' ×' + parts.keyCount : t('fileLabel', WALL_AXIS[q[4]]));
             })
           ) : null,
           h('button', { type: 'button', className: 'btn', disabled: !queue.length, onClick: save },
@@ -5375,7 +6175,8 @@
         [t('capacity'), n2(litres) + ' L'],
         [t('weight'), nice(cm3 * 1.24) + ' g'],
         [t('material'), nice(cm3) + ' cm³'],
-        [t('cells'), model ? String(model.holes + model.floorHoles) : '—']
+        parts ? [t('parts'), String(parts.parts.length + parts.lid.length)]
+          : [t('cells'), model ? String(model.holes + model.floorHoles) : '—']
       ];
 
       var stageEl = h('main', { className: 'stage', 'aria-label': t('previewCard') },
@@ -5394,11 +6195,17 @@
         ),
 
         h('div', { className: 'float f-tools' },
+          h('div', { className: 'segs' + (parts && P.withLid ? ' two' : '') },
+          parts ? h(Seg, {
+            className: 'glass seg-explode', label: t('viewParts'), value: exploded ? 'x' : 'n',
+            options: [['n', t('viewNormal')], ['x', t('viewExploded')]],
+            onChange: function (v) { setExploded(v === 'x'); }
+          }) : null,
           P.withLid ? h(Seg, {
             className: 'glass', label: t('previewCard'), value: view,
             options: [['box', t('viewBox')], ['lid', t('viewLid')], ['both', t('viewBoth')]],
             onChange: setView
-          }) : null,
+          }) : null),
           h('div', { className: 'cluster glass' },
             h('button', { type: 'button', className: 'iconbtn', title: t('share'), 'aria-label': t('share'), onClick: share },
               h(Icon, { name: 'share' })),
