@@ -461,18 +461,37 @@
     @keyframes toast-in { from { opacity:0; transform:translate(-50%, -10px) scale(.96); } }
     .grabber { display:none; }
 
+    /* Mid-width windows: not enough room for the read-outs and the lid
+       control side by side, so the control rides above them. */
+    @media (min-width: 821px) and (max-width: 1279px) {
+      .f-aside { bottom:calc(var(--gap) + 66px); }
+    }
+    /* Narrow desktop windows: the toolbar would run into the brand pill. */
+    @media (min-width: 821px) and (max-width: 1099px) {
+      .lang-btn .lang-name { display:none; }
+      .f-tools > .seg.glass { position:absolute; top:58px; right:0; }
+      .f-notes { top:calc(var(--gap) + 112px); }
+      .f-stats .stats .st:nth-child(n+4) { display:none; }
+    }
+
     /* --- Narrow screens: the panel becomes a bottom sheet ---------- */
     @media (max-width: 820px) {
       :root { --gap:10px; --sheet:min(52vh, 560px); }
-      .app.sheet-min { --sheet:136px; }
+      .app.sheet-min { --sheet:96px; }
+      .app.sheet-full { --sheet:calc(100dvh - 120px); }
+      .app.sheet-drag .panel { transition:none; }
+      .app.sheet-drag .f-stats, .app.sheet-drag .f-aside { transition:none; }
+      /* The button already counts the files; on a phone the room is better
+         spent on settings. */
+      .panel-foot .files { display:none; }
       .f-brand { width:auto; height:46px; padding:0 14px 0 6px; }
       .f-brand .sub { display:none; }
       .brand-mark { width:34px; height:34px; }
       .panel { top:auto; left:8px; right:8px; bottom:8px; width:auto; height:var(--sheet); border-radius:28px;
         transition:transform .55s var(--ease), opacity .35s var(--ease), height .45s var(--ease); }
       .app.immersive .panel { transform:translateY(calc(100% + 16px)); }
-      .grabber { display:flex; justify-content:center; align-items:center; height:22px; flex-shrink:0; width:100%;
-        border:none; background:none; cursor:pointer; position:relative; z-index:2; padding:0; }
+      .grabber { display:flex; justify-content:center; align-items:center; height:26px; flex-shrink:0; width:100%;
+        border:none; background:none; cursor:grab; position:relative; z-index:2; padding:0; touch-action:none; }
       .grabber::after { content:''; width:38px; height:5px; border-radius:999px; background:var(--fill-3); }
       .grabber:focus-visible::after { box-shadow:var(--ring); }
       .app.sheet-min .panel-scroll { display:none; }
@@ -503,6 +522,24 @@
     @media (max-width: 560px) {
       .f-brand { padding:0 6px; }
       .f-brand .brand-text { display:none; }
+    }
+    /* Phones on their side: too short for a bottom sheet, so the panel
+       stands down the left as on a desktop, and the model gets the rest. */
+    @media (max-width: 820px) and (orientation: landscape) and (max-height: 520px) {
+      :root { --pw:min(330px, 48vw); }
+      .f-brand { display:none; }
+      .panel { top:8px; bottom:8px; left:8px; right:auto; width:var(--pw); height:auto; }
+      .app.immersive .panel { transform:translateX(calc(-100% - 16px)); }
+      .grabber { display:none; }
+      .app.sheet-min .panel-scroll { display:block; }
+      .panel-scroll { padding-top:10px; }
+      .f-tools { left:calc(var(--pw) + 16px); right:8px; justify-content:flex-end; }
+      .f-tools > .seg.glass { position:absolute; top:46px; right:0; left:auto; transform:none; }
+      .f-notes { left:calc(var(--pw) + 16px); top:96px; }
+      .f-stats { display:none; }
+      .f-aside { left:calc(var(--pw) + 16px); right:8px; bottom:8px; justify-content:flex-end; }
+      .app:not(.immersive):not(.never) .f-aside { opacity:1; pointer-events:auto; transform:none; }
+      .app.immersive .f-tools, .app.immersive .f-aside, .app.immersive .f-notes { left:8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition:none !important; animation:none !important; }
@@ -4718,7 +4755,46 @@
       var stView = React.useState(o.withLid ? 'both' : 'box'); var view = stView[0], setView = stView[1];
       var stAngle = React.useState(75); var angle = stAngle[0], setAngle = stAngle[1];
       var stMax = React.useState(false); var maxed = stMax[0], setMaxed = stMax[1];
-      var stSheet = React.useState(false); var sheetMin = stSheet[0], setSheetMin = stSheet[1];
+      // Re-frame the model when the window changes shape (phone turned,
+      // window resized), once it has settled.
+      var stWin = React.useState(0), winTick = stWin[0], setWinTick = stWin[1];
+      React.useEffect(function () {
+        var id = 0;
+        function onResize() { clearTimeout(id); id = setTimeout(function () { setWinTick(function (n) { return n + 1; }); }, 150); }
+        window.addEventListener('resize', onResize);
+        return function () { clearTimeout(id); window.removeEventListener('resize', onResize); };
+      }, []);
+
+      // Phone bottom sheet: 'min' (just the button), 'half' or 'full'.
+      var stSheet = React.useState('half'); var sheet = stSheet[0], setSheet = stSheet[1];
+      var sheetMin = sheet === 'min';
+      var sheetDrag = React.useRef(null);
+      function sheetDown(e) {
+        var app = e.currentTarget.closest('.app'), panelEl = e.currentTarget.parentNode;
+        sheetDrag.current = { y: e.clientY, h: panelEl.offsetHeight, app: app, moved: false };
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      function sheetMove(e) {
+        var d = sheetDrag.current;
+        if (!d) return;
+        var dy = d.y - e.clientY;
+        if (!d.moved && Math.abs(dy) < 6) return;
+        d.moved = true;
+        d.app.classList.add('sheet-drag');
+        d.app.style.setProperty('--sheet', clamp(d.h + dy, 96, window.innerHeight - 120) + 'px');
+      }
+      function sheetUp(e) {
+        var d = sheetDrag.current;
+        sheetDrag.current = null;
+        if (!d) return;
+        d.app.classList.remove('sheet-drag');
+        if (!d.moved) { setSheet(sheet === 'min' ? 'half' : sheet === 'full' ? 'half' : 'min'); return; }
+        var hh = d.h + d.y - e.clientY, H = window.innerHeight;
+        var snaps = [['min', 96], ['half', Math.min(H * 0.52, 560)], ['full', H - 120]];
+        var best = snaps.reduce(function (a, b) { return Math.abs(b[1] - hh) < Math.abs(a[1] - hh) ? b : a; });
+        d.app.style.removeProperty('--sheet');
+        setSheet(best[0]);
+      }
       var stTheme = React.useState(function () {
         try { return localStorage.getItem('organizer-box.theme') || 'auto'; } catch (e) { return 'auto'; }
       });
@@ -4838,7 +4914,7 @@
         // camera further back for the model's width to fit.
         var el = document.querySelector('.panel'), W = window.innerWidth, H = window.innerHeight;
         if (el && !maxed) {
-          if (W > 820) W -= el.offsetLeft + el.offsetWidth;
+          if (W > 820 || el.offsetTop < 40) W -= el.offsetLeft + el.offsetWidth;
           else H = el.offsetTop;
         }
         // The view offset slides the picture but keeps its scale, so fit the
@@ -4849,7 +4925,7 @@
         c.distance = c.home;
         c.max = Math.max(14, span * 8 * fit);
         stage.request();
-      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidHinged, view, maxed, sheetMin]);
+      }, [P.boxX, P.boxY, P.boxZ, P.withLid, P.lidHinged, view, maxed, sheet, winTick]);
 
       React.useEffect(function () { if (!P.withLid && view !== 'box') setView('box'); }, [P.withLid]);
       // The panel floats over the scene: aim the camera at the space beside
@@ -4858,7 +4934,7 @@
         if (maxed) return null;
         var el = document.querySelector('.panel');
         if (!el) return null;
-        if (window.innerWidth > 820) return { x: (el.offsetLeft + el.offsetWidth) / 2, y: 0 };
+        if (window.innerWidth > 820 || el.offsetTop < 40) return { x: (el.offsetLeft + el.offsetWidth) / 2, y: 0 };
         return { x: 0, y: -(window.innerHeight - el.offsetTop) / 2 };
       };
       // Re-aim once the sheet or panel has finished moving.
@@ -4866,7 +4942,7 @@
         stage.relayout();
         var id = setTimeout(stage.relayout, 480);
         return function () { clearTimeout(id); };
-      }, [maxed, sheetMin]);
+      }, [maxed, sheet]);
       React.useEffect(function () {
         if (!maxed) return;
         function onKey(e) { if (e.key === 'Escape') setMaxed(false); }
@@ -4994,7 +5070,12 @@
         h('button', {
           type: 'button', className: 'grabber', 'aria-expanded': sheetMin ? 'false' : 'true',
           'aria-label': t('settings'),
-          onClick: function () { setSheetMin(!sheetMin); }
+          onPointerDown: sheetDown, onPointerMove: sheetMove, onPointerUp: sheetUp, onPointerCancel: sheetUp,
+          onKeyDown: function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSheet(sheetMin ? 'half' : 'min'); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); setSheet(sheet === 'min' ? 'half' : 'full'); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); setSheet(sheet === 'full' ? 'half' : 'min'); }
+          }
         }),
         h('div', { className: 'panel-scroll' },
 
@@ -5255,7 +5336,7 @@
           ? h('div', { className: 'stage-error' }, h(Note, { kind: 'err' }, t('error3D')))
           : h(Canvas, { stage: stage }));
 
-      return h('div', { className: 'app' + (maxed ? ' immersive' : '') + (sheetMin ? ' sheet-min' : '') },
+      return h('div', { className: 'app' + (maxed ? ' immersive' : '') + (sheet === 'min' ? ' sheet-min' : sheet === 'full' ? ' sheet-full' : '') },
         stageEl,
 
         h('header', { className: 'float f-brand glass brand' },
