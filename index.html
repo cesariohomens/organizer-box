@@ -345,6 +345,11 @@
     .wallbtn.n { grid-column:2; grid-row:1; } .wallbtn.s { grid-column:2; grid-row:3; }
     .wallbtn.w { grid-column:1; grid-row:2; } .wallbtn.e { grid-column:3; grid-row:2; }
 
+    .steps { margin:0; padding:0; list-style:none; counter-reset:st; display:flex; flex-direction:column; gap:7px; }
+    .steps li { counter-increment:st; display:flex; gap:9px; font-size:12.5px; line-height:1.4; color:var(--label-2); }
+    .steps li::before { content:counter(st); flex-shrink:0; width:19px; height:19px; border-radius:50%; display:grid; place-items:center;
+      background:color-mix(in srgb, var(--teal) 20%, transparent); color:var(--teal); font-size:11px; font-weight:700; }
+    .pin-card .tag { background:var(--teal); white-space:nowrap; flex-shrink:0; }
     .subcard { border-radius:16px; padding:12px; background:var(--fill); display:flex; flex-direction:column; gap:10px; }
     .sub-head { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; }
     .tag { font-family:var(--mono); font-size:10.5px; font-weight:600; padding:2px 7px; border-radius:6px; background:var(--blue); color:#fff; }
@@ -1472,6 +1477,41 @@
         ja: ['パターン', 'ハニカム', 'ダイヤ', 'サークル', 'トライアングル', 'フルート', 'ブリック', 'ソリッド',
              '穴あきの底', '側壁と同じパターン。', '穴あきのフタ', '側壁と同じパターン。軽くなり、中身も見えます。']
       };
+      // Hinge pin: what to use and how to fit it.
+      var PIN = {
+        en: { lidHingedShort: 'Hinged on the back wall, with a snap latch on the front. Print the lid flat on its foot and the box upright; neither needs supports.',
+              pinTitle: 'Hinge pin: a piece of filament',
+              pinWhat: 'No screws or metal needed: the pin is a {0} mm length of {1} mm filament, the same you print with. The knuckles have a {2} mm hole, so it turns freely.',
+              pinSteps: ['Close the lid on the box with the knuckles lined up.', 'Push the filament through from one side until it comes out the other.', 'Trim it flush at both ends.', 'If it creeps out, warm each end slightly to form a small head, or put a drop of glue in the box knuckles only.'] },
+        pt: { lidHingedShort: 'Presa à parede de trás com uma dobradiça e fechada à frente com um trinco de mola. Imprime a tampa deitada sobre o pé e a caixa direita; nenhuma precisa de suportes.',
+              pinTitle: 'Eixo da dobradiça: um pedaço de filamento',
+              pinWhat: 'Não precisas de parafusos nem de metal: o eixo é um pedaço de {0} mm de filamento de {1} mm, o mesmo com que imprimes. Os nós têm um furo de {2} mm, para rodar à vontade.',
+              pinSteps: ['Fecha a tampa sobre a caixa, com os nós alinhados.', 'Empurra o filamento por um dos lados até sair do outro.', 'Corta rente às duas pontas.', 'Se tender a sair, aquece ligeiramente cada ponta para fazer uma pequena cabeça, ou põe uma gota de cola só nos nós da caixa.'] },
+        es: { lidHingedShort: 'Con bisagra en la pared trasera y cierre a presión delante. Imprime la tapa plana sobre su pie y la caja de pie; ninguna necesita soportes.',
+              pinTitle: 'Eje de la bisagra: un trozo de filamento',
+              pinWhat: 'No hacen falta tornillos ni metal: el eje es un trozo de {0} mm de filamento de {1} mm, el mismo con el que imprimes. Los nudillos tienen un agujero de {2} mm para que gire libre.',
+              pinSteps: ['Cierra la tapa sobre la caja con los nudillos alineados.', 'Empuja el filamento por un lado hasta que salga por el otro.', 'Córtalo a ras en los dos extremos.', 'Si tiende a salirse, calienta un poco cada extremo para formar una cabeza, o pon una gota de pegamento solo en los nudillos de la caja.'] },
+        fr: { lidHingedShort: 'Charnière sur la paroi arrière, loquet à clip à l\'avant. Imprimez le couvercle à plat sur son pied et la boîte debout ; aucune pièce n\'a besoin de supports.',
+              pinTitle: 'Axe de la charnière : un bout de filament',
+              pinWhat: 'Ni vis ni métal : l\'axe est un bout de {0} mm de filament de {1} mm, celui avec lequel vous imprimez. Les charnons ont un trou de {2} mm pour qu\'il tourne librement.',
+              pinSteps: ['Fermez le couvercle sur la boîte, charnons alignés.', 'Poussez le filament d\'un côté jusqu\'à ce qu\'il sorte de l\'autre.', 'Coupez-le à ras des deux côtés.', 'S\'il a tendance à sortir, chauffez légèrement chaque bout pour former une petite tête, ou mettez une goutte de colle dans les charnons de la boîte seulement.'] },
+        de: { lidHingedShort: 'Scharnier an der Rückwand, Schnappverschluss vorne. Drucke den Deckel flach auf seinem Fuß und die Box aufrecht; beide brauchen keine Stützen.',
+              pinTitle: 'Scharnierachse: ein Stück Filament',
+              pinWhat: 'Keine Schrauben, kein Metall: Die Achse ist ein {0} mm langes Stück {1}-mm-Filament, dasselbe, mit dem du druckst. Die Scharnierösen haben ein {2}-mm-Loch, damit sie frei dreht.',
+              pinSteps: ['Deckel mit ausgerichteten Ösen auf die Box legen.', 'Filament von einer Seite durchschieben, bis es auf der anderen herauskommt.', 'An beiden Enden bündig abschneiden.', 'Rutscht es heraus, beide Enden leicht erwärmen, bis sich ein kleiner Kopf bildet, oder einen Tropfen Kleber nur in die Ösen der Box geben.'] },
+        it: { lidHingedShort: 'Cerniera sulla parete posteriore, chiusura a scatto davanti. Stampa il coperchio piatto sul suo piede e la scatola in piedi; nessuno dei due richiede supporti.',
+              pinTitle: 'Perno della cerniera: un pezzo di filamento',
+              pinWhat: 'Niente viti né metallo: il perno è un pezzo di {0} mm di filamento da {1} mm, lo stesso con cui stampi. Le nocche hanno un foro di {2} mm, così gira liberamente.',
+              pinSteps: ['Chiudi il coperchio sulla scatola con le nocche allineate.', 'Spingi il filamento da un lato finché esce dall\'altro.', 'Taglialo a filo alle due estremità.', 'Se tende a uscire, scalda leggermente ogni estremità per formare una piccola testa, o metti una goccia di colla solo nelle nocche della scatola.'] },
+        zh: { lidHingedShort: '后壁装铰链，前面用卡扣锁住。盖子平放、底脚朝下打印，盒子正放打印，都不需要支撑。',
+              pinTitle: '铰链销轴：一段耗材',
+              pinWhat: '不需要螺丝或金属：销轴就是一段 {0} mm 长、{1} mm 粗的耗材，和你打印用的一样。铰链节上的孔为 {2} mm，转动顺畅。',
+              pinSteps: ['把盖子盖在盒子上，对齐铰链节。', '从一侧推入耗材，直到从另一侧穿出。', '两端齐平剪断。', '如果容易滑出，稍微加热两端形成小头，或只在盒子的铰链节里点一滴胶。'] },
+        ja: { lidHingedShort: '背面にヒンジ、前面にスナップ留め。フタは脚を下に平置き、箱は正立で印刷します。どちらもサポート不要です。',
+              pinTitle: 'ヒンジピン：フィラメントの切れ端',
+              pinWhat: 'ネジも金属も不要です。ピンは印刷に使う {1} mm フィラメントを {0} mm に切ったもの。ヒンジの穴は {2} mm なので、なめらかに回ります。',
+              pinSteps: ['ヒンジをそろえてフタを箱に重ねます。', '片側からフィラメントを押し込み、反対側まで通します。', '両端を面一に切ります。', '抜けやすい場合は、両端を少し温めて小さな頭を作るか、箱側のヒンジにだけ接着剤を一滴付けます。'] }
+      };
       var DV = {
         en: { secDividers: 'Compartments', divFixed: 'Fixed', divRemovable: 'Removable', divColsS: 'Columns', divMainS: 'Columns across',
               divSel: 'Selected compartment', divW: 'Width', divL: 'Length', divRowsS: 'Splits in this column',
@@ -1608,7 +1648,7 @@
           secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
           share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
-        }, DV[code]);
+        }, DV[code], PIN[code]);
       });
     })(window.I18N);
   </script>
@@ -5265,7 +5305,14 @@
               onChange: setLidMode
             }),
             lidMode === 'none' ? h('p', { className: 'hint' }, t('lidNoneHint')) : h(React.Fragment, null,
-              h('p', { className: 'hint' }, lidMode === 'hinged' ? t('lidHingedHint', pinLen, String(+P.pin.toFixed(2))) : t('lidLooseHint')),
+              h('p', { className: 'hint' }, lidMode === 'hinged' ? t('lidHingedShort') : t('lidLooseHint')),
+              lidMode === 'hinged' && P.lidHinged ? h('div', { className: 'subcard pin-card' },
+                h('div', { className: 'sub-head' },
+                  h('span', { className: 'tag' }, '⌀ ' + String(+P.pin.toFixed(2))), t('pinTitle')),
+                h('p', { className: 'hint' }, t('pinWhat', pinLen, String(+P.pin.toFixed(2)), String(+(P.pin + 0.2).toFixed(2)))),
+                h('ol', { className: 'steps' }, (I18N[t.lang] || I18N.en).pinSteps.map(function (st, i) {
+                  return h('li', { key: i }, st);
+                }))) : null,
               h('div', { className: 'grid2' },
                 h(Field, { id: 'lidT', label: t('lidTS') },
                   h(Num, { id: 'lidT', value: o.lidT, min: n1(P.lidMinT), max: 20, step: 0.5, onChange: function (v) { set('lidT', v); } })),
