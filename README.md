@@ -106,6 +106,7 @@ Each enabled holder opens a text field. What you type becomes a separate plate:
 - **2 mm** base + **1 mm** raised lettering in **Exo SemiBold**
 - Text scales to fill the visible window of the frame
 - Per-wall **width** under the text field (empty = fit the wall; out-of-range values clamp)
+- **Fit to text**: the card takes the width its text needs at full height, plus a millimetre each side, so a short word gets a short card (still within the wall's minimum and maximum)
 - **Base colour** defaults to 20 % darker than the box colour
 - **Text colour** defaults to black or white by Rec. 709 contrast against the base
 - Colours are preview-only — STL has no colour channels
