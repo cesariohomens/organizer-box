@@ -11,7 +11,7 @@ A single-page browser app that generates made-to-measure **honeycomb organizer b
 | Piece | File | Notes |
 |---|---|---|
 | Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}[-d{count}[r]].stl` | Squircle corners, solid rims, honeycomb walls |
-| Lid | `…-lid.stl` | Sits in the mouth on the stacking fit; flat top, saved upside down for printing |
+| Lid | `…-lid.stl` | Same stacking interlock as the boxes (a hinged lid is saved upside down for printing) |
 | Label | `…-label-y+.stl` (etc.) | One file per wall, flat, text up |
 
 One piece downloads as a plain STL. Two or more travel together in a ZIP (browsers block a page that tries to fire several downloads in a row). Every mesh is closed, millimetre-scaled, and ready for the slicer.
@@ -121,7 +121,7 @@ The plate is exported lying flat with the text facing up, which is how it must b
 The lid is a solid part that reuses the box stacking geometry:
 
 - **Underside** — the same chamfered foot a stacked box would carry
-- **Top** — one flat face, edge to edge, with nothing standing on it
+- **Top** — the same mouth recess, so another box can stack on a closed lid
 - **Clearance** — how far the foot is taken in, per side (default 0.3 mm)
 - Optional **finger slot** and/or **honeycomb** through the plate, in any combination
 
@@ -131,7 +131,7 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
 - **Hinged** adds a barrel hinge along the back (−Y) wall and a snap latch on the front (+Y):
   - Knuckles alternate box / lid / box… (3 or 5, depending on the width), with 0.4 mm axial and radial clearance.
   - The pin is a length of **1.75 mm filament** through a 1.95 mm hole (the panel quotes the length).
-  - Box knuckles hang off the rim on a 45° web; lid knuckles reach up to the lid's top as teardrops, so the box prints upright and the lid upside down on its flat top, both without supports.
+  - Box knuckles hang off the rim on a 45° web; lid knuckles reach up to the lid's top as teardrops, so the box prints upright without supports and the lid upside down on its top, with supports inside the recess.
   - The latch is a 1.6 mm springy tab on the lid's front edge that hangs down the outside of the wall; its hook (45° lead-in) clicks 0.8 mm under a ridge on the box wall. Nothing sits on the lid.
   - With a hinge, the back wall cannot take a handle, and label holders on the back and front drop below the hinge web and the latch root.
   - In **Both** view, a slider swings the lid from 0° to 110°.
@@ -145,7 +145,7 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 
 - **Walls** lock with a dovetail pilaster on the inside face: a tongue on one part drops into a socket on the next, with a 0.2 mm clearance and a 3 mm floor under the socket that the tongue rests on.
 - **Floor** is held across each cut by **bowtie keys**, printed separately (`-keys.stl`), that drop into bowtie slots; a 1.2 mm flange stops them falling through.
-- **Lid** parts lock with dovetails through their full thickness: a tongue on one part drops into a pocket in the next, so the top stays flat.
+- **Lid** parts lock with dovetails through their full thickness: a tongue on one part drops into a pocket in the next, with no loose keys.
 - **Storeys** (boxes taller than the bed) stand on a ring rising from the storey below.
 - Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
 
@@ -166,7 +166,7 @@ File names are always English (`box`, `lid`, `label-y+`, `label-x-`, …).
 
 ## Printing
 
-- Print the **box** upright and the **lid upside down** on its flat top (the STL is saved that way), no supports. The base and rim chamfers are 45°.
+- Print the **box** upright and a **loose lid** flat on its foot, no supports. A **hinged lid** prints upside down on its top (the STL is saved that way), with supports inside the recess, because its latch tab hangs below it. The base and rim chamfers are 45°.
 - Default **1.333 mm ribs** come out as 3–4 perimeters on a 0.4 mm nozzle. If your slicer leaves them hollow, lower extrusion width or raise the rib in the app.
 - Print **labels** flat, text up, no supports. Swap filament at 2 mm for contrasting lettering.
 - Estimated weight in the summary assumes ~1.24 g/cm³ (typical PETG/PLA density). Treat it as a guide.
