@@ -135,7 +135,7 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
   - The latch is a 1.6 mm springy tab on the lid's front edge that hangs down the outside of the wall; its hook (45° lead-in) clicks 0.8 mm under a ridge on the box wall. Nothing sits on the lid.
   - With a hinge, the back wall cannot take a handle, and label holders on the back and front drop below the hinge web and the latch root.
   - In **Both** view, a slider swings the lid from 0° to 110°.
-  - **Padlock hole** (optional): the latch grows two 3 mm ears side by side, one on the lid's tab and one on the wall (its foot at 45°), with a through-hole in line for the shackle. The shackle size is adjustable (3–10 mm).
+  - **Padlock hole** (optional): three 3 mm ears in the latch's middle, below the tab: one on the lid's tab, sliding down between two on the wall (their feet at 45°), with a through-hole in line for the shackle. The shackle size is adjustable (3–10 mm).
 
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
 
