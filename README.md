@@ -2,9 +2,7 @@
 
 A single-page browser app that generates made-to-measure **organizer boxes** for FDM 3D printing, with patterned walls, compartments, labels and a loose or hinged lid. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
 
-![Organizer Box — light: diamond pattern, compartments, a label, and a hinged lid with a padlock hole](docs/screenshots/01-overview-light.jpg)
-
-![Organizer Box — dark: triangle pattern, perforated floor, handles, a printed label and coloured removable dividers](docs/screenshots/02-overview-dark.jpg)
+![Organizer Box: diamond pattern, fixed compartments, a label fitted to its text, and a hinged lid with a padlock hole](docs/screenshots/01-overview.jpg)
 
 ## What you get
 
@@ -24,7 +22,7 @@ Languages: English, Portuguese, Spanish, French, German, Italian, Simplified Chi
 
 1. Open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
 2. Pick a preset or type the outer size, and set your printer bed.
-3. Choose a wall pattern, then add what you need: a perforated floor, handles, compartments, label holders (with text, width and colours) and a loose or hinged lid.
+3. Choose a wall pattern, then add what you need: a perforated floor, handles, compartments, label holders (with text, a width of your own or fitted to the text, and colours) and a loose or hinged lid.
 4. Orbit the 3D preview (drag to orbit, wheel to zoom, Shift+drag to pan).
 5. Hit **Download STL** or **Download ZIP**.
 
@@ -95,7 +93,7 @@ Each holder has two more settings:
 - **Card goes in** — *From the top* (the frame above) or *From the sides*: the frame gets a border along the top as well, under a 1.2 mm roof, and both ends stay open, so the card slides in from either end. The top border prints as a bridge between the two returns. Handy on the front wall under a hinged lid's latch, where nothing can drop in from above.
 - **Lower by** — moves the holder down the wall by that many millimetres (as far as the wall has room), to leave space above it.
 
-![Front label under a hinged lid's latch, set to slide in from the sides](docs/screenshots/06-label-sides.jpg)
+![A front label fitted to its text and set to slide in from the sides, beside a full-width label on the right wall](docs/screenshots/05-label-fit-sides.jpg)
 
 A wall may carry **both** a handle and a label holder. When it does, the frame sits 2 mm below the deepest point of the handle opening. If there is not room for a holder, it is left out and a warning says why (see *What does not fit* below).
 
@@ -116,7 +114,7 @@ The plate is exported lying flat with the text facing up, which is how it must b
 
 ### Compartments
 
-![Fixed compartments with a honeycomb pattern, and the plan view in the panel](docs/screenshots/03-compartments.jpg)
+![Fixed compartments with a honeycomb pattern, and the plan view in the panel](docs/screenshots/02-compartments.jpg)
 
 - **Free layout, no mirroring required:** the inside is split into columns across X or Y, and each column is split on its own, so compartments can differ in size and number from one column to the next.
 - **Edit on the plan:** drag any divider on the plan view to move it, or tap a compartment and type its exact width and length; the neighbour gives or takes the difference. *Same in every column* copies the picked column's splits to the rest, and *Even sizes* evens everything out.
@@ -149,7 +147,7 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
   - In **Both** view, a slider swings the lid from 0° to 110°.
   - **Padlock hole** (optional): three 3 mm ears in the latch's middle, below the tab: one on the lid's tab, sliding down between two on the wall (their feet at 45°), with a through-hole in line for the shackle. The shackle size is adjustable (3–10 mm).
 
-![Hinged lid closed: the latch tab and the three padlock ears](docs/screenshots/04-latch-padlock.jpg)
+![Hinged lid closed: the latch tab and the three padlock ears](docs/screenshots/03-latch-padlock.jpg)
 
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
 
@@ -164,7 +162,7 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 - **Fixed dividers** run the full height and are cut with the storeys. Where they meet a wall, the upper piece steps back over the ring so the storeys still stack. Removable dividers print flat, so in a box cut into storeys they stop just below the first cut.
 - Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
 
-![A 500 × 350 × 400 mm box in 18 parts, exploded view](docs/screenshots/05-large-exploded.jpg)
+![A 400 × 300 × 300 mm box with compartments and a lid in 12 parts, exploded view](docs/screenshots/04-large-exploded.jpg)
 
 Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
 
@@ -182,7 +180,7 @@ When something you turned on cannot be made, the app leaves it out instead of bu
 | Handle | The wall's straight run is too short, or the patterned band is too low for the slot. |
 | Compartments | There is too little height between the floor and the top for the dividers. |
 
-![Warnings for a lowered holder that hit the floor, and for a front holder with no room under the latch and padlock](docs/screenshots/07-fit-warnings.jpg)
+![A warning that a 40 mm box has too little wall under the latch for the padlock ears, and how much more it needs](docs/screenshots/06-fit-warning.jpg)
 
 ## Download behaviour
 
