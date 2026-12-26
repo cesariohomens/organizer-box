@@ -1,18 +1,20 @@
 # Organizer Box
 
-A single-page browser app that generates made-to-measure **honeycomb organizer boxes** for FDM 3D printing. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
+A single-page browser app that generates made-to-measure **organizer boxes** for FDM 3D printing, with patterned walls, compartments, labels and a loose or hinged lid. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
 
-![Organizer Box — light](docs/screenshots/01-overview.jpg)
+![Organizer Box — light: diamond pattern, compartments, a label, and a hinged lid with a padlock hole](docs/screenshots/01-overview.jpg)
 
-![Organizer Box — dark, triangle pattern](docs/screenshots/02-dark-patterns.jpg)
+![Organizer Box — dark: triangle pattern, perforated floor, handles, a printed label and coloured removable dividers](docs/screenshots/02-dark-patterns.jpg)
 
 ## What you get
 
 | Piece | File | Notes |
 |---|---|---|
-| Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}[-d{count}[r]].stl` | Squircle corners, solid rims, honeycomb walls |
+| Box | `box-{X}x{Y}x{Z}-{pattern}-c{cell}-n{rib}[-d{count}[r]].stl` | Squircle corners, solid rims, patterned walls, fixed dividers |
 | Lid | `…-lid.stl` | Same stacking interlock as the boxes (a hinged lid is saved upside down for printing) |
 | Label | `…-label-y+.stl` (etc.) | One file per wall, flat, text up |
+| Dividers | `…-dividers.stl` | Removable dividers only, laid flat |
+| Parts | `…-partNN.stl`, `…-lid-partNN.stl`, `…-keys.stl` | Only when the box is bigger than the printer bed |
 
 One piece downloads as a plain STL. Two or more travel together in a ZIP (browsers block a page that tries to fire several downloads in a row). Every mesh is closed, millimetre-scaled, and ready for the slicer.
 
@@ -21,10 +23,10 @@ Languages: English, Portuguese, Spanish, French, German, Italian, Simplified Chi
 ## Quick start
 
 1. Open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
-2. Pick a preset or type outer size, wall, floor and rim thicknesses.
-3. Optionally enable a honeycomb floor, wall handles, label holders (with text, width and colours) and a lid.
+2. Pick a preset or type the outer size, and set your printer bed.
+3. Choose a wall pattern, then add what you need: a perforated floor, handles, compartments, label holders (with text, width and colours) and a loose or hinged lid.
 4. Orbit the 3D preview (drag to orbit, wheel to zoom, Shift+drag to pan).
-5. Hit **Download STL** / **Download ZIP**.
+5. Hit **Download STL** or **Download ZIP**.
 
 CDN dependencies (loaded when the page opens): React 18, three.js 0.147, earcut, opentype.js, and the Exo SemiBold font for embossed label text.
 
@@ -68,13 +70,13 @@ Under *Walls*, pick one of seven patterns from the swatches (each swatch is draw
 
 The perforated band sits between the solid bottom and top rims. Openings are regular hexagons on a triangular lattice; clipped cells are kept only when at least 30 % of the opening survives. Walls are built by sweeping a cross-section along a superellipse outline (exponent 2.4), so corners stay smooth and the openings keep a constant size in the unrolled wall plane.
 
-### Honeycomb floor
+### Perforated floor
 
-Toggle **Honeycomb floor** to punch the same lattice through the base. The floor stays a single closed shell (caps + walls around every opening).
+Toggle **Perforated floor** to punch the walls' pattern through the base. The floor stays a single closed shell (caps + walls around every opening).
 
 ### Wall handles
 
-Per-wall checkboxes (`+Y` front, `−Y` back, `−X` left, `+X` right) cut a **stadium** (capsule) slot near the top of the honeycomb — the same shape and width as the lid finger slot. Width is shared: `clamp(min(X, Y) × 0.13, 11, 26)` mm, then capped by the perforated band so at least 2 mm of material remains above and below.
+Per-wall checkboxes (`+Y` front, `−Y` back, `−X` left, `+X` right) cut a **stadium** (capsule) slot near the top of the patterned band — the same shape and width as the lid finger slot. Width is shared: `clamp(min(X, Y) × 0.13, 11, 26)` mm, then capped by the perforated band so at least 2 mm of material remains above and below.
 
 ### Label holders
 
@@ -106,6 +108,8 @@ The plate is exported lying flat with the text facing up, which is how it must b
 
 ### Compartments
 
+![Fixed compartments with a honeycomb pattern, and the plan view in the panel](docs/screenshots/03-compartments.jpg)
+
 - **Free layout, no mirroring required:** the inside is split into columns across X or Y, and each column is split on its own, so compartments can differ in size and number from one column to the next.
 - **Edit on the plan:** drag any divider on the plan view to move it, or tap a compartment and type its exact width and length; the neighbour gives or takes the difference. *Same in every column* copies the picked column's splits to the rest, and *Even sizes* evens everything out.
 - **Fixed or removable:**
@@ -123,7 +127,7 @@ The lid is a solid part that reuses the box stacking geometry:
 - **Underside** — the same chamfered foot a stacked box would carry
 - **Top** — the same mouth recess, so another box can stack on a closed lid
 - **Clearance** — how far the foot is taken in, per side (default 0.3 mm)
-- Optional **finger slot** and/or **honeycomb** through the plate, in any combination
+- Optional **finger slot** and/or the walls' **pattern** through the plate, in any combination
 
 Under *Lid* choose **None**, **Loose** or **Hinged**:
 
@@ -137,6 +141,8 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
   - In **Both** view, a slider swings the lid from 0° to 110°.
   - **Padlock hole** (optional): three 3 mm ears in the latch's middle, below the tab: one on the lid's tab, sliding down between two on the wall (their feet at 45°), with a through-hole in line for the shackle. The shackle size is adjustable (3–10 mm).
 
+![Hinged lid closed: the latch tab and the three padlock ears](docs/screenshots/04-latch-padlock.jpg)
+
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
 
 ### Large boxes, cut into parts
@@ -149,6 +155,8 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 - **Storeys** (boxes taller than the bed) stand on a ring rising from the storey below.
 - **Fixed dividers** run the full height and are cut with the storeys. Where they meet a wall, the upper piece steps back over the ring so the storeys still stack. Removable dividers print flat, so in a box cut into storeys they stop just below the first cut.
 - Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
+
+![A 500 × 350 × 400 mm box in 18 parts, exploded view](docs/screenshots/05-large-exploded.jpg)
 
 Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
 
@@ -191,6 +199,7 @@ The 3D preview and the downloaded files share the same triangle soup, so what yo
 organizer-box/
 ├── index.html              # UI, i18n, geometry engine, STL/ZIP export
 ├── README.md
+├── LICENSE
 ├── .gitignore
 └── docs/
     └── screenshots/        # Captures used above
@@ -199,7 +208,7 @@ organizer-box/
 ## Interface
 
 - **Liquid-glass layout:** the model fills the window, and the settings, the tools and the read-outs float above it on translucent glass. **Light** and **dark** follow the system, or the sun/moon button holds either one.
-- **Sections:** Size, Walls, Handles, Labels and Lid fold open and closed, each echoing its current value. Handles and labels are picked on a plan view of the box.
+- **Sections:** Size, Walls, Handles, Compartments, Labels, Lid and Colours fold open and closed, each echoing its current value. Handles, compartments and labels are picked on a plan view of the box.
 - **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
 - **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server.
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
