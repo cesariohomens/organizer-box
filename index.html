@@ -1972,7 +1972,9 @@
         P.split = sp && sp.xs ? sp : null;
         P.splitFail = !!(sp && !sp.xs);
         if (P.split && P.div && (P.split.zs.length || P.withLid)) {
-          P.divTopCap = P.split.zs.length ? P.split.zs[0] - 2 : Infinity;
+          // Fixed dividers run the whole height, cut with the storeys;
+          // removable ones print flat, so they stop below the first cut.
+          P.divTopCap = P.split.zs.length && P.divRemovable ? P.split.zs[0] - 2 : Infinity;
           P.div = divSpec(P);
         }
         P.floorKeys = P.split ? floorKeys(P) : [];
@@ -2370,6 +2372,15 @@
         var zt = P.floorT + (topMax - P.floorT) * P.divH / 100;
         if (zt - P.floorT < 3) return null;
         var embed = Math.min(1, w * 0.4);
+        // A fixed divider cut between storeys: where it meets a wall, its
+        // upper piece steps back over the ring standing up from the storey
+        // below, so the storeys still stack.
+        var notch = null;
+        if (!rem && P.split && P.split.zs.length) {
+          var sc = P.split.clear;
+          notch = { d: embed + SPL.ringT + 2 * sc + 0.3,
+                    bands: P.split.zs.map(function (c) { return [c - 0.4, c + SPL.ringUp + sc + 0.3]; }) };
+        }
         var RB = 1.2, RD = 1.6;                    // guide ribs: thickness, reach
         var hS = (zt - zb) * 0.5;                  // depth of a removable slot
         var fc = P.floorChamfer + cl;              // clears the floor's fillet
@@ -2406,10 +2417,21 @@
         }
 
         // Top edge, walked from u1 down to u0, lowered wherever `lowers` say.
-        function profile(uL, uR, lowers, tongL, tongR, chamL, chamR) {
+        function profile(uL, uR, lowers, tongL, tongR, chamL, chamR, nL, nR) {
           var pts = [];
           if (chamL) pts.push([uL, zb + fc], [uL + fc, zb]); else pts.push([uL, zb]);
           if (chamR) pts.push([uR - fc, zb], [uR, zb + fc]); else pts.push([uR, zb]);
+          // Notches up the end at u (side -1 left, +1 right), each band one
+          // step inwards; a band reaching the top takes the corner with it.
+          function bandsAt(hEnd) {
+            return notch ? notch.bands.filter(function (b) { return b[0] > zb + 1 && b[0] < hEnd - 1; }) : [];
+          }
+          var hR = hAt(uR - 1e-4), hL = hAt(uL + 1e-4), dropR = false, dropL = false;
+          if (nR) bandsAt(hR).forEach(function (b) {
+            var x = uR - notch.d;
+            if (b[1] >= hR - 0.5) { pts.push([uR, b[0]], [x, b[0]], [x, hR]); dropR = true; }
+            else pts.push([uR, b[0]], [x, b[0]], [x, b[1]], [uR, b[1]]);
+          });
           var right = uR, left = uL;
           if (tongR) { pts.push([uR, tongR.zg], [tongR.tip, tongR.zg]); right = tongR.tip; }
           if (tongL) left = tongL.tip;
@@ -2428,11 +2450,17 @@
           var prev = null, k, hh;
           for (k = 0; k + 1 < B.length; k++) {
             hh = hAt((B[k] + B[k + 1]) / 2);
-            if (prev === null) pts.push([B[k], hh]);
+            if (prev === null) { if (!dropR) pts.push([B[k], hh]); }
             else if (Math.abs(hh - prev) > 1e-9) pts.push([B[k], prev], [B[k], hh]);
             prev = hh;
           }
-          pts.push([B[B.length - 1], prev]);
+          var lb = nL ? bandsAt(hL).reverse() : [];
+          if (!(lb.length && lb[0][1] >= hL - 0.5)) pts.push([B[B.length - 1], prev]);
+          lb.forEach(function (b) {
+            var x = uL + notch.d;
+            if (b[1] >= hL - 0.5) pts.push([x, hL], [x, b[0]], [uL, b[0]]);
+            else pts.push([uL, b[1]], [x, b[1]], [x, b[0]], [uL, b[0]]);
+          });
           if (tongL) pts.push([tongL.tip, tongL.zg], [uL, tongL.zg]);
           return pts;
         }
@@ -2497,7 +2525,8 @@
             excl.push([a, b]);
             if (rem) lowers.push([a, b, zt - hS]);
           });
-          var prof = profile(-E, E, lowers, null, null, rem, rem);
+          if (notch) excl.push([-E - 1, -E + notch.d + 0.5], [E - notch.d - 0.5, E + 1]);
+          var prof = profile(-E, E, lowers, null, null, rem, rem, true, true);
           addPlate('col', c, -E, E, prof, plateHoles(-E, E, lowers, excl),
                    [{ wall: WT.bp, pos: pHi, top: zHi }, { wall: WT.bn, pos: pLo, top: zLo }]);
           if (rem) { guide(hb, ha, 1, c, zHi, true); guide(hb, ha, -1, c, zLo, true); }
@@ -2533,7 +2562,9 @@
             if (!last && !rem) excl.push([uR - t / 2, uR + 1]);
             if (tongL) excl.push([tongL.tip - 1, uL + 0.5]);
             if (tongR) excl.push([uR - 0.5, tongR.tip + 1]);
-            var prof = profile(uL, uR, lowers, tongL, tongR, rem && first, rem && last);
+            if (notch && first) excl.push([uL - 1, uL + notch.d + 0.5]);
+            if (notch && last) excl.push([uR - notch.d - 0.5, uR + 1]);
+            var prof = profile(uL, uR, lowers, tongL, tongR, rem && first, rem && last, first, last);
             addPlate('row', d, tongL ? tongL.tip : uL, tongR ? tongR.tip : uR, prof,
                      plateHoles(uL, uR, lowers, excl), hits);
           });

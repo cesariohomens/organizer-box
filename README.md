@@ -147,6 +147,7 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 - **Floor** is held across each cut by **bowtie keys**, printed separately (`-keys.stl`), that drop into bowtie slots; a 1.2 mm flange stops them falling through.
 - **Lid** parts lock with dovetails through their full thickness: a tongue on one part drops into a pocket in the next, with no loose keys.
 - **Storeys** (boxes taller than the bed) stand on a ring rising from the storey below.
+- **Fixed dividers** run the full height and are cut with the storeys. Where they meet a wall, the upper piece steps back over the ring so the storeys still stack. Removable dividers print flat, so in a box cut into storeys they stop just below the first cut.
 - Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
 
 Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
