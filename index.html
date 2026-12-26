@@ -1638,6 +1638,26 @@
         zh: ['旋转底板和盖子的图案', '在平板上旋转 90°。'],
         ja: ['底とフタのパターンを回転', '平らな部品で 90° 回転します。']
       };
+      var LB = {
+        en: { labelInS: "Card goes in", labelInTop: "From the top", labelInSides: "From the sides", labelInTopHint: "The card drops in from above.", labelInSidesHint: "The card slides in from either end, held by a border along the top and the bottom.", labelSideNoRoom: "The card is too short for a border along the top too, so it still drops in from above.", labelDropS: "Lower by", labelDropHint: "Leaves room above the holder, for example under the latch." },
+        pt: { labelInS: "Entrada da etiqueta", labelInTop: "Por cima", labelInSides: "Pelos lados", labelInTopHint: "A etiqueta entra por cima.", labelInSidesHint: "A etiqueta desliza por qualquer um dos lados e fica presa por uma borda em cima e outra em baixo.", labelSideNoRoom: "A etiqueta é baixa demais para levar também uma borda em cima, por isso continua a entrar por cima.", labelDropS: "Baixar", labelDropHint: "Deixa espaço por cima do suporte, por exemplo por baixo do trinco." },
+        es: { labelInS: "Entrada de la etiqueta", labelInTop: "Por arriba", labelInSides: "Por los lados", labelInTopHint: "La etiqueta entra por arriba.", labelInSidesHint: "La etiqueta se desliza por cualquiera de los lados y queda sujeta por un borde arriba y otro abajo.", labelSideNoRoom: "La etiqueta es demasiado baja para llevar también un borde arriba, así que sigue entrando por arriba.", labelDropS: "Bajar", labelDropHint: "Deja espacio sobre el soporte, por ejemplo bajo el cierre." },
+        fr: { labelInS: "Entrée de l'étiquette", labelInTop: "Par le haut", labelInSides: "Par les côtés", labelInTopHint: "L'étiquette entre par le haut.", labelInSidesHint: "L'étiquette glisse par l'un ou l'autre côté, tenue par un rebord en haut et un en bas.", labelSideNoRoom: "L'étiquette est trop basse pour avoir aussi un rebord en haut ; elle entre donc toujours par le haut.", labelDropS: "Abaisser de", labelDropHint: "Laisse de la place au-dessus du support, par exemple sous le loquet." },
+        de: { labelInS: "Etikett einsetzen", labelInTop: "Von oben", labelInSides: "Von der Seite", labelInTopHint: "Das Etikett wird von oben eingesteckt.", labelInSidesHint: "Das Etikett wird von einer der beiden Seiten eingeschoben und oben und unten von einem Rand gehalten.", labelSideNoRoom: "Das Etikett ist zu niedrig für einen zusätzlichen Rand oben, daher wird es weiter von oben eingesteckt.", labelDropS: "Absenken um", labelDropHint: "Lässt Platz über dem Halter, zum Beispiel unter dem Verschluss." },
+        it: { labelInS: "Inserimento etichetta", labelInTop: "Dall'alto", labelInSides: "Dai lati", labelInTopHint: "L'etichetta si infila dall'alto.", labelInSidesHint: "L'etichetta scorre da uno dei due lati ed è trattenuta da un bordo sopra e uno sotto.", labelSideNoRoom: "L'etichetta è troppo bassa per avere anche un bordo sopra, quindi si infila ancora dall'alto.", labelDropS: "Abbassa di", labelDropHint: "Lascia spazio sopra il supporto, per esempio sotto la chiusura." },
+        zh: { labelInS: "标签插入方式", labelInTop: "从上方", labelInSides: "从侧面", labelInTopHint: "标签从上方插入。", labelInSidesHint: "标签可从任一侧滑入，由上下两条边框固定。", labelSideNoRoom: "标签太矮，无法再加上边框，因此仍从上方插入。", labelDropS: "下移", labelDropHint: "在标签座上方留出空间，例如在锁扣下方。" },
+        ja: { labelInS: "ラベルの差し込み", labelInTop: "上から", labelInSides: "横から", labelInTopHint: "ラベルは上から差し込みます。", labelInSidesHint: "ラベルはどちらの横からでも差し込め、上下の縁で押さえます。", labelSideNoRoom: "ラベルが低すぎて上の縁を付けられないため、上から差し込みます。", labelDropS: "下げる", labelDropHint: "ホルダーの上に余裕を作ります。たとえば留め具の下などに。" }
+      };
+      var FT = {
+        en: { fitHingeNarrow: "No hinge: the box is {0} mm wide and the hinge knuckles need it at least {1} mm wide. The lid is shown loose.", fitHingeLid: "No hinge: the lid plate is {0} mm thick and the hinge knuckles need at least {1} mm. Make the lid thicker; until then it is shown loose.", fitHingeRim: "No hinge: the lid's foot sits {0} mm into the mouth, too deep for the hinge knuckles. Lower the rim chamfer or the lid clearance; until then the lid is shown loose.", fitPadNarrow: "No padlock hole: the latch is {0} mm wide, too narrow for three ears side by side. Make the box wider.", fitPadShort: "No padlock hole: the ears hang below the latch and need {0} mm more wall than there is. Make the box taller or pick a thinner shackle.", fitLabelShort: "No label holders: the box is {0} mm tall and a holder needs it at least {1} mm tall.", fitLabelNarrow: "No label holder on {0}: the wall's straight run is only {1} mm, too short for a card.", fitLabelRoom: "No label holder on {0}: below {1} there are {2} mm of wall, and the holder needs {3} mm. Make the box taller, or take off what sits above it.", fitLabelSide: "On {0} the card still drops in from above: it is {1} mm tall, and a border along the top as well needs {2} mm. Make the box taller.", fitLabelDrop: "The label holder on {0} only goes down {2} of the {1} mm asked: any lower and it would run into the floor.", fitHandleNarrow: "No handle on {0}: the wall's straight run is too short for the slot.", fitHandleLow: "No handle on {0}: the patterned band is only {1} mm tall, too low for the slot. Make the box taller or the rims narrower.", fitDivShort: "No compartments: there is too little height between the floor and the top for the dividers. Make the box taller or raise the divider height.", fitCause_handle: "the handle", fitCause_hinge: "the hinge", fitCause_latch: "the latch", fitCause_pad: "the latch and its padlock ears", fitCause_top: "the top of the box" },
+        pt: { fitHingeNarrow: "Sem dobradiça: a caixa tem {0} mm de largura e as charneiras precisam de pelo menos {1} mm. A tampa aparece solta.", fitHingeLid: "Sem dobradiça: a tampa tem {0} mm de espessura e as charneiras precisam de pelo menos {1} mm. Aumenta a espessura da tampa; até lá aparece solta.", fitHingeRim: "Sem dobradiça: o pé da tampa entra {0} mm na boca da caixa, fundo demais para as charneiras. Reduz o chanfro do rebordo ou a folga da tampa; até lá a tampa aparece solta.", fitPadNarrow: "Sem furo para cadeado: o trinco tem {0} mm de largura, estreito demais para três orelhas lado a lado. Aumenta a largura da caixa.", fitPadShort: "Sem furo para cadeado: as orelhas ficam por baixo do trinco e precisam de mais {0} mm de parede do que há. Aumenta a altura da caixa ou escolhe uma haste mais fina.", fitLabelShort: "Sem porta-etiquetas: a caixa tem {0} mm de altura e um porta-etiquetas precisa de pelo menos {1} mm.", fitLabelNarrow: "Parede {0}: sem porta-etiquetas, porque a parte reta da parede só tem {1} mm, curta demais para uma etiqueta.", fitLabelRoom: "Parede {0}: sem porta-etiquetas, porque por baixo {1} ficam {2} mm de parede e o porta-etiquetas precisa de {3} mm. Aumenta a altura da caixa ou tira o que está por cima.", fitLabelSide: "Parede {0}: a etiqueta continua a entrar por cima, porque tem {1} mm de altura e, com uma borda também em cima, precisa de {2} mm. Aumenta a altura da caixa.", fitLabelDrop: "Parede {0}: o porta-etiquetas só desce {2} dos {1} mm pedidos, porque mais abaixo chocava com o fundo.", fitHandleNarrow: "Parede {0}: sem pega, porque a parte reta da parede é curta demais para a ranhura.", fitHandleLow: "Parede {0}: sem pega, porque a faixa com padrão só tem {1} mm de altura, baixa demais para a ranhura. Aumenta a altura da caixa ou estreita os rebordos.", fitDivShort: "Sem compartimentos: não há altura suficiente entre o fundo e o topo para as divisórias. Aumenta a altura da caixa ou a das divisórias.", fitCause_handle: "da pega", fitCause_hinge: "da dobradiça", fitCause_latch: "do trinco", fitCause_pad: "do trinco e das orelhas do cadeado", fitCause_top: "do topo da caixa" },
+        es: { fitHingeNarrow: "Sin bisagra: la caja mide {0} mm de ancho y los nudillos necesitan al menos {1} mm. La tapa se muestra suelta.", fitHingeLid: "Sin bisagra: la tapa mide {0} mm de grosor y los nudillos necesitan al menos {1} mm. Aumenta el grosor de la tapa; mientras tanto se muestra suelta.", fitHingeRim: "Sin bisagra: el pie de la tapa entra {0} mm en la boca, demasiado para los nudillos. Reduce el chaflán del borde o la holgura de la tapa; mientras tanto se muestra suelta.", fitPadNarrow: "Sin agujero para candado: el cierre mide {0} mm de ancho, demasiado estrecho para tres orejas juntas. Aumenta el ancho de la caja.", fitPadShort: "Sin agujero para candado: las orejas cuelgan bajo el cierre y necesitan {0} mm más de pared de los que hay. Aumenta la altura de la caja o elige un arco más fino.", fitLabelShort: "Sin portaetiquetas: la caja mide {0} mm de alto y un portaetiquetas necesita al menos {1} mm.", fitLabelNarrow: "Sin portaetiquetas en {0}: el tramo recto de la pared solo mide {1} mm, demasiado corto para una etiqueta.", fitLabelRoom: "Sin portaetiquetas en {0}: bajo {1} quedan {2} mm de pared y el portaetiquetas necesita {3} mm. Aumenta la altura de la caja o quita lo que hay encima.", fitLabelSide: "En {0} la etiqueta sigue entrando por arriba: mide {1} mm de alto y, con un borde también arriba, necesita {2} mm. Aumenta la altura de la caja.", fitLabelDrop: "El portaetiquetas en {0} solo baja {2} de los {1} mm pedidos: más abajo chocaría con el fondo.", fitHandleNarrow: "Sin asa en {0}: el tramo recto de la pared es demasiado corto para la ranura.", fitHandleLow: "Sin asa en {0}: la franja con patrón solo mide {1} mm de alto, demasiado baja para la ranura. Aumenta la altura de la caja o estrecha los bordes.", fitDivShort: "Sin compartimentos: no hay altura suficiente entre el fondo y la parte superior para los separadores. Aumenta la altura de la caja o la de los separadores.", fitCause_handle: "el asa", fitCause_hinge: "la bisagra", fitCause_latch: "el cierre", fitCause_pad: "el cierre y las orejas del candado", fitCause_top: "la parte superior de la caja" },
+        fr: { fitHingeNarrow: "Pas de charnière : la boîte fait {0} mm de large et les nœuds de charnière demandent au moins {1} mm. Le couvercle est affiché libre.", fitHingeLid: "Pas de charnière : le couvercle fait {0} mm d'épaisseur et les nœuds demandent au moins {1} mm. Épaississez le couvercle ; en attendant il est affiché libre.", fitHingeRim: "Pas de charnière : le pied du couvercle entre de {0} mm dans l'ouverture, trop pour les nœuds. Réduisez le chanfrein du bord ou le jeu du couvercle ; en attendant il est affiché libre.", fitPadNarrow: "Pas de trou de cadenas : le loquet fait {0} mm de large, trop étroit pour trois oreilles côte à côte. Élargissez la boîte.", fitPadShort: "Pas de trou de cadenas : les oreilles pendent sous le loquet et demandent {0} mm de paroi de plus qu'il n'y en a. Rehaussez la boîte ou choisissez une anse plus fine.", fitLabelShort: "Pas de porte-étiquettes : la boîte fait {0} mm de haut et un porte-étiquette demande au moins {1} mm.", fitLabelNarrow: "Pas de porte-étiquette sur {0} : la partie droite de la paroi ne fait que {1} mm, trop court pour une étiquette.", fitLabelRoom: "Pas de porte-étiquette sur {0} : sous {1} il reste {2} mm de paroi et le porte-étiquette en demande {3}. Rehaussez la boîte ou retirez ce qui se trouve au-dessus.", fitLabelSide: "Sur {0}, l'étiquette entre toujours par le haut : elle fait {1} mm de haut et, avec un rebord en haut aussi, il faut {2} mm. Rehaussez la boîte.", fitLabelDrop: "Le porte-étiquette sur {0} ne descend que de {2} des {1} mm demandés : plus bas, il toucherait le fond.", fitHandleNarrow: "Pas de poignée sur {0} : la partie droite de la paroi est trop courte pour la fente.", fitHandleLow: "Pas de poignée sur {0} : la bande à motif ne fait que {1} mm de haut, trop bas pour la fente. Rehaussez la boîte ou affinez les bords.", fitDivShort: "Pas de compartiments : pas assez de hauteur entre le fond et le haut pour les cloisons. Rehaussez la boîte ou les cloisons.", fitCause_handle: "la poignée", fitCause_hinge: "la charnière", fitCause_latch: "le loquet", fitCause_pad: "le loquet et les oreilles du cadenas", fitCause_top: "le haut de la boîte" },
+        de: { fitHingeNarrow: "Kein Scharnier: Die Box ist {0} mm breit, die Scharnierknöchel brauchen mindestens {1} mm. Der Deckel wird lose gezeigt.", fitHingeLid: "Kein Scharnier: Der Deckel ist {0} mm dick, die Knöchel brauchen mindestens {1} mm. Mach den Deckel dicker; bis dahin wird er lose gezeigt.", fitHingeRim: "Kein Scharnier: Der Deckelfuß sitzt {0} mm tief in der Öffnung, zu tief für die Knöchel. Verringere die Randfase oder das Deckelspiel; bis dahin wird er lose gezeigt.", fitPadNarrow: "Kein Vorhängeschlossloch: Der Verschluss ist {0} mm breit, zu schmal für drei Laschen nebeneinander. Mach die Box breiter.", fitPadShort: "Kein Vorhängeschlossloch: Die Laschen hängen unter dem Verschluss und brauchen {0} mm mehr Wand, als da ist. Mach die Box höher oder wähle einen dünneren Bügel.", fitLabelShort: "Keine Etikettenhalter: Die Box ist {0} mm hoch, ein Halter braucht mindestens {1} mm.", fitLabelNarrow: "Kein Etikettenhalter an {0}: Das gerade Wandstück ist nur {1} mm lang, zu kurz für ein Etikett.", fitLabelRoom: "Kein Etikettenhalter an {0}: Unter {1} bleiben {2} mm Wand, der Halter braucht {3} mm. Mach die Box höher oder entferne, was darüber sitzt.", fitLabelSide: "An {0} wird das Etikett weiter von oben eingesteckt: Es ist {1} mm hoch, mit einem Rand auch oben braucht es {2} mm. Mach die Box höher.", fitLabelDrop: "Der Etikettenhalter an {0} geht nur {2} der gewünschten {1} mm nach unten: tiefer stieße er an den Boden.", fitHandleNarrow: "Kein Griff an {0}: Das gerade Wandstück ist zu kurz für die Öffnung.", fitHandleLow: "Kein Griff an {0}: Das Musterband ist nur {1} mm hoch, zu niedrig für die Öffnung. Mach die Box höher oder die Ränder schmaler.", fitDivShort: "Keine Fächer: Zwischen Boden und Oberkante ist zu wenig Höhe für die Trennwände. Mach die Box oder die Trennwände höher.", fitCause_handle: "dem Griff", fitCause_hinge: "dem Scharnier", fitCause_latch: "dem Verschluss", fitCause_pad: "dem Verschluss und seinen Schlosslaschen", fitCause_top: "der Oberkante der Box" },
+        it: { fitHingeNarrow: "Niente cerniera: la scatola è larga {0} mm e i nodi della cerniera richiedono almeno {1} mm. Il coperchio è mostrato libero.", fitHingeLid: "Niente cerniera: il coperchio è spesso {0} mm e i nodi richiedono almeno {1} mm. Aumenta lo spessore del coperchio; intanto è mostrato libero.", fitHingeRim: "Niente cerniera: il piede del coperchio entra di {0} mm nella bocca, troppo per i nodi. Riduci lo smusso del bordo o il gioco del coperchio; intanto è mostrato libero.", fitPadNarrow: "Niente foro per lucchetto: la chiusura è larga {0} mm, troppo stretta per tre orecchie affiancate. Allarga la scatola.", fitPadShort: "Niente foro per lucchetto: le orecchie pendono sotto la chiusura e richiedono {0} mm di parete in più di quelli disponibili. Alza la scatola o scegli un arco più sottile.", fitLabelShort: "Niente portaetichette: la scatola è alta {0} mm e un portaetichette richiede almeno {1} mm.", fitLabelNarrow: "Niente portaetichette su {0}: il tratto dritto della parete è di soli {1} mm, troppo corto per un'etichetta.", fitLabelRoom: "Niente portaetichette su {0}: sotto {1} restano {2} mm di parete e il portaetichette ne richiede {3}. Alza la scatola o togli quello che c'è sopra.", fitLabelSide: "Su {0} l'etichetta si infila ancora dall'alto: è alta {1} mm e, con un bordo anche sopra, servono {2} mm. Alza la scatola.", fitLabelDrop: "Il portaetichette su {0} scende solo di {2} dei {1} mm richiesti: più in basso toccherebbe il fondo.", fitHandleNarrow: "Niente maniglia su {0}: il tratto dritto della parete è troppo corto per l'asola.", fitHandleLow: "Niente maniglia su {0}: la fascia con motivo è alta solo {1} mm, troppo bassa per l'asola. Alza la scatola o restringi i bordi.", fitDivShort: "Niente scomparti: non c'è abbastanza altezza tra il fondo e la cima per i divisori. Alza la scatola o i divisori.", fitCause_handle: "la maniglia", fitCause_hinge: "la cerniera", fitCause_latch: "la chiusura", fitCause_pad: "la chiusura e le orecchie del lucchetto", fitCause_top: "la cima della scatola" },
+        zh: { fitHingeNarrow: "无法安装铰链：盒子宽 {0} mm，铰链节至少需要 {1} mm。盖子按活动盖显示。", fitHingeLid: "无法安装铰链：盖板厚 {0} mm，铰链节至少需要 {1} mm。请加厚盖子；在此之前按活动盖显示。", fitHingeRim: "无法安装铰链：盖子的底脚伸入盒口 {0} mm，对铰链节来说太深。请减小口沿倒角或盖子间隙；在此之前按活动盖显示。", fitPadNarrow: "无法开挂锁孔：锁扣宽 {0} mm，放不下并排的三个耳片。请加宽盒子。", fitPadShort: "无法开挂锁孔：耳片挂在锁扣下方，还需要比现有多 {0} mm 的盒壁。请加高盒子或选择更细的锁梁。", fitLabelShort: "无法安装标签座：盒子高 {0} mm，标签座至少需要 {1} mm。", fitLabelNarrow: "{0}无法安装标签座：该壁的直段只有 {1} mm，放不下标签。", fitLabelRoom: "{0}无法安装标签座：{1}下方只剩 {2} mm 盒壁，而标签座需要 {3} mm。请加高盒子，或去掉上方的部件。", fitLabelSide: "{0}的标签仍从上方插入：标签高 {1} mm，再加上方边框需要 {2} mm。请加高盒子。", fitLabelDrop: "{0}的标签座只下移了 {2} mm（要求 {1} mm）：再往下会碰到底部。", fitHandleNarrow: "{0}无法开提手：该壁的直段太短，放不下开孔。", fitHandleLow: "{0}无法开提手：花纹带只有 {1} mm 高，放不下开孔。请加高盒子或减窄口沿。", fitDivShort: "无法设置分隔格：底部到顶部的高度不够放分隔板。请加高盒子或提高分隔板高度。", fitCause_handle: "提手", fitCause_hinge: "铰链", fitCause_latch: "锁扣", fitCause_pad: "锁扣和挂锁耳片", fitCause_top: "盒子顶部" },
+        ja: { fitHingeNarrow: "ヒンジなし：箱の幅は {0} mm で、ヒンジの節には少なくとも {1} mm 必要です。フタは置きフタとして表示します。", fitHingeLid: "ヒンジなし：フタの厚さは {0} mm で、節には少なくとも {1} mm 必要です。フタを厚くしてください。それまでは置きフタとして表示します。", fitHingeRim: "ヒンジなし：フタの足が口に {0} mm 入り込み、節には深すぎます。縁の面取りかフタのすき間を小さくしてください。それまでは置きフタとして表示します。", fitPadNarrow: "南京錠の穴なし：留め具の幅が {0} mm で、耳を3枚並べるには狭すぎます。箱を広くしてください。", fitPadShort: "南京錠の穴なし：耳は留め具の下に下がるため、壁があと {0} mm 足りません。箱を高くするか、細いツルを選んでください。", fitLabelShort: "ラベルホルダーなし：箱の高さは {0} mm で、ホルダーには少なくとも {1} mm 必要です。", fitLabelNarrow: "{0}にラベルホルダーなし：壁の直線部分が {1} mm しかなく、ラベルには短すぎます。", fitLabelRoom: "{0}にラベルホルダーなし：{1}の下に残る壁は {2} mm で、ホルダーには {3} mm 必要です。箱を高くするか、上にあるものを外してください。", fitLabelSide: "{0}のラベルは上から差し込みます：高さ {1} mm で、上の縁も付けるには {2} mm 必要です。箱を高くしてください。", fitLabelDrop: "{0}のラベルホルダーは指定の {1} mm のうち {2} mm だけ下げました：それ以上下げると底に当たります。", fitHandleNarrow: "{0}に取っ手なし：壁の直線部分が短すぎて穴が入りません。", fitHandleLow: "{0}に取っ手なし：模様の帯が {1} mm しかなく、穴には低すぎます。箱を高くするか縁を細くしてください。", fitDivShort: "仕切りなし：底から上端までの高さが仕切りには足りません。箱を高くするか、仕切りの高さを上げてください。", fitCause_handle: "取っ手", fitCause_hinge: "ヒンジ", fitCause_latch: "留め具", fitCause_pad: "留め具と南京錠の耳", fitCause_top: "箱の上端" }
+      };
       var SPLITS = {
         en: { bedS: 'Printer bed', bedHint: 'The box is cut into parts that fit this bed.',
               splitNone: 'Fits your bed in one piece.',
@@ -1740,7 +1760,7 @@
           secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
           share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
-        }, DV[code], PIN[code], SPLITS[code]);
+        }, DV[code], PIN[code], SPLITS[code], LB[code], FT[code]);
       });
     })(window.I18N);
   </script>
@@ -1928,6 +1948,11 @@
           // Asked-for card width per wall. Zero leaves it to the wall.
           widthXP: Math.max(0, num(o.widthXP, 0)), widthXN: Math.max(0, num(o.widthXN, 0)),
           widthYP: Math.max(0, num(o.widthYP, 0)), widthYN: Math.max(0, num(o.widthYN, 0)),
+          // Per wall: how far the holder is lowered, and whether the card
+          // slides in from the ends instead of dropping in from the top.
+          dropXP: Math.max(0, num(o.dropXP, 0)), dropXN: Math.max(0, num(o.dropXN, 0)),
+          dropYP: Math.max(0, num(o.dropYP, 0)), dropYN: Math.max(0, num(o.dropYN, 0)),
+          sideXP: !!o.sideXP, sideXN: !!o.sideXN, sideYP: !!o.sideYP, sideYN: !!o.sideYN,
           withLid: !!o.withLid,
           lidT: lidT, lidMinT: lidMinT, lidClear: lidClear, lidMaxClear: lidMaxClear,
           lidGrip: !!o.lidGrip, lidHoneycomb: !!o.lidHoneycomb,
@@ -2182,6 +2207,7 @@
           card: card, emb: emb, slot: slot, depth: depth, rise: rise,
           sill: sill, lip: lip, post: post, fit: fit,
           winH: winH, minCard: 2 * 8 - fit, round: round, roundSteps: 8,
+          roof: 1.2,                            // over the card, when it slides in from the ends
           ok: winH >= 6
         };
       }
@@ -2211,11 +2237,24 @@
           // instead of level with the mouth, and the card still drops in from
           // above, since the frame stands clear of the skin.
           sd.zTop = sd.grip ? gripFloor(P) - 2 : P.boxZ;
+          // What holds it down, so a holder that will not fit can say why.
+          sd.cap = sd.grip ? 'handle' : null;
           // A hinged lid claims the top of the back and front walls, so the
           // holder drops below the hinge web or the latch root.
-          if (P.lidHinged && sd.k === 'yn') sd.zTop = Math.min(sd.zTop, P.hinge.bottom - 1.5);
-          if (P.lidHinged && sd.k === 'yp') sd.zTop = Math.min(sd.zTop, P.latch.z0 - 1.5);
-          sd.zLedge = sd.zTop - L.winH;
+          if (P.lidHinged && sd.k === 'yn' && P.hinge.bottom - 1.5 < sd.zTop) { sd.zTop = P.hinge.bottom - 1.5; sd.cap = 'hinge'; }
+          if (P.lidHinged && sd.k === 'yp' && P.latch.z0 - 1.5 < sd.zTop) { sd.zTop = P.latch.z0 - 1.5; sd.cap = P.padlock ? 'pad' : 'latch'; }
+          // Lowered on request, and never further than the wall has room for.
+          // Slid in from the ends, the card runs under a roof that holds it
+          // down, with a border along the top as well as the bottom.
+          sd.side = !!P["side" + sd.wall] && L.winH >= 2 * L.lip + 2 * L.round + 0.5;
+          sd.drop = Math.max(0, Math.min(P['drop' + sd.wall] || 0,
+            sd.zTop - (sd.side ? L.roof : 0) - L.winH - L.sill - L.rise - P.floorTop - 2));
+          sd.zTop -= sd.drop;
+          // Wall it has below that top, against what it takes.
+          sd.need = L.winH + L.sill + L.rise + (sd.side ? L.roof : 0);
+          sd.have = sd.zTop + sd.drop - P.floorTop - 2;
+          sd.zCard = sd.zTop - (sd.side ? L.roof : 0);
+          sd.zLedge = sd.zCard - L.winH;
           sd.room = sd.zLedge - L.sill - L.rise >= P.floorTop + 2;
           sd.ok = L.ok && sd.inner >= 8 && sd.room;
           return sd;
@@ -2623,6 +2662,51 @@
           if (x1 > f[0] - m && x0 < f[1] + m && y1 > f[2] - m && y0 < f[3] + m) return true;
         }
         return false;
+      }
+
+      // Everything that was asked for and left out, each with what stops it:
+      // [message key, ...values]. Walls go by their key (XP, YN, ...).
+      function fitIssues(P, o) {
+        var out = [], r = P.cornerR;
+        if (!P.valid) return out;
+        if (P.withLid && o.lidMode === 'hinged' && !P.lidHinged && P.hinge) {
+          var H = P.hinge;
+          var segMin = 3 * 6 + 2 * H.gapX;
+          if ((2 * H.half - (H.segs.length - 1) * H.gapX) / H.segs.length < 6)
+            out.push(['fitHingeNarrow', P.boxX, Math.ceil(segMin + 2 * r + 2)]);
+          else if (P.lidT - (H.Rk - H.footInset) <= 0.6)
+            out.push(['fitHingeLid', P.lidT, Math.ceil((H.Rk - H.footInset + 0.7) * 10) / 10]);
+          else out.push(['fitHingeRim', H.footInset]);
+        }
+        if (P.padNoFit && P.pad) {
+          var E = P.pad, Lt = P.latch;
+          if (!(Lt.te * 1.5 + 0.4 < Lt.w / 2)) out.push(['fitPadNarrow', Lt.w]);
+          else out.push(['fitPadShort', Math.ceil(P.floorT + 2 - E.low + 0.1)]);
+        }
+        var L = labelSpec(P), sides = labelSides(P);
+        var anyLabel = sides.some(function (sd) { return P['label' + sd.wall]; });
+        if (anyLabel && !L.ok) {
+          out.push(['fitLabelShort', P.boxZ, Math.ceil(P.boxZ - (P.boxZ - (P.floorTop + 2) - L.rise - L.sill) + 6)]);
+        } else sides.forEach(function (sd) {
+          if (!P['label' + sd.wall]) return;
+          if (sd.inner < 8) out.push(['fitLabelNarrow', sd.wall, 2 * sd.half]);
+          else if (!sd.room) out.push(['fitLabelRoom', sd.wall, sd.cap || 'top', Math.max(0, sd.have), sd.need]);
+          else {
+            if (P['side' + sd.wall] && !sd.side) out.push(['fitLabelSide', sd.wall, L.winH, 2 * L.lip + 2 * L.round + 0.5]);
+            if ((P['drop' + sd.wall] || 0) > sd.drop + 0.05) out.push(['fitLabelDrop', sd.wall, P['drop' + sd.wall], sd.drop]);
+          }
+        });
+        ['XP', 'XN', 'YP', 'YN'].forEach(function (W) {
+          if (!P['handle' + W]) return;
+          var half = (W[0] === 'X' ? P.boxY : P.boxX) / 2 - r;
+          if (handleSpec(P, half)) return;
+          if (half <= 14) out.push(['fitHandleNarrow', W]);
+          else out.push(['fitHandleLow', W, P.band]);
+        });
+        var Ly = P.layout;
+        if (Ly && !P.div && (Ly.cols.length > 1 || Ly.rows.some(function (rw) { return rw.length > 1; })))
+          out.push(['fitDivShort']);
+        return out;
       }
 
       // ------------------------------------------------------------ splitting
@@ -3463,11 +3547,11 @@
         // of the section that lifts, not the front, so the frame turns its own
         // corner the same way the opening does. The chamfer underneath rides
         // up with it and stays at 45 degrees, so it still needs no support.
-        function end(zTop, zBase, uEnd, uIn, R, j) {
+        function end(zTop, zBase, uEnd, uIn, R, j, back) {
           var th = Math.PI * (1 + 0.5 * j / L.roundSteps);
           return {
             u: uIn + (uEnd - uIn) * -Math.cos(th),
-            p: profile(zBase + R * (1 + Math.sin(th)), zTop, zTop)
+            p: profile(zBase + R * (1 + Math.sin(th)), zTop, back == null ? zTop : back)
           };
         }
 
@@ -3522,8 +3606,11 @@
           outer = sd.outer;
           inner = sd.inner;
           zL = sd.zLedge; zBase = zL - L.sill;
-          ret = profile(zBase, sd.zTop, zL);      // return, gripping the edge
-          post = profile(zBase, sd.zTop, sd.zTop); // post, solid to the top
+          // Slid in from the ends: the returns stop under the top border, and
+          // the ends stay open behind them instead of closing in a post.
+          var rTop = sd.side ? sd.zCard - L.lip : sd.zTop;
+          ret = profile(zBase, rTop, zL);         // return, gripping the edge
+          post = sd.side ? ret : profile(zBase, sd.zTop, sd.zTop); // post, solid to the top
 
           R = Math.min(L.round, (inner - L.lip) * 0.8);
           edge = inner - L.lip;
@@ -3533,18 +3620,27 @@
           // out from the inner end, so that when the two meet the arc lands on
           // the station already there instead of a hair short of it.
           Ro = Math.min(L.round, L.post);
+          // Open ends keep the pocket's floor level right out to the end.
+          if (sd.side) Ro = Math.min(Ro, (L.sill - 0.2) / 2);
           into = inner + (L.post - Ro);
 
           st = [];
-          for (j = 0; j <= L.roundSteps; j++) st.push(end(sd.zTop, zBase, -outer, -into, Ro, j));
+          for (j = 0; j <= L.roundSteps; j++) st.push(end(rTop, zBase, -outer, -into, Ro, j, sd.side ? zL : null));
           st.push({ u: -inner, p: post },
                   { u: -inner, p: ret }, { u: -edge, p: ret });
           for (j = 0; j <= L.roundSteps; j++) st.push(arc(zBase, zL, -edge, -flat, R, j));
           for (j = L.roundSteps; j >= 0; j--) st.push(arc(zBase, zL, edge, flat, R, j));
           st.push({ u: edge, p: ret }, { u: inner, p: ret },
                   { u: inner, p: post });
-          for (j = L.roundSteps; j >= 0; j--) st.push(end(sd.zTop, zBase, outer, into, Ro, j));
+          for (j = L.roundSteps; j >= 0; j--) st.push(end(rTop, zBase, outer, into, Ro, j, sd.side ? zL : null));
           sweepVar(sd, st);
+          // The top border and the roof, end to end, sitting on the returns.
+          // Its underside bridges from one return to the other.
+          if (sd.side) {
+            var zc = sd.zCard, top = [[L.slot, zc], [L.slot, zc - L.lip], [L.depth, zc - L.lip],
+                                      [L.depth, sd.zTop], [-L.emb, sd.zTop], [-L.emb, zc]];
+            sweepVar(sd, [{ u: -outer, p: top }, { u: outer, p: top }]);
+          }
           made++;
         }
         return made;
@@ -3760,7 +3856,7 @@
         // the text grows until it just fits that, whatever the box's size.
         var pad = clamp(Math.min(w, hgt) * 0.09, 0.8, 2.2);
         var winW = 2 * (sd.inner - L.lip) - 2 * pad;
-        var winH = hgt - L.lip - 2 * pad;
+        var winH = hgt - (sd.side ? 2 : 1) * L.lip - 2 * pad;
         // The plate ends here, so the preview can paint the letters on their
         // own without the two ever parting company in the file.
         var base = s.done().length;
@@ -3781,7 +3877,7 @@
                 lo[1] = Math.min(lo[1], q[1]); hi[1] = Math.max(hi[1], q[1]);
               });
             });
-            var dx = -(lo[0] + hi[0]) / 2, dy = L.lip / 2 - (lo[1] + hi[1]) / 2;
+            var dx = -(lo[0] + hi[0]) / 2, dy = (sd.side ? 0 : L.lip / 2) - (lo[1] + hi[1]) / 2;
             loops.forEach(function (r) {
               r.forEach(function (q) { q[0] += dx; q[1] += dy; });
             });
@@ -3805,7 +3901,7 @@
         var sd = labelSides(P).filter(function (x) { return x.wall === wall; })[0];
         if (!sd) return v;
         // Centred in the pocket, so the same gap shows front and back.
-        var gap = (L.slot - L.card) / 2, zMid = (sd.zLedge + sd.zTop) / 2;
+        var gap = (L.slot - L.card) / 2, zMid = (sd.zLedge + sd.zCard) / 2;
         var out = new Float32Array(v.length);
         for (i = 0; i < v.length; i += 3) {
           var d = sd.p + gap + v[i + 2], u = v[i];
@@ -4860,7 +4956,7 @@
 
       root.BoxEngine = {
         DEFAULTS: D, PATTERNS: PATTERNS, previewCells: previewCells, compute: compute, build: build, buildLid: buildLid,
-        labelSpec: labelSpec, labelSides: labelSides,
+        labelSpec: labelSpec, labelSides: labelSides, fitIssues: fitIssues,
         labelPlate: labelPlate, placeLabel: placeLabel, placeLid: placeLid,
         toStl: toStl, toZip: toZip, divSizes: divSizes, splitModel: splitModel, onBed: onBed, upsideDown: upsideDown
       };
@@ -5700,10 +5796,6 @@
       var label = React.useMemo(function () { return BE.labelSpec(P); }, [P]);
       var sides = React.useMemo(function () { return P.valid ? BE.labelSides(P) : []; }, [P]);
       function sideOf(w) { return sides.filter(function (x) { return x.wall === w; })[0]; }
-      var cramped = label.ok ? WALLS.filter(function (w) {
-        var sd = sideOf(w);
-        return o['label' + w] && sd && !sd.room;
-      }).map(function (w) { return t('side' + w); }) : [];
 
       var font = useFont();
       var texts = WALLS.map(function (w) { return o['text' + w]; }).join('\u0000');
@@ -5978,8 +6070,15 @@
         if (P.split && P.div && P.div.removable && P.div.plates.some(function (pl) {
           return pl.uR - pl.uL > Math.max(P.bed.x, P.bed.y) - 4;
         })) warnings.push(['warn', t('divTooLong')]);
-        if (P.padNoFit) warnings.push(['warn', t('padNoFit')]);
-        if (o.withLid && o.lidMode === 'hinged' && !P.lidHinged) warnings.push(['warn', t('hingeNoFit')]);
+        // Whatever was asked for and could not be made, and why.
+        BE.fitIssues(P, o).forEach(function (f) {
+          var a = f.slice(1).map(function (x) {
+            if (typeof x === 'number') return n1(x);
+            if (/^[XY][PN]$/.test(x)) return t('side' + x);
+            return /^(handle|hinge|latch|pad|top)$/.test(x) ? t('fitCause_' + x) : x;
+          });
+          warnings.push(['warn', t.apply(null, [f[0]].concat(a))]);
+        });
       }
       var litres = model ? model.area * (P.boxZ - P.floorT) / 1e6 : 0;
       var cm3 = (wantsBox && model ? model.volume + model.divVolume : 0) + (wantsLid && lidModel ? lidModel.volume : 0)
@@ -6196,10 +6295,20 @@
                     min: n1(Math.min(sd.minCard, sd.maxCard)), max: n1(sd.maxCard), step: 0.5,
                     onChange: function (v) { set('width' + w, v); }
                   })) : null,
+                sd ? h(Field, { id: 'side' + w, label: t('labelInS'), hint: t(sd.side ? 'labelInSidesHint' : 'labelInTopHint') },
+                  h(Seg, {
+                    label: t('labelInS'), value: o['side' + w] ? 'side' : 'top',
+                    options: [['top', t('labelInTop')], ['side', t('labelInSides')]],
+                    onChange: function (v) { set('side' + w, v === 'side'); }
+                  })) : null,
+                sd ? h(Field, { id: 'drop' + w, label: t('labelDropS'), hint: t('labelDropHint') },
+                  h(Num, {
+                    id: 'drop' + w, value: n1(sd.drop), min: 0, max: 200, step: 1,
+                    onChange: function (v) { set('drop' + w, v); }
+                  })) : null,
                 made && made.part.size > 0 && made.part.size < 4 ? h(Note, { kind: 'warn' }, t('labelSmall')) : null
               );
             }),
-            cramped.length ? h(Note, { kind: 'warn' }, t('labelNoRoomS', cramped.join(', '))) : null,
             font.failed && labelsOn.length ? h(Note, { kind: 'warn' }, t('labelFontOff')) : null,
             labelsOn.length ? h('div', { className: 'swatches' },
               h(Swatch, { label: t('labelBaseColour'), value: cardColour, onChange: function (v) { set('cardColour', v); } }),

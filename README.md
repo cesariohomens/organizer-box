@@ -90,6 +90,11 @@ A three-sided raised frame on the outer skin of each wall you pick: bottom sill 
 | Bottom corners | Same radius on the opening, the outer outline, and the card (capped by the 2 mm post) |
 | Top edge | Square — that is how you insert and pull the card |
 
+Each holder has two more settings:
+
+- **Card goes in** — *From the top* (the frame above) or *From the sides*: the frame gets a border along the top as well, under a 1.2 mm roof, and both ends stay open, so the card slides in from either end. The top border prints as a bridge between the two returns. Handy on the front wall under a hinged lid's latch, where nothing can drop in from above.
+- **Lower by** — moves the holder down the wall by that many millimetres (as far as the wall has room), to leave space above it.
+
 A wall may carry **both** a handle and a label holder. When it does, the frame sits 2 mm below the deepest point of the handle opening. If the box is too short for both, the UI names the walls that do not fit instead of silently dropping the frame.
 
 ### Printed labels
@@ -214,6 +219,7 @@ organizer-box/
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet. Drag its grabber between three heights (just the download button, half, nearly full screen), or tap it to fold and unfold. Turned on its side, a phone gets the desktop layout with a narrower side panel.
 - **Narrow windows:** between 821 and 1279 px the toolbar and read-outs rearrange so nothing overlaps, and the 3D view re-frames whenever the window changes shape.
+- **What does not fit:** whenever something you turned on cannot be made (a hinge, the padlock hole, a label holder, a handle, compartments) or is made smaller than asked (a holder lowered less than you typed), a warning over the model says which part, on which wall, and why, with the measurements: for example how much wall a holder has below the latch and how much it needs.
 - **Responsiveness:** big boxes with fine patterns rebuild once a slider settles, rather than on every step.
 
 ## License
