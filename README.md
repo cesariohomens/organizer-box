@@ -2,9 +2,9 @@
 
 A single-page browser app that generates made-to-measure **organizer boxes** for FDM 3D printing, with patterned walls, compartments, labels and a loose or hinged lid. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
 
-![Organizer Box — light: diamond pattern, compartments, a label, and a hinged lid with a padlock hole](docs/screenshots/01-overview.jpg)
+![Organizer Box — light: diamond pattern, compartments, a label, and a hinged lid with a padlock hole](docs/screenshots/01-overview-light.jpg)
 
-![Organizer Box — dark: triangle pattern, perforated floor, handles, a printed label and coloured removable dividers](docs/screenshots/02-dark-patterns.jpg)
+![Organizer Box — dark: triangle pattern, perforated floor, handles, a printed label and coloured removable dividers](docs/screenshots/02-overview-dark.jpg)
 
 ## What you get
 
