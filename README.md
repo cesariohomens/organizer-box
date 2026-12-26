@@ -20,7 +20,7 @@ Languages: English, Portuguese, Spanish, French, German, Italian, Simplified Chi
 
 ## Quick start
 
-1. Open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
+1. Open the app at **https://cesariohomens.github.io/organizer-box/**, or open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
 2. Pick a preset or type the outer size, and set your printer bed.
 3. Choose a wall pattern, then add what you need: a perforated floor, handles, compartments, label holders (with text, a width of your own or fitted to the text, and colours) and a loose or hinged lid.
 4. Orbit the 3D preview (drag to orbit, wheel to zoom, Shift+drag to pan).
@@ -182,6 +182,21 @@ When something you turned on cannot be made, the app leaves it out instead of bu
 
 ![A warning that a 40 mm box has too little wall under the latch for the padlock ears, and how much more it needs](docs/screenshots/06-fit-warning.jpg)
 
+## Links and agents
+
+A link can open the app with a finished design. Besides the compact `#p=…` links the Share button makes, the app reads plain `name=value` settings after `?` or `#`, which people and AI agents can write by hand:
+
+```
+https://cesariohomens.github.io/organizer-box/?size=160x120x80&lid=hinged&padlock=true&labelYP=true&textYP=TOOLS&fitYP=true
+```
+
+- Names are the settings' own names (`boxX`, `pattern`, `labelYP`, `divX`…), plus the shortcuts `size=WxLxH`, `bed=XxYxZ` and `lid=none|loose|hinged`. Walls are `YP` front, `YN` back, `XN` left, `XP` right.
+- Anything left out takes its default, and the link replaces the current design. Booleans take `true`/`false`, `1`/`0`, `yes`/`no` or `on`/`off`; colours are six hex digits (`colour=3a7bd5`); compartment layouts are `divCols=1,2` and `divRows=1,1;2,1,1`.
+- Out-of-range numbers are clamped. Unknown names and unreadable values are skipped and listed in the browser console.
+- The settings are taken out of the address bar once read, so later changes do not sit under a stale link.
+
+The full list of settings, with types, defaults and ranges, a few examples, the compact-link format and the engine's functions are in [`llms.txt`](llms.txt), also served at https://cesariohomens.github.io/organizer-box/llms.txt for agents to read. The page builds everything in the browser, so a plain HTTP fetch returns no STL: an agent either hands the link to a person, or drives a browser and presses Download.
+
 ## Download behaviour
 
 | Preview shows | Button | Result |
@@ -219,6 +234,7 @@ The 3D preview and the downloaded files share the same triangle soup, so what yo
 organizer-box/
 ├── index.html              # UI, i18n, geometry engine, STL/ZIP export
 ├── README.md
+├── llms.txt                # Settings and link format, for AI agents
 ├── LICENSE
 ├── .gitignore
 └── docs/
@@ -230,7 +246,7 @@ organizer-box/
 - **Liquid-glass layout:** the model fills the window, and the settings, the tools and the read-outs float above it on translucent glass. **Light** and **dark** follow the system, or the sun/moon button holds either one.
 - **Sections:** Size, Walls, Handles, Compartments, Labels, Lid and Colours fold open and closed, each echoing its current value. Handles, compartments and labels are picked on a plan view of the box.
 - **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
-- **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server.
+- **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server. Links can also be written by hand (see [Links and agents](#links-and-agents)).
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet. Drag its grabber between three heights (just the download button, half, nearly full screen), or tap it to fold and unfold. Turned on its side, a phone gets the desktop layout with a narrower side panel.
 - **Narrow windows:** between 821 and 1279 px the toolbar and read-outs rearrange so nothing overlaps, and the 3D view re-frames whenever the window changes shape.

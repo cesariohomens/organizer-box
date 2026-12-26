@@ -1,0 +1,105 @@
+# Organizer Box
+
+> A single-page browser app that designs made-to-measure organizer boxes for FDM 3D printing (patterned walls, compartments, label holders, loose or hinged lid) and exports watertight binary STL files. Everything runs in the visitor's browser: there is no server and no API that returns files.
+
+App: https://cesariohomens.github.io/organizer-box/
+Source and full README: https://github.com/cesariohomens/organizer-box
+
+## What an agent can do
+
+- Without a browser: build a link that opens the app with a finished design, and give it to a person. They open it, check the preview and press Download. This is the main way to hand over a design.
+- With a browser that runs JavaScript: open such a link, read any warnings over the model, and press the download button; or call the engine directly (see "Engine" below).
+- An HTTP fetch of the page returns only HTML and scripts. It never returns an STL.
+
+## Readable links
+
+Put settings after `?` (or after `#`) as `name=value` pairs joined with `&`:
+
+    https://cesariohomens.github.io/organizer-box/?size=150x100x60&pattern=diamond&lid=hinged&padlock=true&labelYP=true&textYP=M3%20SCREWS&fitYP=true
+
+Rules:
+
+- Anything not given takes its default (table below). The link replaces the visitor's current design.
+- Names are case-sensitive. Unknown names and values that cannot be read are skipped, and the browser console lists them ("Organizer Box: ignored link settings: …").
+- Booleans: `true`/`false`, `1`/`0`, `yes`/`no` or `on`/`off`. A name with no `=value` means true.
+- Numbers are millimetres unless the table says otherwise. Out-of-range values are clamped by the app, not rejected.
+- Text: URL-encode it (`%20` or `+` for a space). At most 60 characters.
+- Colours: six hex digits, with or without `#` (write `#` as `%23`), e.g. `colour=3a7bd5`. `none` returns an optional colour to its automatic value.
+- When the same setting is given twice, the last one wins (also between `size` and `boxZ`).
+
+Shortcuts:
+
+| Name | Value | Sets |
+|---|---|---|
+| `size` | `WxLxH`, e.g. `150x100x60` | `boxX`, `boxY`, `boxZ` |
+| `bed` | `XxYxZ`, e.g. `220x220x250` | `bedX`, `bedY`, `bedZ` |
+| `lid` | `none`, `loose` or `hinged` | `withLid` and `lidMode` |
+
+Walls are named by their side: `YP` front (+Y), `YN` back (−Y), `XN` left (−X), `XP` right (+X). Every per-wall setting below exists four times, e.g. `labelYP`, `labelYN`, `labelXN`, `labelXP`.
+
+## Settings
+
+| Name | Type | Default | Range or values | Meaning |
+|---|---|---|---|---|
+| `boxX`, `boxY`, `boxZ` | number | 100, 200, 64 | X, Y 24–1000; Z 10–1000 | Outer width, length, height |
+| `wall` | number | 3 | 1 … shorter side / 5 | Wall thickness |
+| `floorT` | number | 3 | 0.8 … Z / 3 | Floor thickness |
+| `baseH` | number | 7 | 0 … what is left | Solid band at the bottom of the wall |
+| `rimH` | number | 7 | 1.5 … Z / 2 | Solid band at the top of the wall |
+| `cornerR` | number | 10 | wall … shorter side / 2 − wall − 0.5 | Corner radius |
+| `pattern` | text | `hex` | `hex`, `diamond`, `round`, `triangle`, `slots`, `brick`, `solid` | Wall pattern (`round` = circles, `slots` = fluted) |
+| `cell` | number | 10 | 3–80 | Pattern cell size |
+| `rib` | number | 1.333 | 0.3 … 0.7 × cell | Material between openings |
+| `floorHoneycomb` | boolean | false | | Cut the pattern through the floor |
+| `plateRotate` | boolean | false | | Turn the floor and lid pattern 90° |
+| `handle{W}` | boolean | false | | Finger slot near the top of wall W |
+| `label{W}` | boolean | false | | Label holder on wall W |
+| `text{W}` | text | empty | ≤ 60 characters | Text embossed on that wall's printed card |
+| `width{W}` | number | 0 | 0 = as wide as the wall allows | Card width |
+| `fit{W}` | boolean | false | | Card as wide as its text needs (overrides `width{W}`) |
+| `side{W}` | boolean | false | | Card slides in from the ends instead of the top |
+| `drop{W}` | number | 0 | ≥ 0, limited by the wall | Lower the holder by this much |
+| `withLid` | boolean | false | | Make a lid |
+| `lidMode` | text | `loose` | `loose`, `hinged` | Lid type (hinge on the back, latch on the front) |
+| `lidT` | number | 4 | ~3.5 … 20 | Lid plate thickness |
+| `lidClear` | number | 0.3 | 0 … ~1.5 | Lid fit clearance per side |
+| `lidGrip` | boolean | false | | Finger slot in the lid |
+| `lidHoneycomb` | boolean | false | | Pattern through the lid |
+| `padlock` | boolean | false | | Padlock hole at the latch (hinged lid only) |
+| `padD` | number | 6 | 3–10 | Padlock shackle diameter |
+| `divX`, `divY` | number | 1, 1 | 1–12, at least 5 mm per compartment | Even grid of compartments along X and Y |
+| `divMain` | text | `x` | `x`, `y` | Direction of the main columns |
+| `divCols` | list | none | e.g. `1,2,1` (weights, ≤ 12) | Relative column sizes; overrides `divX`/`divY` |
+| `divRows` | list of lists | none | e.g. `1,1;2,1,1` (one group per column) | Relative compartment sizes inside each column |
+| `divMode` | text | `fixed` | `fixed`, `removable` | Dividers fused to the box, or printed separately |
+| `divT` | number | 1.6 | 0.8–5 | Divider thickness |
+| `divH` | number | 100 | 20–100 (% of the usable height) | Divider height |
+| `divPattern` | text | `solid` | same values as `pattern` | Pattern through the dividers |
+| `divClear` | number | 0.25 | 0.1–0.8 | Fit clearance of removable dividers |
+| `bedX`, `bedY`, `bedZ` | number | 256, 256, 256 | X, Y 100–1000; Z 60–1000 | Printer bed; a bigger box is cut into parts that slot together |
+| `colour` | colour | `5b6470` | | Box colour (preview only, STL has no colour) |
+| `lidColour`, `divColour`, `cardColour`, `inkColour` | colour | automatic | | Lid, dividers, label card and label text colours (preview only) |
+
+Some features need room. When something cannot be made (for example a padlock hole on a box that is too short, or a label holder that does not fit under the latch), the app leaves it out and shows a warning over the model saying what, where and why, with the measurements.
+
+## Examples
+
+- Simple tray, 120 × 80 × 40 mm: `?size=120x80x40`
+- Drawer insert with 3 × 2 compartments and a solid wall: `?size=200x150x50&pattern=solid&divX=3&divY=2`
+- Box with a hinged, lockable lid and a front label: `?size=160x120x80&lid=hinged&padlock=true&labelYP=true&textYP=TOOLS&fitYP=true&sideYP=true`
+- Uneven compartments (one wide column, then a column split 2:1:1): `?size=200x150x60&divCols=1,1&divRows=1;2,1,1`
+- Big box cut for a 220 mm printer: `?size=400x300x300&bed=220x220x250&lid=loose`
+
+## Compact links
+
+The app's Share button makes links of the form `…/#p=CODE`, where CODE is base64url (no padding) of a UTF-8 JSON object holding only the settings that differ from the defaults, with the same names and types as above (`divCols` as `[1,2]`, `divRows` as `[[1,1],[2,1,1]]`, colours as `"#3a7bd5"`). Both forms open the same way.
+
+## Engine
+
+In the page, `window.BoxEngine` is the geometry engine, with no dependency on the UI:
+
+- `BoxEngine.compute(settings)` returns the resolved parameters (`P`; `P.valid` is false when the box cannot be built).
+- `BoxEngine.fitIssues(P)` returns what does not fit, as `[key, ...values]` entries.
+- `BoxEngine.build(P)` and `BoxEngine.buildLid(P)` return meshes (`{ v }`, a flat triangle list); `BoxEngine.toStl(mesh.v, name)` returns a binary STL as an ArrayBuffer.
+
+The download button in the page is the simplest way to get the files, already named and zipped.

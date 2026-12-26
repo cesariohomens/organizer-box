@@ -5607,7 +5607,11 @@
       return b64url(JSON.stringify(d));
     }
     function decodeProject(code, initial) {
-      var raw = JSON.parse(unb64url(code)), out = {};
+      return cleanProject(JSON.parse(unb64url(code)), initial);
+    }
+    // Keeps only known settings of the right type; the engine clamps ranges.
+    function cleanProject(raw, initial) {
+      var out = {};
       if (!raw || typeof raw !== 'object') return null;
       Object.keys(initial).forEach(function (k) {
         if (!(k in raw)) return;
@@ -5629,16 +5633,68 @@
       });
       return out;
     }
+    // Readable links, for people and agents: the same settings as plain
+    // name=value pairs, after ? or #, e.g. ?size=150x100x60&lid=hinged.
+    // Lists: divCols=1,2,1 and divRows=1,1;2,1 (one group per column).
+    // Colours: 3a7bd5 or %233a7bd5; none goes back to the automatic one.
+    var ENUMS = {
+      pattern: ['hex', 'diamond', 'round', 'triangle', 'slots', 'brick', 'solid'],
+      divPattern: ['hex', 'diamond', 'round', 'triangle', 'slots', 'brick', 'solid'],
+      lidMode: ['loose', 'hinged'], divMode: ['fixed', 'removable'], divMain: ['x', 'y']
+    };
+    function readableProject(str, initial) {
+      var raw = {}, bad = [], any = false;
+      function dec(x) { try { return decodeURIComponent(x.replace(/\+/g, ' ')); } catch (e) { return x; } }
+      function trio(v, a, b, c) {
+        var m = /^\s*([\d.]+)\s*[x×*,]\s*([\d.]+)\s*[x×*,]\s*([\d.]+)\s*$/i.exec(v);
+        if (!m) return false;
+        raw[a] = +m[1]; raw[b] = +m[2]; raw[c] = +m[3]; return true;
+      }
+      String(str || '').replace(/^[?#]/, '').split('&').forEach(function (pair) {
+        if (!pair) return;
+        var i = pair.indexOf('='), k = dec(i < 0 ? pair : pair.slice(0, i)).trim();
+        var v = i < 0 ? 'true' : dec(pair.slice(i + 1)).trim();
+        if (k === 'p' || k === 'v') return;
+        any = true;
+        if (k === 'size') { if (!trio(v, 'boxX', 'boxY', 'boxZ')) bad.push(k); return; }
+        if (k === 'bed') { if (!trio(v, 'bedX', 'bedY', 'bedZ')) bad.push(k); return; }
+        if (k === 'lid') {
+          if (v === 'none') raw.withLid = false;
+          else if (ENUMS.lidMode.indexOf(v) >= 0) { raw.withLid = true; raw.lidMode = v; }
+          else bad.push(k);
+          return;
+        }
+        if (!(k in initial)) { bad.push(k); return; }
+        var d = initial[k], val;
+        if (k === 'divCols') val = v.split(',').map(Number);
+        else if (k === 'divRows') val = v.split(';').map(function (g) { return g.split(',').map(Number); });
+        else if (/^(colour|lidColour|cardColour|inkColour|divColour)$/.test(k)) {
+          if (/^(none|auto|)$/i.test(v)) val = k === 'colour' ? initial.colour : null;
+          else val = '#' + v.replace(/^#/, '');
+        }
+        else if (ENUMS[k]) val = ENUMS[k].indexOf(v) >= 0 ? v : undefined;
+        else if (typeof d === 'number') val = v === '' ? NaN : Number(v);
+        else if (typeof d === 'boolean') val = /^(1|true|yes|on)$/i.test(v) ? true : /^(0|false|no|off)$/i.test(v) ? false : undefined;
+        else val = v;
+        raw[k] = val;
+      });
+      if (!any) return null;
+      var out = cleanProject(raw, initial);
+      Object.keys(raw).forEach(function (k) { if (!(k in out)) bad.push(k); });
+      if (bad.length && window.console) console.warn('Organizer Box: ignored link settings: ' + bad.join(', '));
+      return Object.keys(out).length ? out : null;
+    }
     function projectFromHash(initial) {
       var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash);
-      if (!m) return null;
-      try { return decodeProject(m[1], initial); } catch (e) { return null; }
+      if (m) { try { return decodeProject(m[1], initial); } catch (e) { return null; } }
+      if (location.hash.indexOf('=') >= 0) return readableProject(location.hash, initial);
+      return readableProject(location.search, initial);
     }
     function shareURL(o, initial) {
       return location.href.split('#')[0] + '#p=' + encodeProject(o, initial);
     }
     function clearHash() {
-      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
     }
 
     function usePersisted(key, initial) {
