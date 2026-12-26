@@ -80,7 +80,7 @@ Per-wall checkboxes (`+Y` front, `−Y` back, `−X` left, `+X` right) cut a **s
 
 ### Label holders
 
-A three-sided raised frame on the outer skin of each wall you pick: bottom sill + left and right rails, open at the top so a card drops in from above.
+A raised frame on the outer skin of each wall you pick. By default it has three sides (a bottom sill and left and right rails) and is open at the top, so a card drops in from above. It can also be open at both ends instead (see *Card goes in* below).
 
 | Detail | Value |
 |---|---|
@@ -88,14 +88,16 @@ A three-sided raised frame on the outer skin of each wall you pick: bottom sill 
 | Grip on sill and both rails | 2.5 mm each |
 | Print support | Sill underside is a 45° chamfer — no supports |
 | Bottom corners | Same radius on the opening, the outer outline, and the card (capped by the 2 mm post) |
-| Top edge | Square — that is how you insert and pull the card |
+| Top edge | Square — that is how you insert and pull the card (from the top) |
 
 Each holder has two more settings:
 
 - **Card goes in** — *From the top* (the frame above) or *From the sides*: the frame gets a border along the top as well, under a 1.2 mm roof, and both ends stay open, so the card slides in from either end. The top border prints as a bridge between the two returns. Handy on the front wall under a hinged lid's latch, where nothing can drop in from above.
 - **Lower by** — moves the holder down the wall by that many millimetres (as far as the wall has room), to leave space above it.
 
-A wall may carry **both** a handle and a label holder. When it does, the frame sits 2 mm below the deepest point of the handle opening. If the box is too short for both, the UI names the walls that do not fit instead of silently dropping the frame.
+![Front label under a hinged lid's latch, set to slide in from the sides](docs/screenshots/06-label-sides.jpg)
+
+A wall may carry **both** a handle and a label holder. When it does, the frame sits 2 mm below the deepest point of the handle opening. If there is not room for a holder, it is left out and a warning says why (see *What does not fit* below).
 
 ### Printed labels
 
@@ -166,6 +168,20 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
 
 Limits: the joints resist pulling apart sideways, but nothing holds a part up against lifting straight out, other than friction (a drop of glue in the sockets makes it permanent). Very large boxes with a fine pattern take seconds to build. Loose divider plates longer than the bed get a warning.
+
+## What does not fit
+
+When something you turned on cannot be made, the app leaves it out instead of building a part that would collide or fail to print, and a warning over the model says what, where and why, with the measurements:
+
+| Part | Left out or shrunk when |
+|---|---|
+| Hinge | The box is too narrow for the knuckles, the lid plate is too thin, or the lid's foot sits too deep in the mouth. The lid is then shown loose. |
+| Padlock hole | The latch is too narrow for three ears, or there is not enough wall below the latch (it says how many mm are missing). |
+| Label holder | The box is too short for any holder, the wall's straight run is too short, or there is not enough wall below the handle, hinge, latch or padlock ears (it gives what there is and what the holder needs). *From the sides* falls back to *from the top* on a card too short for a top border, and *Lower by* stops before the floor. |
+| Handle | The wall's straight run is too short, or the patterned band is too low for the slot. |
+| Compartments | There is too little height between the floor and the top for the dividers. |
+
+![Warnings for a lowered holder that hit the floor, and for a front holder with no room under the latch and padlock](docs/screenshots/07-fit-warnings.jpg)
 
 ## Download behaviour
 
