@@ -3588,12 +3588,23 @@
           cap(sd, st[0], false);
           cap(sd, st[st.length - 1], true);
         }
+        // The sections are L-shaped round the pocket, so a fan from the first
+        // corner would lay a triangle across the opening and shut the end a
+        // card slides in by. Fanned from the inside corner of the L instead,
+        // every triangle stays on material.
         function cap(sd, st, front) {
-          var j, a, b, c;
-          for (j = 1; j + 1 < st.p.length; j++) {
-            a = at(sd, st.p[0][0], st.u, st.p[0][1]);
-            b = at(sd, st.p[j][0], st.u, st.p[j][1]);
-            c = at(sd, st.p[j + 1][0], st.u, st.p[j + 1][1]);
+          var j, a, b, c, pp = st.p, n = pp.length, k0 = 0, area = 0;
+          for (j = 0; j < n; j++) area += pp[j][0] * pp[(j + 1) % n][1] - pp[(j + 1) % n][0] * pp[j][1];
+          for (j = 0; j < n; j++) {
+            var pr = pp[(j + n - 1) % n], cu = pp[j], nx = pp[(j + 1) % n];
+            var cr = (cu[0] - pr[0]) * (nx[1] - cu[1]) - (cu[1] - pr[1]) * (nx[0] - cu[0]);
+            if (cr * area < -1e-9) { k0 = j; break; }
+          }
+          for (j = 1; j + 1 < n; j++) {
+            var i0 = k0, i1 = (k0 + j) % n, i2 = (k0 + j + 1) % n;
+            a = at(sd, pp[i0][0], st.u, pp[i0][1]);
+            b = at(sd, pp[i1][0], st.u, pp[i1][1]);
+            c = at(sd, pp[i2][0], st.u, pp[i2][1]);
             if (eq(a, b) || eq(b, c) || eq(a, c)) continue;
             if (front) s.tri(a, c, b); else s.tri(a, b, c);
           }
