@@ -3288,6 +3288,48 @@
         });
       }
 
+      // Round the given corners of a convex-cornered outline with arcs of
+      // radius r, tangent to both edges.
+      function fillet(pts, which, r, steps) {
+        var out = [], n = pts.length;
+        pts.forEach(function (P, i) {
+          if (which.indexOf(i) < 0) { out.push(P); return; }
+          var A = pts[(i + n - 1) % n], B = pts[(i + 1) % n];
+          var ux = A[0] - P[0], uy = A[1] - P[1], vx = B[0] - P[0], vy = B[1] - P[1];
+          var lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+          ux /= lu; uy /= lu; vx /= lv; vy /= lv;
+          var half = Math.acos(clamp(ux * vx + uy * vy, -1, 1)) / 2;
+          var d = Math.min(r / Math.tan(half), lu * 0.45, lv * 0.45), rr = d * Math.tan(half);
+          var bx = ux + vx, by = uy + vy, bl = Math.hypot(bx, by);
+          var cx = P[0] + bx / bl * rr / Math.sin(half), cy = P[1] + by / bl * rr / Math.sin(half);
+          var a0 = Math.atan2(P[1] + uy * d - cy, P[0] + ux * d - cx);
+          var a1 = Math.atan2(P[1] + vy * d - cy, P[0] + vx * d - cx);
+          var da = a1 - a0;
+          while (da > Math.PI) da -= 2 * Math.PI;
+          while (da < -Math.PI) da += 2 * Math.PI;
+          for (var k = 0; k <= steps; k++) {
+            var a = a0 + da * k / steps;
+            out.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+          }
+        });
+        return out;
+      }
+
+      // Round the top front corner of a part of the lid (an outer face going
+      // up at y, meeting the lid's top t). The lid prints upside down, so
+      // that corner sits on the bed: the round runs to 45 degrees and a 45
+      // degree flat takes it the last bit down, so it prints unsupported.
+      function topRound(y, t, R, steps) {
+        var cy = y - R, cz = t - R, out = [], k;
+        for (k = 0; k <= steps; k++) {
+          var a = (Math.PI / 4) * k / steps;
+          out.push([cy + R * Math.cos(a), cz + R * Math.sin(a)]);
+        }
+        var e = out[out.length - 1];
+        out.push([e[0] - (t - e[1]), t]);
+        return out;
+      }
+
       // The box's half: the ridge, and with a padlock its ear, whose foot
       // runs back to the wall at 45 degrees so it prints upright.
       function latchBox(s, P) {
@@ -3297,7 +3339,8 @@
         prismX(s, ridge, null, -w, w, 0, 0);
         if (P.padlock) {
           var E = P.pad;
-          var ear = [[L.y0 - 1, E.zLow - E.out - 1], [L.y0 + E.out, E.zLow], [L.y0 + E.out, E.zTop], [L.y0 - 1, E.zTop]];
+          var ear = fillet([[L.y0 - 1, E.zLow - E.out - 1], [L.y0 + E.out, E.zLow], [L.y0 + E.out, E.zTop], [L.y0 - 1, E.zTop]],
+            [1, 2], 2.5, 10);
           var hole = circleArc(E.r, 0, 2 * Math.PI * 27 / 28, 27).map(function (q) { return [q[0] + E.yc, q[1] + E.zH]; });
           E.xb.forEach(function (xr) { prismX(s, ear, hole, xr[0], xr[1], 0, 0); });
         }
@@ -3309,12 +3352,16 @@
         var L = P.latch, w = L.w / 2, t = P.lidT, Z = P.boxZ;
         var zb = L.zb - Z, zh = L.zh - Z;
         var r0 = L.y0 - Math.max(0.2, Math.min(1, P.lidLedge * 0.8));   // root, on the rim's ledge
-        var tab = [[L.yi, zb], [L.yo, zb], [L.yo, t], [r0, t], [r0, 0], [L.yi, 0],
-                   [L.yi, zh], [L.yh, zh], [L.yh, zb + L.lead]];
+        var tab = fillet([[L.yi, zb], [L.yo, zb]], [], 0, 0).concat(topRound(L.yo, t, 1.2, 6),
+                   [[r0, t], [r0, 0], [L.yi, 0], [L.yi, zh], [L.yh, zh], [L.yh, zb + L.lead]]);
+        tab = fillet(tab, [1], 0.8, 6);
         prismX(s, tab, null, -w, w, 0, 0);
         if (P.padlock) {
           var E = P.pad;
-          var ear = [[L.yi, E.zLow - Z], [L.y0 + E.out, E.zLow - Z], [L.y0 + E.out, t], [L.yo - 0.5, t], [L.yo - 0.5, zb + 0.5], [L.yi, zb + 0.5]];
+          // Rounded all round its free edge; the top corner as topRound says.
+          var ear = fillet([[L.yi, E.zLow - Z], [L.y0 + E.out, E.zLow - Z]], [], 0, 0)
+            .concat(topRound(L.y0 + E.out, t, 2.5, 8), [[L.yo - 0.5, t], [L.yo - 0.5, zb + 0.5], [L.yi, zb + 0.5]]);
+          ear = fillet(ear, [0, 1], 2.5, 10);
           prismX(s, ear, circleArc(E.r, 0, 2 * Math.PI * 27 / 28, 27).map(function (q) { return [q[0] + E.yc, q[1] + E.zH - Z]; }),
             E.xl[0], E.xl[1], 0, 0);
         }
