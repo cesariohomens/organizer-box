@@ -93,7 +93,7 @@ Each holder has two more settings:
 - **Card goes in** — *From the top* (the frame above) or *From the sides*: the frame gets a border along the top as well, under a 1.2 mm roof, and both ends stay open, so the card slides in from either end. The top border prints as a bridge between the two returns. Handy on the front wall under a hinged lid's latch, where nothing can drop in from above.
 - **Lower by** — moves the holder down the wall by that many millimetres (as far as the wall has room), to leave space above it.
 
-![A front label fitted to its text and set to slide in from the sides, beside a full-width label on the right wall](docs/screenshots/05-label-fit-sides.jpg)
+![A front label fitted to its text and set to slide in from the sides, beside a full-width label on the right wall](docs/screenshots/05-label-sides.jpg)
 
 A wall may carry **both** a handle and a label holder. When it does, the frame sits 2 mm below the deepest point of the handle opening. If there is not room for a holder, it is left out and a warning says why (see *What does not fit* below).
 
