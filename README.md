@@ -238,6 +238,7 @@ organizer-box/
 ├── LICENSE
 ├── .gitignore
 └── docs/
+    ├── og-image.jpg        # Picture shown when a link to the app is shared
     └── screenshots/        # Captures used above
 ```
 
@@ -247,6 +248,7 @@ organizer-box/
 - **Sections:** Size, Walls, Handles, Compartments, Labels, Lid and Colours fold open and closed, each echoing its current value. Handles, compartments and labels are picked on a plan view of the box.
 - **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
 - **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server. Links can also be written by hand (see [Links and agents](#links-and-agents)).
+- **New box:** the page button next to *Reset view* sets every setting back to the default box. The message that follows has an *Undo* button for a few seconds, in case it was pressed by mistake.
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet. Drag its grabber between three heights (just the download button, half, nearly full screen), or tap it to fold and unfold. Turned on its side, a phone gets the desktop layout with a narrower side panel.
 - **Narrow windows:** between 821 and 1279 px the toolbar and read-outs rearrange so nothing overlaps, and the 3D view re-frames whenever the window changes shape.

@@ -8,6 +8,24 @@
   <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0c0d12" media="(prefers-color-scheme: dark)" />
 
+  <!-- Link previews (chat apps, social networks). Crawlers do not run the
+       page's scripts, so every link shows this same card. -->
+  <meta name="description" content="Design made-to-measure organizer boxes for 3D printing: patterned walls, compartments, labels and a loose or hinged lid. Download watertight STL files, free, in your browser." />
+  <link rel="canonical" href="https://www.cesariogarcia.com/organizer-box/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Organizer Box" />
+  <meta property="og:title" content="Organizer Box — made-to-measure boxes for 3D printing" />
+  <meta property="og:description" content="Patterned walls, compartments, labels and a loose or hinged lid. Set the size and download watertight STL files, free, in your browser." />
+  <meta property="og:url" content="https://www.cesariogarcia.com/organizer-box/" />
+  <meta property="og:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A 3D organizer box with a diamond pattern, compartments, a label and an open hinged lid" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Organizer Box — made-to-measure boxes for 3D printing" />
+  <meta name="twitter:description" content="Patterned walls, compartments, labels and a loose or hinged lid. Download watertight STL files, free, in your browser." />
+  <meta name="twitter:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-image.jpg" />
+
   <!-- Google Fonts - Exo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -465,6 +483,10 @@
     .toast-url { flex:1 1 100%; min-width:0; font:inherit; font-size:12px; padding:7px 10px; border-radius:12px;
       border:none; background:var(--fill); color:var(--label-2); outline:none; }
     .toast-url:focus { box-shadow:var(--ring); }
+    .toast-act { font:inherit; font-size:13px; font-weight:600; color:var(--blue); background:var(--fill);
+      border:none; border-radius:12px; padding:5px 12px; cursor:pointer; }
+    .toast-act:hover { filter:brightness(1.1); }
+    .toast-act:focus-visible { outline:none; box-shadow:var(--ring); }
     @keyframes toast-in { from { opacity:0; transform:translate(-50%, -10px) scale(.96); } }
     .grabber { display:none; }
 
@@ -1616,6 +1638,16 @@
         zh: ['分享项目', '链接已复制：打开它的人会看到完全相同的项目。', '复制此链接以分享项目：', '已从分享链接打开项目。'],
         ja: ['プロジェクトを共有', 'リンクをコピーしました。開いた人はこのプロジェクトをそのまま見られます。', 'このリンクをコピーして共有してください：', '共有リンクからプロジェクトを開きました。']
       };
+      var RS = {
+        en: ["New box", "Back to the default box.", "Undo"],
+        pt: ["Nova caixa", "Voltou à caixa por omissão.", "Desfazer"],
+        es: ["Nueva caja", "Vuelta a la caja predeterminada.", "Deshacer"],
+        fr: ["Nouvelle boîte", "Retour à la boîte par défaut.", "Annuler"],
+        de: ["Neue Box", "Zurück zur Standardbox.", "Rückgängig"],
+        it: ["Nuova scatola", "Tornato alla scatola predefinita.", "Annulla"],
+        zh: ["新盒子", "已恢复为默认盒子。", "撤销"],
+        ja: ["新しい箱", "既定の箱に戻しました。", "元に戻す"]
+      };
       var HH = {
         en: 'Made-to-measure organizer boxes for 3D printing', pt: 'Caixas organizadoras à medida para impressão 3D',
         es: 'Cajas organizadoras a medida para impresión 3D', fr: 'Boîtes de rangement sur mesure pour l\'impression 3D',
@@ -1759,7 +1791,8 @@
           headerHint: HH[code],
           secColours: CL[code][0], boxColour: CL[code][1], lidOwnColour: CL[code][2], lidOwnColourDesc: CL[code][3],
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
-          share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3]
+          share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3],
+          newBox: RS[code][0], newBoxDone: RS[code][1], undo: RS[code][2]
         }, DV[code], PIN[code], SPLITS[code], LB[code], FT[code]);
       });
     })(window.I18N);
@@ -5126,6 +5159,7 @@
       share: 'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
       shrink: 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5',
       reset: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
+      newbox: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5M12 11v6M9 14h6',
       info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
       warn: 'M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
       file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5',
@@ -5757,10 +5791,18 @@
 
       var stToast = React.useState(null), toast = stToast[0], setToast = stToast[1];
       var toastTimer = React.useRef(0);
-      function say(msg, extra) {
+      // `act` adds a button to the message, e.g. { label: 'Undo', run: fn }.
+      function say(msg, extra, act) {
         clearTimeout(toastTimer.current);
-        setToast({ msg: msg, extra: extra || null, id: Date.now() });
-        toastTimer.current = setTimeout(function () { setToast(null); }, extra ? 9000 : 3200);
+        setToast({ msg: msg, extra: extra || null, act: act || null, id: Date.now() });
+        toastTimer.current = setTimeout(function () { setToast(null); }, extra || act ? 9000 : 3200);
+      }
+      // Start again from the default box; the message offers the old one back.
+      function newBox() {
+        var prev = o;
+        setO(INITIAL);
+        clearHash();
+        say(t('newBoxDone'), null, { label: t('undo'), run: function () { setO(prev); } });
       }
       // Opened from a shared link: say so, and take the code out of the
       // address bar so later changes don't sit under a stale link.
@@ -6540,6 +6582,8 @@
           h('div', { className: 'cluster glass' },
             h('button', { type: 'button', className: 'iconbtn', title: t('share'), 'aria-label': t('share'), onClick: share },
               h(Icon, { name: 'share' })),
+            h('button', { type: 'button', className: 'iconbtn', title: t('newBox'), 'aria-label': t('newBox'), onClick: newBox },
+              h(Icon, { name: 'newbox' })),
             h('button', { type: 'button', className: 'iconbtn', title: t('resetView'), 'aria-label': t('resetView'), onClick: stage.reset },
               h(Icon, { name: 'reset' })),
             h('button', {
@@ -6561,6 +6605,10 @@
         toast ? h('div', { key: toast.id, className: 'float toast glass', role: 'status', 'aria-live': 'polite' },
           h(Icon, { name: toast.extra ? 'share' : 'check' }),
           h('span', null, toast.msg),
+          toast.act ? h('button', {
+            type: 'button', className: 'toast-act',
+            onClick: function () { toast.act.run(); clearTimeout(toastTimer.current); setToast(null); }
+          }, toast.act.label) : null,
           toast.extra ? h('input', {
             className: 'toast-url', readOnly: true, value: toast.extra, 'aria-label': t('share'),
             onFocus: function (e) { e.target.select(); }, autoFocus: true
