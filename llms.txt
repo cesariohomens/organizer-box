@@ -19,7 +19,7 @@ Put settings after `?` (or after `#`) as `name=value` pairs joined with `&`:
 
 Rules:
 
-- Anything not given takes its default (table below). The link replaces the visitor's current design.
+- Anything not given takes its default (table below). The link replaces the visitor's current design. A link without `name` gets two random words as its name, e.g. `name=Desk%20Drawer` sets one.
 - Names are case-sensitive. Unknown names and values that cannot be read are skipped, and the browser console lists them ("Organizer Box: ignored link settings: …").
 - Booleans: `true`/`false`, `1`/`0`, `yes`/`no` or `on`/`off`. A name with no `=value` means true.
 - Numbers are millimetres unless the table says otherwise. Out-of-range values are clamped by the app, not rejected.
@@ -41,6 +41,7 @@ Walls are named by their side: `YP` front (+Y), `YN` back (−Y), `XN` left (−
 
 | Name | Type | Default | Range or values | Meaning |
 |---|---|---|---|---|
+| `name` | text | two random words | ≤ 60 characters | Project name, shown in the browser tab |
 | `boxX`, `boxY`, `boxZ` | number | 100, 200, 64 | X, Y 24–1000; Z 10–1000 | Outer width, length, height |
 | `wall` | number | 3 | 1 … shorter side / 5 | Wall thickness |
 | `floorT` | number | 3 | 0.8 … Z / 3 | Floor thickness |

@@ -2,7 +2,7 @@
 
 A single-page browser app that generates made-to-measure **organizer boxes** for FDM 3D printing, with patterned walls, compartments, labels and a loose or hinged lid. Open `index.html`, set the dimensions, toggle the features you want, and download watertight binary STLs — no build step, no server, no OpenSCAD.
 
-![Organizer Box: diamond pattern, fixed compartments, a label fitted to its text, and a hinged lid with a padlock hole](docs/screenshots/01-overview.jpg)
+![Organizer Box: a project named “Falcon Amber” with a diamond pattern, fixed compartments, a label fitted to its text, and a hinged lid with a padlock hole](docs/screenshots/01-app.jpg)
 
 ## What you get
 
@@ -21,7 +21,7 @@ Languages: English, Portuguese, Spanish, French, German, Italian, Simplified Chi
 ## Quick start
 
 1. Open the app at **https://cesariohomens.github.io/organizer-box/**, or open [`index.html`](index.html) in a modern browser (Chrome, Firefox, Safari, Edge). A double-click is enough — no local server required. Your settings and language are remembered in the browser.
-2. Pick a preset or type the outer size, and set your printer bed.
+2. Give the project a name (a new one gets two random words, such as *Falcon Amber*), pick a preset or type the outer size, and set your printer bed.
 3. Choose a wall pattern, then add what you need: a perforated floor, handles, compartments, label holders (with text, a width of your own or fitted to the text, and colours) and a loose or hinged lid.
 4. Orbit the 3D preview (drag to orbit, wheel to zoom, Shift+drag to pan).
 5. Hit **Download STL** or **Download ZIP**.
@@ -114,7 +114,7 @@ The plate is exported lying flat with the text facing up, which is how it must b
 
 ### Compartments
 
-![Fixed compartments with a honeycomb pattern, and the plan view in the panel](docs/screenshots/02-compartments.jpg)
+![Fixed compartments with a honeycomb pattern, and the plan view in the panel](docs/screenshots/02-compartments-plan.jpg)
 
 - **Free layout, no mirroring required:** the inside is split into columns across X or Y, and each column is split on its own, so compartments can differ in size and number from one column to the next.
 - **Edit on the plan:** drag any divider on the plan view to move it, or tap a compartment and type its exact width and length; the neighbour gives or takes the difference. *Same in every column* copies the picked column's splits to the rest, and *Even sizes* evens everything out.
@@ -147,7 +147,7 @@ Under *Lid* choose **None**, **Loose** or **Hinged**:
   - In **Both** view, a slider swings the lid from 0° to 110°.
   - **Padlock hole** (optional): three 3 mm ears in the latch's middle, below the tab: one on the lid's tab, sliding down between two on the wall (their feet at 45°), with a through-hole in line for the shackle. The shackle size is adjustable (3–10 mm).
 
-![Hinged lid closed: the latch tab and the three padlock ears](docs/screenshots/03-latch-padlock.jpg)
+![Hinged lid closed: the latch tab and the three padlock ears](docs/screenshots/03-latch-padlock-closed.jpg)
 
 The preview toggle switches between **Box**, **Lid** and **Both**. The download button follows that selection.
 
@@ -162,7 +162,7 @@ Boxes run up to 1000 × 1000 × 1000 mm. Under *Size*, set your **printer bed** 
 - **Fixed dividers** run the full height and are cut with the storeys. Where they meet a wall, the upper piece steps back over the ring so the storeys still stack. Removable dividers print flat, so in a box cut into storeys they stop just below the first cut.
 - Cuts keep clear of corners, grips, label holders, the latch, padlock tabs and dividers, and pattern cells are left solid along each joint.
 
-![A 400 × 300 × 300 mm box with compartments and a lid in 12 parts, exploded view](docs/screenshots/04-large-exploded.jpg)
+![A 400 × 300 × 300 mm box with compartments and a lid in 12 parts, exploded view](docs/screenshots/04-large-exploded-parts.jpg)
 
 Parts are numbered in assembly order (`-part01.stl`, …): storey by storey, from the back right corner (+X, +Y). Each part is saved standing on the bed, centred. The **Normal / Exploded** switch (top right) appears whenever the box is cut, to show how the parts go together.
 
@@ -180,7 +180,7 @@ When something you turned on cannot be made, the app leaves it out instead of bu
 | Handle | The wall's straight run is too short, or the patterned band is too low for the slot. |
 | Compartments | There is too little height between the floor and the top for the dividers. |
 
-![A warning that a 40 mm box has too little wall under the latch for the padlock ears, and how much more it needs](docs/screenshots/06-fit-warning.jpg)
+![A warning that a 40 mm box has too little wall under the latch for the padlock ears, and how much more it needs](docs/screenshots/06-fit-warning-padlock.jpg)
 
 ## Links and agents
 
@@ -239,7 +239,7 @@ organizer-box/
 ├── LICENSE
 ├── .gitignore
 └── docs/
-    ├── og-image.jpg        # Picture shown when a link to the app is shared
+    ├── og-default.jpg      # Picture shown when a link to the app is shared (the default box)
     └── screenshots/        # Captures used above
 ```
 
@@ -248,8 +248,10 @@ organizer-box/
 - **Liquid-glass layout:** the model fills the window, and the settings, the tools and the read-outs float above it on translucent glass. **Light** and **dark** follow the system, or the sun/moon button holds either one.
 - **Sections:** Size, Walls, Handles, Compartments, Labels, Lid and Colours fold open and closed, each echoing its current value. Handles, compartments and labels are picked on a plan view of the box.
 - **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
-- **Share:** the share button copies a link that carries every setting of the project in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The suffix never reaches a server. Links can also be written by hand (see [Links and agents](#links-and-agents)).
-- **New box:** the page button next to *Reset view* sets every setting back to the default box. The message that follows has an *Undo* button for a few seconds, in case it was pressed by mistake.
+- **Project name:** the field at the top of the panel names the project. A new project (and *New box*) gets two random words in the page's language, such as *Falcon Amber* or *Raposa Âmbar*; the dice button picks another pair. The name shows in the browser tab and travels in shared links.
+- **Share:** the share button copies a link that carries every setting of the project, its name included, in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project.
+  - **Link previews:** chat apps and social networks show the app's title, a short description and a picture of the default box. They read the page without running it, so the preview is the same for every link; the project itself, with its name, opens when the link is followed. The suffix never reaches a server. Links can also be written by hand (see [Links and agents](#links-and-agents)).
+- **New box:** the page button next to *Reset view* sets every setting back to the default box, under a new random name. The message that follows has an *Undo* button for a few seconds, in case it was pressed by mistake.
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet. Drag its grabber between three heights (just the download button, half, nearly full screen), or tap it to fold and unfold. Turned on its side, a phone gets the desktop layout with a narrower side panel.
 - **Narrow windows:** between 821 and 1279 px the toolbar and read-outs rearrange so nothing overlaps, and the 3D view re-frames whenever the window changes shape.
