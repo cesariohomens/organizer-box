@@ -235,6 +235,7 @@ organizer-box/
 ├── index.html              # UI, i18n, geometry engine, STL/ZIP export
 ├── README.md
 ├── llms.txt                # Settings and link format, for AI agents
+├── favicon.svg, favicon.ico, apple-touch-icon.png   # The app icon for tabs and home screens
 ├── LICENSE
 ├── .gitignore
 └── docs/
