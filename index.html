@@ -17,17 +17,17 @@
   <link rel="canonical" href="https://www.cesariogarcia.com/organizer-box/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Organizer Box" />
-  <meta property="og:title" content="Organizer Box — made-to-measure boxes for 3D printing" />
+  <meta property="og:title" content="Organizer Box" />
   <meta property="og:description" content="Patterned walls, compartments, labels and a loose or hinged lid. Set the size and download watertight STL files, free, in your browser." />
   <meta property="og:url" content="https://www.cesariogarcia.com/organizer-box/" />
-  <meta property="og:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-default.jpg" />
+  <meta property="og:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-boxes.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The default organizer box: 100 × 200 × 64 mm with honeycomb walls" />
+  <meta property="og:image:alt" content="Four organizer boxes made with the app: a hinged box with compartments, a basket with a label and dividers, a fluted box with a lid, and a honeycomb tray" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Organizer Box — made-to-measure boxes for 3D printing" />
+  <meta name="twitter:title" content="Organizer Box" />
   <meta name="twitter:description" content="Patterned walls, compartments, labels and a loose or hinged lid. Download watertight STL files, free, in your browser." />
-  <meta name="twitter:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-default.jpg" />
+  <meta name="twitter:image" content="https://www.cesariogarcia.com/organizer-box/docs/og-boxes.jpg" />
 
   <!-- Google Fonts - Exo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5780,6 +5780,9 @@
       return st;
     }
 
+    // The tab, and the share sheet, read "Organizer Box - <project name>".
+    function shareTitle(name) { return name ? 'Organizer Box - ' + name : 'Organizer Box'; }
+
     function randomName(lang) {
       var w = window.NAME_WORDS[lang] || window.NAME_WORDS.en;
       function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -5835,7 +5838,7 @@
       React.useEffect(function () { if (!String(o.name || '').trim()) set('name', randomName(t.lang)); }, []);
       React.useEffect(function () {
         var n = String(o.name || '').trim();
-        document.title = n ? n + ' · ' + t('title') : t('title');
+        document.title = shareTitle(n);
       }, [o.name, t.lang]);
       // Opened from a shared link: say so, and take the code out of the
       // address bar so later changes don't sit under a stale link.
@@ -5851,10 +5854,10 @@
         return function () { window.removeEventListener('hashchange', onHash); };
       }, []);
       function share() {
-        var url = shareURL(o, INITIAL);
+        var url = shareURL(o, INITIAL), title = shareTitle(String(o.name || '').trim());
         var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         if (touch && navigator.share) {
-          navigator.share({ title: t('title'), url: url }).catch(function () {});
+          navigator.share({ title: title, text: title, url: url }).catch(function () {});
           return;
         }
         var done = function () { say(t('linkCopied')); };
