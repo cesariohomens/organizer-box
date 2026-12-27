@@ -1843,7 +1843,6 @@
         cornerSteps: 20,     // samples per corner arc
         blendSteps: 5,       // extra samples at each end of a straight run
         floorHoneycomb: false,
-        wallHoneycomb: true, // false leaves the walls solid between the rims
         handleXP: false, handleXN: false, handleYP: false, handleYN: false,
         labelXP: false, labelXN: false, labelYP: false, labelYN: false,
         withLid: false,
@@ -1853,7 +1852,7 @@
         lidHoneycomb: false, // honeycomb through the lid
         lidMode: 'loose',    // 'loose' sits in the mouth; 'hinged' pins to the back
         pin: 1.75,           // hinge pin: a length of 1.75 mm filament
-        divX: 1, divY: 1,    // legacy even grid; divCols / divRows supersede it
+        divX: 1, divY: 1,    // even grid, handy in links; divCols / divRows win over it
         divT: 1.6,           // divider thickness
         divH: 100            // divider height, % of what the mouth allows
       };
@@ -2010,9 +2009,8 @@
           valid: true
         };
 
-        // Wall pattern. Older saved settings only know honeycomb on or off.
-        P.pattern = o.pattern === 'solid' || PATTERNS.indexOf(o.pattern) >= 0 ? o.pattern
-                  : (o.wallHoneycomb === false ? 'solid' : 'hex');
+        // Wall pattern; anything unknown is honeycomb.
+        P.pattern = o.pattern === 'solid' || PATTERNS.indexOf(o.pattern) >= 0 ? o.pattern : 'hex';
         P.wallHoneycomb = P.pattern !== 'solid';
         // Floor and lid follow the walls, or fall back on honeycomb.
         P.platePattern = P.wallHoneycomb ? P.pattern : 'hex';
@@ -2348,7 +2346,7 @@
         var maxR = Math.max(1, Math.min(12, Math.floor((spanB + t) / (5 + t))));
         var cols = o.divCols, rows = o.divRows;
         if (!Array.isArray(cols)) {
-          // Older settings: an even grid of divX by divY.
+          // No layout given: an even grid of divX by divY.
           var nx = Math.max(1, Math.round(num(o.divX, 1))), ny = Math.max(1, Math.round(num(o.divY, 1)));
           var nc = main === 'x' ? nx : ny, nr = main === 'x' ? ny : nx;
           cols = []; for (i = 0; i < nc; i++) cols.push(1);
@@ -5697,7 +5695,6 @@
         } else if (/^(colour|lidColour|cardColour|inkColour|divColour)$/.test(k)) {
           if (v === null && d === null || typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v;
         } else if (typeof d === 'number') {
-          if (typeof v === 'string' && v.trim() !== '') v = +v;
           if (typeof v === 'number' && isFinite(v)) out[k] = v;
         } else if (typeof d === 'boolean') {
           if (typeof v === 'boolean') out[k] = v;
@@ -5767,9 +5764,6 @@
     function shareURL(o, initial) {
       return location.href.split('#')[0] + '#p=' + encodeProject(o, initial);
     }
-    function clearHash() {
-      try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    }
 
     function usePersisted(key, initial) {
       var st = React.useState(function () {
@@ -5804,7 +5798,7 @@
       boxX: 100, boxY: 200, boxZ: 64,
       wall: 3, floorT: 3, baseH: 7, rimH: 7, cornerR: 10,
       cell: 10, rib: 1.333,
-      pattern: 'hex', wallHoneycomb: true, floorHoneycomb: false, plateRotate: false,
+      pattern: 'hex', floorHoneycomb: false, plateRotate: false,
       handleXP: false, handleXN: false, handleYP: false, handleYN: false,
       labelXP: false, labelXN: false, labelYP: false, labelYN: false,
       textXP: '', textXN: '', textYP: '', textYN: '',
@@ -5840,29 +5834,44 @@
       function newBox() {
         var prev = o;
         setO(Object.assign({}, INITIAL, { name: randomName(t.lang) }));
-        clearHash();
         say(t('newBoxDone'), null, { label: t('undo'), run: function () { setO(prev); } });
       }
-      // Every project has a name: an older or brand-new one gets two random words.
+      // Every project has a name: one without gets two random words.
       // Only on opening, so clearing the field to type a new name is left alone.
       React.useEffect(function () { if (!String(o.name || '').trim()) set('name', randomName(t.lang)); }, []);
       React.useEffect(function () {
         var n = String(o.name || '').trim();
         document.title = shareTitle(n);
       }, [o.name, t.lang]);
-      // Opened from a shared link: say so, and take the code out of the
-      // address bar so later changes don't sit under a stale link.
+      // Opened from a shared link: say so, unless it is only this browser's
+      // own project coming back on a reload.
       React.useEffect(function () {
-        if (projectFromHash(INITIAL)) { clearHash(); say(t('linkOpened')); }
+        var shared = projectFromHash(INITIAL);
+        if (shared) {
+          var saved = null;
+          try { saved = JSON.parse(localStorage.getItem('organizer-box.v2')); } catch (e) {}
+          var same = saved && encodeProject(Object.assign({}, INITIAL, saved), INITIAL)
+            === encodeProject(Object.assign({}, INITIAL, shared), INITIAL);
+          if (!same) say(t('linkOpened'));
+        }
         function onHash() {
           var shared = projectFromHash(INITIAL);
           if (!shared) return;
           setO(Object.assign({}, INITIAL, shared));
-          clearHash(); say(t('linkOpened'));
+          say(t('linkOpened'));
         }
         window.addEventListener('hashchange', onHash);
         return function () { window.removeEventListener('hashchange', onHash); };
       }, []);
+      // The address bar always holds the project, so copying it, or sharing
+      // from the browser's own menu, sends this box and not the default one.
+      React.useEffect(function () {
+        var id = setTimeout(function () {
+          var url = location.pathname + '#p=' + encodeProject(o, INITIAL);
+          try { if (location.pathname + location.search + location.hash !== url) history.replaceState(null, '', url); } catch (e) {}
+        }, 300);
+        return function () { clearTimeout(id); };
+      }, [o]);
       function share() {
         var url = shareURL(o, INITIAL), title = shareTitle(String(o.name || '').trim());
         var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -6354,7 +6363,7 @@
             h(Field, { label: t('wallPattern') },
               h(PatternPicker, {
                 t: t, label: t('wallPattern'), value: P.pattern,
-                onChange: function (v) { patch({ pattern: v, wallHoneycomb: v !== 'solid' }); }
+                onChange: function (v) { set('pattern', v); }
               })
             ),
             h('div', { className: 'grid2' },

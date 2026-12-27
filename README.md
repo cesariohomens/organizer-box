@@ -193,7 +193,7 @@ https://cesariohomens.github.io/organizer-box/?size=160x120x80&lid=hinged&padloc
 - Names are the settings' own names (`boxX`, `pattern`, `labelYP`, `divX`…), plus the shortcuts `size=WxLxH`, `bed=XxYxZ` and `lid=none|loose|hinged`. Walls are `YP` front, `YN` back, `XN` left, `XP` right.
 - Anything left out takes its default, and the link replaces the current design. Booleans take `true`/`false`, `1`/`0`, `yes`/`no` or `on`/`off`; colours are six hex digits (`colour=3a7bd5`); compartment layouts are `divCols=1,2` and `divRows=1,1;2,1,1`.
 - Out-of-range numbers are clamped. Unknown names and unreadable values are skipped and listed in the browser console.
-- The settings are taken out of the address bar once read, so later changes do not sit under a stale link.
+- Once open, the address bar always holds the current project as a `#p=…` link, so copying the address or sharing from the browser's own menu sends the same box as the Share button.
 
 The full list of settings, with types, defaults and ranges, a few examples, the compact-link format and the engine's functions are in [`llms.txt`](llms.txt), also served at https://cesariohomens.github.io/organizer-box/llms.txt for agents to read. The page builds everything in the browser, so a plain HTTP fetch returns no STL: an agent either hands the link to a person, or drives a browser and presses Download.
 
