@@ -5666,8 +5666,17 @@
       return new TextDecoder().decode(bytes);
     }
     function encodeProject(o, initial) {
+      // Number fields hold what is typed ("150", "2.5"), so they are turned
+      // back into numbers here; left as text the reader would throw them out.
       var d = {};
-      Object.keys(initial).forEach(function (k) { if (o[k] !== initial[k]) d[k] = o[k]; });
+      Object.keys(initial).forEach(function (k) {
+        var v = o[k];
+        if (typeof initial[k] === 'number' && typeof v === 'string') {
+          if (v.trim() === '' || !isFinite(+v)) return;
+          v = +v;
+        }
+        if (v !== initial[k]) d[k] = v;
+      });
       return b64url(JSON.stringify(d));
     }
     function decodeProject(code, initial) {
@@ -5688,6 +5697,7 @@
         } else if (/^(colour|lidColour|cardColour|inkColour|divColour)$/.test(k)) {
           if (v === null && d === null || typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v;
         } else if (typeof d === 'number') {
+          if (typeof v === 'string' && v.trim() !== '') v = +v;
           if (typeof v === 'number' && isFinite(v)) out[k] = v;
         } else if (typeof d === 'boolean') {
           if (typeof v === 'boolean') out[k] = v;
