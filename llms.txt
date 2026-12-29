@@ -93,7 +93,7 @@ Some features need room. When something cannot be made (for example a padlock ho
 
 ## Compact links
 
-The app's Share button makes links of the form `…/#p=CODE`, where CODE is base64url (no padding) of a UTF-8 JSON object holding only the settings that differ from the defaults, with the same names and types as above (`divCols` as `[1,2]`, `divRows` as `[[1,1],[2,1,1]]`, colours as `"#3a7bd5"`). Both forms open the same way.
+The app's Share button makes links of the form `…/#p=CODE`, where CODE is base64url (no padding) of a UTF-8 JSON object holding only the settings that differ from the defaults, with the same names and types as above (`divCols` as `[1,2]`, `divRows` as `[[1,1],[2,1,1]]`, colours as `"#3a7bd5"`). Numbers must be JSON numbers: a number written as a string is ignored. Both forms open the same way. Once the app is open, its address bar always holds the current project as such a link.
 
 ## Engine
 

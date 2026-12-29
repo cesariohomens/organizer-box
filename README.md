@@ -249,14 +249,15 @@ organizer-box/
 - **Sections:** Size, Walls, Handles, Compartments, Labels, Lid and Colours fold open and closed, each echoing its current value. Handles, compartments and labels are picked on a plan view of the box.
 - **Colours:** the Colours section in the sidebar sets the box colour from a row of common filament colours (or any other), and can give the lid a colour of its own. Like the label colours, they only tint the preview: STL files carry no colour.
 - **Project name:** the field at the top of the panel names the project. A new project (and *New box*) gets two random words in the page's language, such as *Falcon Amber* or *Raposa Âmbar*; the dice button picks another pair. The browser tab reads *Organizer Box - <project name>*, and the name travels in shared links.
-- **Share:** the share button copies a link that carries every setting of the project, its name included, in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project.
+- **Share:** the share button copies a link that carries every setting of the project, its name included, in its `#p=…` suffix (or opens the share sheet on phones). Whoever opens it sees the same box, lid, labels and colours and it becomes their current project. The address bar holds the same link at all times, so copying it or sharing from the browser's menu works too.
   - **Link previews:** chat apps and social networks show the app's title, a short description and a picture of four boxes made with it. They read the page without running it, so that card is the same for every link; the project itself, with its name, opens when the link is followed. On phones the share sheet also sends *Organizer Box - <project name>* as the message's title and text. The suffix never reaches a server. Links can also be written by hand (see [Links and agents](#links-and-agents)).
-- **New box:** the page button next to *Reset view* sets every setting back to the default box, under a new random name. The message that follows has an *Undo* button for a few seconds, in case it was pressed by mistake.
+- **New box:** the page button next to *Reset view* sets every setting back to the default box, under a new random name. The message that follows has an *Undo* button for five seconds, in case it was pressed by mistake.
 - **Focus mode:** the expand button (or Esc to leave) slides the panel away and recentres the model.
 - **Phones:** the panel becomes a bottom sheet. Drag its grabber between three heights (just the download button, half, nearly full screen), or tap it to fold and unfold. Turned on its side, a phone gets the desktop layout with a narrower side panel.
 - **Narrow windows:** between 821 and 1279 px the toolbar and read-outs rearrange so nothing overlaps, and the 3D view re-frames whenever the window changes shape.
 - **What does not fit:** whenever something you turned on cannot be made (a hinge, the padlock hole, a label holder, a handle, compartments) or is made smaller than asked (a holder lowered less than you typed), a warning over the model says which part, on which wall, and why, with the measurements: for example how much wall a holder has below the latch and how much it needs.
-- **Responsiveness:** big boxes with fine patterns rebuild once a slider settles, rather than on every step.
+- **Messages:** confirmations such as *Link copied* fade after a few seconds, and each has a × button to close it at once.
+- **Responsiveness:** big boxes with fine patterns rebuild once a slider settles, rather than on every step. Renaming the project, picking a colour or switching the view never rebuilds the model.
 
 ## License
 
