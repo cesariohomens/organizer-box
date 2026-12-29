@@ -490,6 +490,11 @@
     .proj-row { display:flex; gap:8px; align-items:center; }
     .proj-row .txt { flex:1; min-width:0; }
     .proj-row .iconbtn { flex-shrink:0; width:34px; height:34px; }
+    .toast-x { width:24px; height:24px; margin:0 -6px 0 -2px; padding:0; border:none; border-radius:50%;
+      display:grid; place-items:center; background:transparent; color:var(--label-2); cursor:pointer; flex-shrink:0; }
+    .toast-x:hover { background:var(--fill); color:var(--label); }
+    .toast-x:focus-visible { outline:none; box-shadow:var(--ring); }
+    .toast .toast-x svg { width:14px; height:14px; color:currentColor; }
     .toast-act { font:inherit; font-size:13px; font-weight:600; color:var(--blue); background:var(--fill);
       border:none; border-radius:12px; padding:5px 12px; cursor:pointer; }
     .toast-act:hover { filter:brightness(1.1); }
@@ -1656,14 +1661,14 @@
         it: [["Volpe", "Lince", "Lontra", "Falco", "Airone", "Tasso", "Corvo", "Lupo", "Lepre", "Gufo", "Bisonte", "Scoiattolo", "Gru", "Alce", "Panda", "Tigre", "Koala", "Pulcinella", "Geco", "Castoro", "Rondone", "Delfino", "Pettirosso", "Tricheco"], ["Ambra", "Rame", "Giada", "Cobalto", "Quarzo", "Basalto", "Cedro", "Acero", "Indaco", "Corallo", "Granito", "Salice", "Zafferano", "Onice", "Avorio", "Ardesia", "Selce", "Topazio", "Betulla", "Opale", "Granato", "Brace", "Brina", "Ciottolo"]]
       };
       var RS = {
-        en: ["New box", "Back to the default box.", "Undo", "Project name", "Another name"],
-        pt: ["Nova caixa", "Voltou à caixa por omissão.", "Desfazer", "Nome do projeto", "Outro nome"],
-        es: ["Nueva caja", "Vuelta a la caja predeterminada.", "Deshacer", "Nombre del proyecto", "Otro nombre"],
-        fr: ["Nouvelle boîte", "Retour à la boîte par défaut.", "Annuler", "Nom du projet", "Autre nom"],
-        de: ["Neue Box", "Zurück zur Standardbox.", "Rückgängig", "Projektname", "Anderer Name"],
-        it: ["Nuova scatola", "Tornato alla scatola predefinita.", "Annulla", "Nome del progetto", "Altro nome"],
-        zh: ["新盒子", "已恢复为默认盒子。", "撤销", "项目名称", "换个名字"],
-        ja: ["新しい箱", "既定の箱に戻しました。", "元に戻す", "プロジェクト名", "別の名前"]
+        en: ["New box", "Back to the default box.", "Undo", "Project name", "Another name", "Close"],
+        pt: ["Nova caixa", "Voltou à caixa por omissão.", "Desfazer", "Nome do projeto", "Outro nome", "Fechar"],
+        es: ["Nueva caja", "Vuelta a la caja predeterminada.", "Deshacer", "Nombre del proyecto", "Otro nombre", "Cerrar"],
+        fr: ["Nouvelle boîte", "Retour à la boîte par défaut.", "Annuler", "Nom du projet", "Autre nom", "Fermer"],
+        de: ["Neue Box", "Zurück zur Standardbox.", "Rückgängig", "Projektname", "Anderer Name", "Schließen"],
+        it: ["Nuova scatola", "Tornato alla scatola predefinita.", "Annulla", "Nome del progetto", "Altro nome", "Chiudi"],
+        zh: ["新盒子", "已恢复为默认盒子。", "撤销", "项目名称", "换个名字", "关闭"],
+        ja: ["新しい箱", "既定の箱に戻しました。", "元に戻す", "プロジェクト名", "別の名前", "閉じる"]
       };
       var HH = {
         en: 'Made-to-measure organizer boxes for 3D printing', pt: 'Caixas organizadoras à medida para impressão 3D',
@@ -1810,7 +1815,7 @@
           lidColourS: CL[code][4], customColour: CL[code][5], colourHint: CL[code][6],
           share: SH[code][0], linkCopied: SH[code][1], linkCopyFail: SH[code][2], linkOpened: SH[code][3],
           newBox: RS[code][0], newBoxDone: RS[code][1], undo: RS[code][2],
-          projName: RS[code][3], projNameNew: RS[code][4]
+          projName: RS[code][3], projNameNew: RS[code][4], close: RS[code][5]
         }, DV[code], PIN[code], SPLITS[code], LB[code], FT[code]);
       });
     })(window.I18N);
@@ -5175,6 +5180,7 @@
       share: 'M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
       shrink: 'M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5',
       reset: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
+      close: 'M6 6l12 12M18 6 6 18',
       dice: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
       newbox: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5M12 11v6M9 14h6',
       info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01',
@@ -5828,7 +5834,7 @@
       function say(msg, extra, act) {
         clearTimeout(toastTimer.current);
         setToast({ msg: msg, extra: extra || null, act: act || null, id: Date.now() });
-        toastTimer.current = setTimeout(function () { setToast(null); }, extra || act ? 9000 : 3200);
+        toastTimer.current = setTimeout(function () { setToast(null); }, extra ? 9000 : act ? 5000 : 3200);
       }
       // Start again from the default box; the message offers the old one back.
       function newBox() {
@@ -6677,6 +6683,10 @@
             type: 'button', className: 'toast-act',
             onClick: function () { toast.act.run(); clearTimeout(toastTimer.current); setToast(null); }
           }, toast.act.label) : null,
+          h('button', {
+            type: 'button', className: 'toast-x', title: t('close'), 'aria-label': t('close'),
+            onClick: function () { clearTimeout(toastTimer.current); setToast(null); }
+          }, h(Icon, { name: 'close', w: 2.2 })),
           toast.extra ? h('input', {
             className: 'toast-url', readOnly: true, value: toast.extra, 'aria-label': t('share'),
             onFocus: function (e) { e.target.select(); }, autoFocus: true
