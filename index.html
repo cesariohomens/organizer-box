@@ -4087,12 +4087,15 @@
 
         // The hinge web on the back and the latch pad on the front both bite
         // into the wall; no cell may open up underneath either of them.
+        function lidTop(wall, off) {
+          if (!P.lidHinged) return Infinity;
+          var reach = Math.abs(off) - pat.halfS - 1;
+          if (wall === 'yn' && reach < P.hinge.half) return P.hinge.bottom - 1;
+          if (wall === 'yp' && reach < P.latch.reach) return P.latch.z0 - 1;
+          return Infinity;
+        }
         function blockedByLid(wall, off, z) {
-          if (!P.lidHinged) return false;
-          var top = z + pat.halfZ, reach = Math.abs(off) - pat.halfS - 1;
-          if (wall === 'yn') return top > P.hinge.bottom - 1 && reach < P.hinge.half;
-          if (wall === 'yp') return top > P.latch.z0 - 1 && reach < P.latch.reach;
-          return false;
+          return z + pat.halfZ > lidTop(wall, off);
         }
 
         // Nor behind the end of a divider, up to that end's top.
@@ -4136,11 +4139,24 @@
             for (k = 0; k < rows.length; k++) {
               m = rows[k].m;
               if (pat.stagger && (((j - m) % 2) + 2) % 2 !== 0) continue;
-              if (blockedByLid(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
-              if (blockedByDivider(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
-              if (blockedBySeam(loop.runs[r].wall, j * pat.colPitch, rows[k].z)) continue;
-              holes.push({ kind: 'cell', s: mid + j * pat.colPitch, z: rows[k].z,
-                           hs: pat.halfS, hz: pat.halfZ, prof: pat.prof(rows[k].z, j, m) });
+              var off = j * pat.colPitch, cz = rows[k].z;
+              var hz = pat.halfZ, zLo = cz - hz, zHi = cz + hz;
+              if (blockedByDivider(loop.runs[r].wall, off, cz)) continue;
+              if (blockedBySeam(loop.runs[r].wall, off, cz)) continue;
+              if (pat.kind === 'slots') {
+                var lt = lidTop(loop.runs[r].wall, off);
+                if (lt < zHi) {
+                  zHi = lt;
+                  hz = (zHi - zLo) / 2;
+                  if (hz < pat.halfS) continue;
+                  cz = (zLo + zHi) / 2;
+                }
+              } else if (blockedByLid(loop.runs[r].wall, off, cz)) {
+                continue;
+              }
+              holes.push({ kind: 'cell', s: mid + off, z: cz,
+                           hs: pat.halfS, hz: hz,
+                           prof: pat.kind === 'slots' ? stadiumProf(cz, pat.halfS, hz, 8) : pat.prof(cz, j, m) });
             }
           }
           // Grip near the top of the band, the same stadium the lid uses for
