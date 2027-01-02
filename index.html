@@ -4153,7 +4153,8 @@
             });
           }
         }
-        // Drop honeycomb cells that collide with a grip opening.
+        // Drop cells that collide with a grip opening; vertical flutes are
+        // shortened underneath instead so the wall stays slotted below it.
         function overlaps(a, b) {
           var ra = a.hs, rb = b.hs, ha = a.hz, hb = b.hz;
           // Half a rib of slack, so a cell never grazes the grip and leaves a
@@ -4163,13 +4164,35 @@
         }
         var cleaned = [], iH, iG, skip;
         for (iH = 0; iH < holes.length; iH++) {
-          if (holes[iH].kind === 'handle') { cleaned.push(holes[iH]); continue; }
+          var hCell = holes[iH];
+          if (hCell.kind === 'handle') { cleaned.push(hCell); continue; }
+          if (pat && pat.kind === 'slots') {
+            var zBot = hCell.z - hCell.hz, zTop = hCell.z + hCell.hz, trimmed = false;
+            for (iG = 0; iG < holes.length; iG++) {
+              if (holes[iG].kind !== 'handle') continue;
+              if (overlaps(hCell, holes[iG])) {
+                zTop = Math.min(zTop, holes[iG].z - holes[iG].hz - Math.max(1.2, P.rib));
+                trimmed = true;
+              }
+            }
+            if (trimmed) {
+              var newHz = (zTop - zBot) / 2;
+              if (newHz >= hCell.hs) {
+                var newZ = (zBot + zTop) / 2;
+                cleaned.push({ kind: 'cell', s: hCell.s, z: newZ, hs: hCell.hs, hz: newHz,
+                               prof: stadiumProf(newZ, hCell.hs, newHz, 8) });
+              }
+            } else {
+              cleaned.push(hCell);
+            }
+            continue;
+          }
           skip = false;
           for (iG = 0; iG < holes.length; iG++) {
             if (holes[iG].kind !== 'handle') continue;
-            if (overlaps(holes[iH], holes[iG])) { skip = true; break; }
+            if (overlaps(hCell, holes[iG])) { skip = true; break; }
           }
-          if (!skip) cleaned.push(holes[iH]);
+          if (!skip) cleaned.push(hCell);
         }
         holes = cleaned;
         holes.sort(function (a, b) { return a.s - b.s; });
