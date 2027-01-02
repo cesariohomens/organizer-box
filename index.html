@@ -4153,14 +4153,13 @@
             });
           }
         }
-        // Drop cells that collide with a grip opening; vertical flutes are
-        // shortened underneath instead so the wall stays slotted below it.
+        // Always keep a solid margin around every grip opening for stability.
+        // Drop colliding cells, except vertical flutes which are shortened
+        // underneath so the wall stays slotted below the handle.
+        var gripPad = Math.max(2, P.rib);
         function overlaps(a, b) {
           var ra = a.hs, rb = b.hs, ha = a.hz, hb = b.hz;
-          // Half a rib of slack, so a cell never grazes the grip and leaves a
-          // sliver the two openings have to share.
-          var gap = P.rib * 0.5;
-          return Math.abs(a.s - b.s) < ra + rb + gap && Math.abs(a.z - b.z) < ha + hb + gap;
+          return Math.abs(a.s - b.s) < ra + rb + gripPad && Math.abs(a.z - b.z) < ha + hb + gripPad;
         }
         var cleaned = [], iH, iG, skip;
         for (iH = 0; iH < holes.length; iH++) {
@@ -4171,7 +4170,7 @@
             for (iG = 0; iG < holes.length; iG++) {
               if (holes[iG].kind !== 'handle') continue;
               if (overlaps(hCell, holes[iG])) {
-                zTop = Math.min(zTop, holes[iG].z - holes[iG].hz - Math.max(1.2, P.rib));
+                zTop = Math.min(zTop, holes[iG].z - holes[iG].hz - gripPad);
                 trimmed = true;
               }
             }
